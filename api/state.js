@@ -1,11 +1,22 @@
-import { put, list } from '@vercel/blob';
+import * as blobSdk from '@vercel/blob';
 
+const { put, list } = blobSdk;
 const BLOB_PATH = 'inbox-state.json';
 
 function setNoCache(res) {
   res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, max-age=0');
   res.setHeader('Pragma', 'no-cache');
   res.setHeader('Expires', '0');
+}
+
+function resolveBlobToken() {
+  if (process.env.BLOB_READ_WRITE_TOKEN) {
+    return process.env.BLOB_READ_WRITE_TOKEN;
+  }
+  const match = Object.entries(process.env).find(
+    ([key, val]) => key.endsWith('_READ_WRITE_TOKEN') && Boolean(val)
+  );
+  return match ? match[1] : '';
 }
 
 async function readBody(req) {
@@ -17,10 +28,23 @@ async function readBody(req) {
   return raw ? JSON.parse(raw) : {};
 }
 
+async function readStreamToString(stream) {
+  const reader = stream.getReader();
+  const decoder = new TextDecoder();
+  let result = '';
+  while (true) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    result += decoder.decode(value, { stream: true });
+  }
+  result += decoder.decode();
+  return result;
+}
+
 export default async function handler(req, res) {
   setNoCache(res);
 
-  const token = process.env.BLOB_READ_WRITE_TOKEN;
+  const token = resolveBlobToken();
   if (!token) {
     return res.status(200).json({ configured: false, exists: false });
   }
@@ -33,6 +57,9 @@ export default async function handler(req, res) {
         return res.status(200).json({ configured: true, exists: false });
       }
 
+      let payload = null;
+
+      // Try direct fetch first (works for public stores, and private with Bearer token)
       const fetchUrl = `${blob.url}${blob.url.includes('?') ? '&' : '?'}t=${Date.now()}`;
       let resp = await fetch(fetchUrl, { cache: 'no-store' });
       if (resp.status === 401 || resp.status === 403) {
@@ -41,11 +68,21 @@ export default async function handler(req, res) {
           headers: { Authorization: `Bearer ${token}` },
         });
       }
-      if (!resp.ok) {
-        throw new Error(`Blob fetch failed (${resp.status})`);
+
+      if (resp.ok) {
+        payload = await resp.json();
+      } else if (typeof blobSdk.get === 'function') {
+        const result = await blobSdk.get(blob.pathname, { access: 'private', token });
+        if (result?.stream) {
+          const text = await readStreamToString(result.stream);
+          payload = JSON.parse(text);
+        }
       }
 
-      const payload = await resp.json();
+      if (!payload) {
+        throw new Error(`Blob read failed (${resp.status})`);
+      }
+
       return res.status(200).json({
         configured: true,
         exists: true,
