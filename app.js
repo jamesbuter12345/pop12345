@@ -48,12 +48,135 @@ const ui = {
 const WALLPAPERS = ['pixel-blue', 'emerald-bloom', 'sunset-coral', 'midnight-amoled'];
 const MONTHS_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
-function persist() {
+function persistLocalOnly() {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
   } catch {
     // ignore storage quota errors
   }
+}
+
+let lastSyncedAt = 0;
+let cloudAvailable = null; // null = unknown, true = connected, false = unavailable
+let pushTimer = null;
+let pendingCloudPush = false;
+
+function updateSyncBadge(text, state = 'ok') {
+  const el = document.getElementById('dash-sync-pill');
+  if (!el) return;
+  el.textContent = text;
+  if (state === 'syncing') {
+    el.style.background = '#e8f0fe';
+    el.style.color = '#174ea6';
+  } else if (state === 'error') {
+    el.style.background = '#fce8e6';
+    el.style.color = '#b3261e';
+  } else if (state === 'local') {
+    el.style.background = '#f1f3f4';
+    el.style.color = '#5f6368';
+  } else {
+    el.style.background = '#e6f4ea';
+    el.style.color = '#137333';
+  }
+}
+
+async function pushStateToCloud(timestamp) {
+  if (cloudAvailable === false) {
+    pendingCloudPush = false;
+    return;
+  }
+  updateSyncBadge('Syncing to cloud…', 'syncing');
+  try {
+    const res = await fetch('/api/state', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      cache: 'no-store',
+      body: JSON.stringify({
+        emails: data.emails,
+        labels: data.labels,
+        rules: data.rules,
+        updatedAt: timestamp,
+      }),
+    });
+    if (!res.ok) {
+      if (res.status === 404 || res.status === 405) {
+        cloudAvailable = false;
+        updateSyncBadge('Local Mode', 'local');
+      } else {
+        updateSyncBadge('Cloud Sync Error', 'error');
+      }
+      return;
+    }
+    const json = await res.json();
+    if (json.configured === false) {
+      cloudAvailable = false;
+      updateSyncBadge('Local Mode', 'local');
+      return;
+    }
+    cloudAvailable = true;
+    lastSyncedAt = Math.max(lastSyncedAt, Number(json.updatedAt) || timestamp);
+    updateSyncBadge('Cloud Synced ✓', 'ok');
+  } catch {
+    updateSyncBadge('Offline (Local)', 'error');
+  } finally {
+    pendingCloudPush = false;
+  }
+}
+
+async function pullStateFromCloud({ isInitial = false } = {}) {
+  if (pendingCloudPush || cloudAvailable === false) return;
+  try {
+    const res = await fetch(`/api/state?t=${Date.now()}`, { cache: 'no-store' });
+    if (!res.ok) {
+      if (isInitial && (res.status === 404 || res.status === 405)) {
+        cloudAvailable = false;
+        updateSyncBadge('Local Mode', 'local');
+      }
+      return;
+    }
+    const json = await res.json();
+    if (!json.configured) {
+      cloudAvailable = false;
+      updateSyncBadge('Local Mode', 'local');
+      return;
+    }
+
+    cloudAvailable = true;
+    updateSyncBadge('Cloud Synced ✓', 'ok');
+
+    if (
+      json.exists &&
+      json.state &&
+      Array.isArray(json.state.emails) &&
+      Array.isArray(json.state.labels) &&
+      Array.isArray(json.state.rules)
+    ) {
+      const remoteTs = Number(json.updatedAt) || 1;
+      if (isInitial || remoteTs > lastSyncedAt) {
+        data = json.state;
+        lastSyncedAt = remoteTs;
+        persistLocalOnly();
+        renderAll();
+      }
+    }
+  } catch {
+    if (isInitial) {
+      updateSyncBadge('Local Mode', 'local');
+    }
+  }
+}
+
+function persist() {
+  const now = Date.now();
+  lastSyncedAt = now;
+  persistLocalOnly();
+
+  if (cloudAvailable === false) return;
+  pendingCloudPush = true;
+  clearTimeout(pushTimer);
+  pushTimer = setTimeout(() => {
+    pushStateToCloud(now);
+  }, 120);
 }
 
 // ================= HELPERS =================
@@ -2198,3 +2321,18 @@ if (urlParams.get('email')) {
 wireEvents();
 renderAll();
 setInterval(updateAndroidClock, 15000);
+
+// Initial cloud hydration + live cross-device sync polling (every 3s while tab is visible)
+pullStateFromCloud({ isInitial: true });
+setInterval(() => {
+  if (document.visibilityState === 'visible') {
+    pullStateFromCloud();
+  }
+}, 3000);
+
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible') {
+    pullStateFromCloud();
+  }
+});
+window.addEventListener('focus', () => pullStateFromCloud());
