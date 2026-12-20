@@ -46,7 +46,10 @@ export default async function handler(req, res) {
 
   const token = resolveBlobToken();
   if (!token) {
-    return res.status(200).json({ configured: false, exists: false });
+    const detectedKeys = Object.keys(process.env).filter((k) =>
+      /blob|kv|redis|upstash|store|storage/i.test(k)
+    );
+    return res.status(200).json({ configured: false, exists: false, detectedKeys });
   }
 
   try {
