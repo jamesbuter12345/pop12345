@@ -158,6 +158,9 @@ async function pullStateFromCloud({ isInitial = false } = {}) {
         persistLocalOnly();
         renderAll();
       }
+    } else if (isInitial && !json.exists && $('#view-dashboard')) {
+      // Seed cloud automatically with any emails already saved in this dashboard browser
+      pushStateToCloud(Date.now());
     }
   } catch {
     if (isInitial) {
