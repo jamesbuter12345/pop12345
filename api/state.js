@@ -39,28 +39,71 @@ async function readStreamToString(stream) {
 }
 
 async function readBlobJson(blob) {
-  // Prefer SDK get() for Private OIDC stores (and fallback to public / direct fetch)
+  const isPrivateUrl = String(blob.url || '').includes('.private.blob.vercel-storage.com');
+  const accessOrder = isPrivateUrl ? ['private', 'public'] : ['public', 'private'];
+  const errors = [];
+
+  // 1. Presigned GET URL via OIDC-compatible control plane (/signed-token)
+  if (
+    isPrivateUrl &&
+    typeof blobSdk.issueSignedToken === 'function' &&
+    typeof blobSdk.presignUrl === 'function'
+  ) {
+    try {
+      const validUntil = Date.now() + 60_000;
+      const signedToken = await blobSdk.issueSignedToken({
+        pathname: blob.pathname,
+        operations: ['get'],
+        validUntil,
+      });
+      const { presignedUrl } = await blobSdk.presignUrl(signedToken, {
+        operation: 'get',
+        pathname: blob.pathname,
+        access: 'private',
+        useCache: false,
+        validUntil,
+      });
+      const resp = await fetch(presignedUrl, { cache: 'no-store' });
+      if (resp.ok) {
+        return await resp.json();
+      }
+      errors.push(`presigned:${resp.status}`);
+    } catch (err) {
+      errors.push(`presigned:${err?.message || 'err'}`);
+    }
+  }
+
+  // 2. SDK get() with exact blob.url (avoids storeId host mismatch)
   if (typeof blobSdk.get === 'function') {
-    for (const access of ['private', 'public']) {
+    for (const access of accessOrder) {
       try {
-        const result = await blobSdk.get(blob.pathname, { access, useCache: false });
+        const result = await blobSdk.get(blob.url || blob.pathname, {
+          access,
+          useCache: false,
+        });
         if (result?.stream) {
           const text = await readStreamToString(result.stream);
           return JSON.parse(text);
         }
-      } catch {
-        // try next access mode
+      } catch (err) {
+        errors.push(`get(${access}):${err?.message || 'err'}`);
       }
     }
   }
 
-  const fetchUrl = `${blob.url}${blob.url.includes('?') ? '&' : '?'}t=${Date.now()}`;
-  const resp = await fetch(fetchUrl, { cache: 'no-store' });
-  if (resp.ok) {
-    return await resp.json();
+  // 3. Direct fetch (public stores)
+  try {
+    const fetchUrl = `${blob.url}${blob.url.includes('?') ? '&' : '?'}t=${Date.now()}`;
+    const resp = await fetch(fetchUrl, { cache: 'no-store' });
+    if (resp.ok) {
+      return await resp.json();
+    }
+    errors.push(`direct:${resp.status}`);
+  } catch (err) {
+    errors.push(`direct:${err?.message || 'err'}`);
   }
 
-  throw new Error(`Unable to read blob (${resp.status})`);
+  throw new Error(`Unable to read blob (${errors.join(' | ')})`);
 }
 
 export default async function handler(req, res) {
@@ -82,7 +125,8 @@ export default async function handler(req, res) {
       return res.status(200).json({
         configured: true,
         exists: true,
-        updatedAt: payload.updatedAt || 0,
+        updatedAt: Number(payload.updatedAt) || new Date(blob.uploadedAt).getTime() || Date.now(),
+        etag: blob.etag || '',
         state: {
           emails: payload.emails,
           labels: payload.labels,
@@ -97,11 +141,13 @@ export default async function handler(req, res) {
         return res.status(400).json({ error: 'Invalid inbox state payload' });
       }
 
+      // Use authoritative server timestamp to eliminate cross-device clock skew
+      const updatedAt = Date.now();
       const payload = {
         emails: body.emails,
         labels: body.labels,
         rules: body.rules,
-        updatedAt: Number(body.updatedAt) || Date.now(),
+        updatedAt,
       };
       const serialized = JSON.stringify(payload);
 
@@ -130,7 +176,7 @@ export default async function handler(req, res) {
       return res.status(200).json({
         ok: true,
         configured: true,
-        updatedAt: payload.updatedAt,
+        updatedAt,
       });
     }
 

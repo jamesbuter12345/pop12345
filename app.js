@@ -59,9 +59,12 @@ function persistLocalOnly() {
 }
 
 let lastSyncedAt = 0;
+let lastSyncedEtag = '';
 let cloudAvailable = null; // null = unknown, true = connected, false = unavailable
 let pushTimer = null;
 let pendingCloudPush = false;
+let pushInFlight = false;
+let pushQueued = false;
 
 function updateSyncBadge(text, state = 'ok') {
   const el = document.getElementById('dash-sync-pill');
@@ -87,6 +90,12 @@ async function pushStateToCloud(timestamp) {
     pendingCloudPush = false;
     return;
   }
+  if (pushInFlight) {
+    pushQueued = true;
+    return;
+  }
+  pushInFlight = true;
+  pendingCloudPush = true;
   updateSyncBadge('Syncing to cloud…', 'syncing');
   try {
     const res = await fetch('/api/state', {
@@ -116,23 +125,31 @@ async function pushStateToCloud(timestamp) {
       return;
     }
     cloudAvailable = true;
-    lastSyncedAt = Math.max(lastSyncedAt, Number(json.updatedAt) || timestamp);
+    lastSyncedAt = Number(json.updatedAt) || timestamp;
     updateSyncBadge('Cloud Synced ✓', 'ok');
   } catch {
     updateSyncBadge('Offline (Local)', 'error');
   } finally {
-    pendingCloudPush = false;
+    pushInFlight = false;
+    if (pushQueued) {
+      pushQueued = false;
+      pushStateToCloud(Date.now());
+    } else {
+      pendingCloudPush = false;
+    }
   }
 }
 
 async function pullStateFromCloud({ isInitial = false } = {}) {
-  if (pendingCloudPush || cloudAvailable === false) return;
+  if (pendingCloudPush || pushInFlight || cloudAvailable === false) return;
   try {
     const res = await fetch(`/api/state?t=${Date.now()}`, { cache: 'no-store' });
     if (!res.ok) {
       if (isInitial && (res.status === 404 || res.status === 405)) {
         cloudAvailable = false;
         updateSyncBadge('Local Mode', 'local');
+      } else if (res.status >= 500) {
+        updateSyncBadge('Cloud Sync Error', 'error');
       }
       return;
     }
@@ -154,9 +171,15 @@ async function pullStateFromCloud({ isInitial = false } = {}) {
       Array.isArray(json.state.rules)
     ) {
       const remoteTs = Number(json.updatedAt) || 1;
-      if (isInitial || remoteTs > lastSyncedAt) {
+      const remoteEtag = String(json.etag || '');
+      const hasChanged =
+        isInitial ||
+        remoteTs !== lastSyncedAt ||
+        (remoteEtag && remoteEtag !== lastSyncedEtag);
+      if (hasChanged && !pendingCloudPush && !pushInFlight) {
         data = json.state;
         lastSyncedAt = remoteTs;
+        if (remoteEtag) lastSyncedEtag = remoteEtag;
         persistLocalOnly();
         renderAll();
       }
@@ -173,7 +196,6 @@ async function pullStateFromCloud({ isInitial = false } = {}) {
 
 function persist() {
   const now = Date.now();
-  lastSyncedAt = now;
   persistLocalOnly();
 
   if (cloudAvailable === false) return;
@@ -181,7 +203,7 @@ function persist() {
   clearTimeout(pushTimer);
   pushTimer = setTimeout(() => {
     pushStateToCloud(now);
-  }, 120);
+  }, 60);
 }
 
 // ================= HELPERS =================
