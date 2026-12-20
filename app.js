@@ -110,7 +110,12 @@ async function pushStateToCloud(timestamp) {
       }),
     });
     if (!res.ok) {
-      if (res.status === 404 || res.status === 405) {
+      const errBody = await res.json().catch(() => ({}));
+      if (errBody.suspended) {
+        cloudAvailable = false;
+        updateSyncBadge('Storage Quota Full — Add Redis', 'error');
+        showToast('Vercel Blob store is suspended. Connect free Upstash Redis in Vercel Storage.');
+      } else if (res.status === 404 || res.status === 405) {
         cloudAvailable = false;
         updateSyncBadge('Local Mode', 'local');
       } else {
@@ -145,7 +150,11 @@ async function pullStateFromCloud({ isInitial = false } = {}) {
   try {
     const res = await fetch(`/api/state?t=${Date.now()}`, { cache: 'no-store' });
     if (!res.ok) {
-      if (isInitial && (res.status === 404 || res.status === 405)) {
+      const errBody = await res.json().catch(() => ({}));
+      if (errBody.suspended) {
+        cloudAvailable = false;
+        updateSyncBadge('Storage Quota Full — Add Redis', 'error');
+      } else if (isInitial && (res.status === 404 || res.status === 405)) {
         cloudAvailable = false;
         updateSyncBadge('Local Mode', 'local');
       } else if (res.status >= 500) {
@@ -2482,13 +2491,13 @@ wireEvents();
 renderAll();
 setInterval(updateAndroidClock, 15000);
 
-// Initial cloud hydration + live cross-device sync polling (every 3s while tab is visible)
+// Initial cloud hydration + live cross-device sync polling (every 10s while tab is visible)
 pullStateFromCloud({ isInitial: true });
 setInterval(() => {
   if (document.visibilityState === 'visible') {
     pullStateFromCloud();
   }
-}, 3000);
+}, 10000);
 
 document.addEventListener('visibilitychange', () => {
   if (document.visibilityState === 'visible') {

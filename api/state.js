@@ -1,12 +1,28 @@
 import * as blobSdk from '@vercel/blob';
 
-const { put, list } = blobSdk;
+const { put } = blobSdk;
 const BLOB_PATH = 'inbox-state.json';
+const REDIS_KEY = 'gmail_inbox_state_v1';
 
 function setNoCache(res) {
   res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, max-age=0');
   res.setHeader('Pragma', 'no-cache');
   res.setHeader('Expires', '0');
+}
+
+function getRedisConfig() {
+  const url =
+    process.env.UPSTASH_REDIS_REST_URL ||
+    process.env.KV_REST_API_URL ||
+    Object.entries(process.env).find(([k, v]) => k.endsWith('_REST_API_URL') && v)?.[1] ||
+    '';
+  const token =
+    process.env.UPSTASH_REDIS_REST_TOKEN ||
+    process.env.KV_REST_API_TOKEN ||
+    Object.entries(process.env).find(([k, v]) => k.endsWith('_REST_API_TOKEN') && v)?.[1] ||
+    '';
+  if (url && token) return { url: url.replace(/\/+$/, ''), token };
+  return null;
 }
 
 function isBlobConfigured() {
@@ -38,69 +54,94 @@ async function readStreamToString(stream) {
   return result;
 }
 
-async function readBlobJson(blob) {
-  const isPrivateUrl = String(blob.url || '').includes('.private.blob.vercel-storage.com');
-  const accessOrder = isPrivateUrl ? ['private', 'public'] : ['public', 'private'];
+async function redisCommand(cfg, commandArray) {
+  const resp = await fetch(cfg.url, {
+    method: 'POST',
+    headers: {
+      Authorization: `Bearer ${cfg.token}`,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify(commandArray),
+    cache: 'no-store',
+  });
+  if (!resp.ok) {
+    const txt = await resp.text().catch(() => '');
+    throw new Error(`Redis error (${resp.status}): ${txt.slice(0, 120)}`);
+  }
+  const data = await resp.json();
+  if (data.error) throw new Error(`Redis error: ${data.error}`);
+  return data.result;
+}
+
+async function readBlobDirect() {
   const errors = [];
 
-  // 1. Presigned GET URL via OIDC-compatible control plane (/signed-token)
+  // 1. Direct private/public get() by known pathname (avoids costly list() Class A ops!)
+  if (typeof blobSdk.get === 'function') {
+    for (const access of ['private', 'public']) {
+      try {
+        const result = await blobSdk.get(BLOB_PATH, { access, useCache: false });
+        if (result === null) {
+          return { exists: false };
+        }
+        if (result?.stream) {
+          const text = await readStreamToString(result.stream);
+          return {
+            exists: true,
+            etag: result.blob?.etag || '',
+            payload: JSON.parse(text),
+          };
+        }
+      } catch (err) {
+        const msg = String(err?.message || 'err');
+        if (/suspended/i.test(msg)) {
+          const e = new Error(msg);
+          e.suspended = true;
+          throw e;
+        }
+        errors.push(`get(${access}):${msg}`);
+      }
+    }
+  }
+
+  // 2. Presigned GET fallback for OIDC private stores
   if (
-    isPrivateUrl &&
     typeof blobSdk.issueSignedToken === 'function' &&
     typeof blobSdk.presignUrl === 'function'
   ) {
     try {
       const validUntil = Date.now() + 60_000;
       const signedToken = await blobSdk.issueSignedToken({
-        pathname: blob.pathname,
+        pathname: BLOB_PATH,
         operations: ['get'],
         validUntil,
       });
       const { presignedUrl } = await blobSdk.presignUrl(signedToken, {
         operation: 'get',
-        pathname: blob.pathname,
+        pathname: BLOB_PATH,
         access: 'private',
         useCache: false,
         validUntil,
       });
       const resp = await fetch(presignedUrl, { cache: 'no-store' });
+      if (resp.status === 404) return { exists: false };
       if (resp.ok) {
-        return await resp.json();
+        return {
+          exists: true,
+          etag: resp.headers.get('etag') || '',
+          payload: await resp.json(),
+        };
       }
       errors.push(`presigned:${resp.status}`);
     } catch (err) {
-      errors.push(`presigned:${err?.message || 'err'}`);
-    }
-  }
-
-  // 2. SDK get() with exact blob.url (avoids storeId host mismatch)
-  if (typeof blobSdk.get === 'function') {
-    for (const access of accessOrder) {
-      try {
-        const result = await blobSdk.get(blob.url || blob.pathname, {
-          access,
-          useCache: false,
-        });
-        if (result?.stream) {
-          const text = await readStreamToString(result.stream);
-          return JSON.parse(text);
-        }
-      } catch (err) {
-        errors.push(`get(${access}):${err?.message || 'err'}`);
+      const msg = String(err?.message || 'err');
+      if (/suspended/i.test(msg)) {
+        const e = new Error(msg);
+        e.suspended = true;
+        throw e;
       }
+      errors.push(`presigned:${msg}`);
     }
-  }
-
-  // 3. Direct fetch (public stores)
-  try {
-    const fetchUrl = `${blob.url}${blob.url.includes('?') ? '&' : '?'}t=${Date.now()}`;
-    const resp = await fetch(fetchUrl, { cache: 'no-store' });
-    if (resp.ok) {
-      return await resp.json();
-    }
-    errors.push(`direct:${resp.status}`);
-  } catch (err) {
-    errors.push(`direct:${err?.message || 'err'}`);
   }
 
   throw new Error(`Unable to read blob (${errors.join(' | ')})`);
@@ -109,24 +150,74 @@ async function readBlobJson(blob) {
 export default async function handler(req, res) {
   setNoCache(res);
 
-  if (!isBlobConfigured()) {
-    return res.status(200).json({ configured: false, exists: false });
+  const redisCfg = getRedisConfig();
+  const blobOk = isBlobConfigured();
+
+  if (!redisCfg && !blobOk) {
+    return res.status(200).json({ configured: false, exists: false, provider: 'none' });
   }
 
   try {
-    if (req.method === 'GET') {
-      const { blobs } = await list({ prefix: BLOB_PATH, limit: 10 });
-      const blob = blobs.find((b) => b.pathname === BLOB_PATH) || blobs[0];
-      if (!blob) {
-        return res.status(200).json({ configured: true, exists: false });
+    // ================= UPSTASH REDIS / VERCEL KV (PREFERRED — 500K FREE OPS/MO) =================
+    if (redisCfg) {
+      if (req.method === 'GET') {
+        const raw = await redisCommand(redisCfg, ['GET', REDIS_KEY]);
+        if (!raw) {
+          return res.status(200).json({ configured: true, exists: false, provider: 'redis' });
+        }
+        const payload = typeof raw === 'string' ? JSON.parse(raw) : raw;
+        return res.status(200).json({
+          configured: true,
+          exists: true,
+          provider: 'redis',
+          updatedAt: Number(payload.updatedAt) || Date.now(),
+          etag: String(payload.updatedAt || ''),
+          state: {
+            emails: payload.emails,
+            labels: payload.labels,
+            rules: payload.rules,
+          },
+        });
       }
 
-      const payload = await readBlobJson(blob);
+      if (req.method === 'POST') {
+        const body = await readBody(req);
+        if (!Array.isArray(body.emails) || !Array.isArray(body.labels) || !Array.isArray(body.rules)) {
+          return res.status(400).json({ error: 'Invalid inbox state payload' });
+        }
+        const updatedAt = Date.now();
+        const payload = {
+          emails: body.emails,
+          labels: body.labels,
+          rules: body.rules,
+          updatedAt,
+        };
+        await redisCommand(redisCfg, ['SET', REDIS_KEY, JSON.stringify(payload)]);
+        return res.status(200).json({
+          ok: true,
+          configured: true,
+          provider: 'redis',
+          updatedAt,
+        });
+      }
+
+      res.setHeader('Allow', 'GET, POST');
+      return res.status(405).json({ error: 'Method not allowed' });
+    }
+
+    // ================= VERCEL BLOB FALLBACK (NO list() CALLS) =================
+    if (req.method === 'GET') {
+      const readRes = await readBlobDirect();
+      if (!readRes.exists) {
+        return res.status(200).json({ configured: true, exists: false, provider: 'blob' });
+      }
+      const payload = readRes.payload;
       return res.status(200).json({
         configured: true,
         exists: true,
-        updatedAt: Number(payload.updatedAt) || new Date(blob.uploadedAt).getTime() || Date.now(),
-        etag: blob.etag || '',
+        provider: 'blob',
+        updatedAt: Number(payload.updatedAt) || Date.now(),
+        etag: readRes.etag || '',
         state: {
           emails: payload.emails,
           labels: payload.labels,
@@ -141,7 +232,6 @@ export default async function handler(req, res) {
         return res.status(400).json({ error: 'Invalid inbox state payload' });
       }
 
-      // Use authoritative server timestamp to eliminate cross-device clock skew
       const updatedAt = Date.now();
       const payload = {
         emails: body.emails,
@@ -160,7 +250,13 @@ export default async function handler(req, res) {
           cacheControlMaxAge: 0,
         });
       } catch (err) {
-        if (/public/i.test(String(err?.message || ''))) {
+        const msg = String(err?.message || '');
+        if (/suspended/i.test(msg)) {
+          const e = new Error(msg);
+          e.suspended = true;
+          throw e;
+        }
+        if (/public/i.test(msg)) {
           await put(BLOB_PATH, serialized, {
             access: 'public',
             addRandomSuffix: false,
@@ -176,6 +272,7 @@ export default async function handler(req, res) {
       return res.status(200).json({
         ok: true,
         configured: true,
+        provider: 'blob',
         updatedAt,
       });
     }
@@ -184,8 +281,13 @@ export default async function handler(req, res) {
     return res.status(405).json({ error: 'Method not allowed' });
   } catch (err) {
     console.error('[api/state]', err);
-    return res.status(500).json({
-      error: err?.message || 'Cloud storage error',
+    const isSuspended = Boolean(err?.suspended) || /suspended/i.test(String(err?.message || ''));
+    return res.status(isSuspended ? 503 : 500).json({
+      configured: true,
+      suspended: isSuspended,
+      error: isSuspended
+        ? 'Vercel Blob store is suspended (free quota reached). Connect free Upstash Redis in Vercel Storage.'
+        : err?.message || 'Cloud storage error',
     });
   }
 }
