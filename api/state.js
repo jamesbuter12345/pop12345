@@ -9,14 +9,11 @@ function setNoCache(res) {
   res.setHeader('Expires', '0');
 }
 
-function resolveBlobToken() {
-  if (process.env.BLOB_READ_WRITE_TOKEN) {
-    return process.env.BLOB_READ_WRITE_TOKEN;
-  }
-  const match = Object.entries(process.env).find(
-    ([key, val]) => key.endsWith('_READ_WRITE_TOKEN') && Boolean(val)
+function isBlobConfigured() {
+  if (process.env.BLOB_STORE_ID || process.env.BLOB_READ_WRITE_TOKEN) return true;
+  return Object.entries(process.env).some(
+    ([key, val]) => (key.endsWith('_READ_WRITE_TOKEN') || key.endsWith('_STORE_ID')) && Boolean(val)
   );
-  return match ? match[1] : '';
 }
 
 async function readBody(req) {
@@ -41,51 +38,47 @@ async function readStreamToString(stream) {
   return result;
 }
 
+async function readBlobJson(blob) {
+  // Prefer SDK get() for Private OIDC stores (and fallback to public / direct fetch)
+  if (typeof blobSdk.get === 'function') {
+    for (const access of ['private', 'public']) {
+      try {
+        const result = await blobSdk.get(blob.pathname, { access, useCache: false });
+        if (result?.stream) {
+          const text = await readStreamToString(result.stream);
+          return JSON.parse(text);
+        }
+      } catch {
+        // try next access mode
+      }
+    }
+  }
+
+  const fetchUrl = `${blob.url}${blob.url.includes('?') ? '&' : '?'}t=${Date.now()}`;
+  const resp = await fetch(fetchUrl, { cache: 'no-store' });
+  if (resp.ok) {
+    return await resp.json();
+  }
+
+  throw new Error(`Unable to read blob (${resp.status})`);
+}
+
 export default async function handler(req, res) {
   setNoCache(res);
 
-  const token = resolveBlobToken();
-  if (!token) {
-    const detectedKeys = Object.keys(process.env).filter((k) =>
-      /blob|kv|redis|upstash|store|storage/i.test(k)
-    );
-    return res.status(200).json({ configured: false, exists: false, detectedKeys });
+  if (!isBlobConfigured()) {
+    return res.status(200).json({ configured: false, exists: false });
   }
 
   try {
     if (req.method === 'GET') {
-      const { blobs } = await list({ prefix: BLOB_PATH, limit: 10, token });
+      const { blobs } = await list({ prefix: BLOB_PATH, limit: 10 });
       const blob = blobs.find((b) => b.pathname === BLOB_PATH) || blobs[0];
       if (!blob) {
         return res.status(200).json({ configured: true, exists: false });
       }
 
-      let payload = null;
-
-      // Try direct fetch first (works for public stores, and private with Bearer token)
-      const fetchUrl = `${blob.url}${blob.url.includes('?') ? '&' : '?'}t=${Date.now()}`;
-      let resp = await fetch(fetchUrl, { cache: 'no-store' });
-      if (resp.status === 401 || resp.status === 403) {
-        resp = await fetch(fetchUrl, {
-          cache: 'no-store',
-          headers: { Authorization: `Bearer ${token}` },
-        });
-      }
-
-      if (resp.ok) {
-        payload = await resp.json();
-      } else if (typeof blobSdk.get === 'function') {
-        const result = await blobSdk.get(blob.pathname, { access: 'private', token });
-        if (result?.stream) {
-          const text = await readStreamToString(result.stream);
-          payload = JSON.parse(text);
-        }
-      }
-
-      if (!payload) {
-        throw new Error(`Blob read failed (${resp.status})`);
-      }
-
+      const payload = await readBlobJson(blob);
       return res.status(200).json({
         configured: true,
         exists: true,
@@ -114,22 +107,20 @@ export default async function handler(req, res) {
 
       try {
         await put(BLOB_PATH, serialized, {
-          access: 'public',
+          access: 'private',
           addRandomSuffix: false,
           allowOverwrite: true,
           contentType: 'application/json',
           cacheControlMaxAge: 0,
-          token,
         });
       } catch (err) {
-        if (/private/i.test(String(err?.message || ''))) {
+        if (/public/i.test(String(err?.message || ''))) {
           await put(BLOB_PATH, serialized, {
-            access: 'private',
+            access: 'public',
             addRandomSuffix: false,
             allowOverwrite: true,
             contentType: 'application/json',
             cacheControlMaxAge: 0,
-            token,
           });
         } else {
           throw err;
