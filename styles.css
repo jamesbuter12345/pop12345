@@ -4429,70 +4429,75 @@ textarea.code-mode {
 /* Status Bar scaled to screen width */
 .android-screen.in-light-app .android-status-bar,
 .android-status-bar {
-  padding: 2.8cqi 4.8cqi 1.4cqi;
+  padding: 2.8cqi 4.8cqi 1.6cqi;
 }
 
 .status-time-txt {
-  font-size: clamp(10.5px, 3.9cqi, 12.5px);
+  font-size: clamp(12px, 3.9cqi, 16px);
 }
 
 /* Detached Search Header */
 .m-gmail-header-row {
   gap: 2.6cqi;
-  padding: 1.8cqi 3.6cqi 1.8cqi 3cqi;
+  padding: 2cqi 3.6cqi 2cqi 3.2cqi;
 }
 
 .m-menu-btn {
-  width: clamp(24px, 9.5cqi, 30px);
-  height: clamp(24px, 9.5cqi, 30px);
+  width: clamp(28px, 9.8cqi, 40px);
+  height: clamp(28px, 9.8cqi, 40px);
+}
+
+.m-menu-btn svg {
+  width: clamp(20px, 6.2cqi, 26px);
+  height: clamp(20px, 6.2cqi, 26px);
 }
 
 .m-search-pill {
-  height: clamp(34px, 13.4cqi, 42px);
-  padding: 0 3.5cqi;
+  height: clamp(42px, 13.6cqi, 56px);
+  padding: 0 3.8cqi;
 }
 
 .m-search-pill .m-gmail-search-input {
-  font-size: clamp(11px, 4.3cqi, 13.5px);
+  font-size: clamp(14px, 4.5cqi, 18.5px);
 }
 
 .m-gmail-header-row .m-avatar-photo {
-  width: clamp(26px, 10.2cqi, 32px);
-  height: clamp(26px, 10.2cqi, 32px);
+  width: clamp(32px, 10.4cqi, 42px);
+  height: clamp(32px, 10.4cqi, 42px);
 }
 
 /* Primary Label */
 .m-gmail-section-row {
-  padding: 2cqi 4.6cqi 2cqi;
+  padding: 2.4cqi 4.6cqi 2.2cqi;
 }
 
 .m-gmail-section-title {
-  font-size: clamp(11px, 4cqi, 13px);
+  font-size: clamp(13px, 4.1cqi, 16.5px);
 }
 
 /* Email Cards scaled proportionally */
 .m-gmail-list {
-  padding: 0 2cqi 24cqi;
-  gap: 1cqi;
+  padding: 0 2.2cqi 24cqi;
+  gap: 1.2cqi;
 }
 
 .m-mail-row-wrap {
-  padding: 3.4cqi 3.6cqi 3.2cqi 3.4cqi;
-  gap: 3.4cqi;
-  border-radius: clamp(12px, 4.6cqi, 16px);
+  padding: 3.6cqi 3.8cqi 3.4cqi 3.6cqi;
+  gap: 3.6cqi;
+  border-radius: clamp(14px, 4.6cqi, 18px);
   min-width: 0;
   max-width: 100%;
 }
 
 .m-mail-avatar,
 .m-mail-avatar-img {
-  width: clamp(32px, 12.4cqi, 39px);
-  height: clamp(32px, 12.4cqi, 39px);
-  font-size: clamp(14px, 5.6cqi, 18px);
+  width: clamp(38px, 12.2cqi, 48px);
+  height: clamp(38px, 12.2cqi, 48px);
+  font-size: clamp(16px, 5.5cqi, 22px);
 }
 
 .m-mail-avatar.cb-logo {
-  font-size: clamp(12px, 4.8cqi, 15.5px);
+  font-size: clamp(14px, 4.8cqi, 19px);
 }
 
 .m-mail-copy {
@@ -4507,19 +4512,19 @@ textarea.code-mode {
 }
 
 .m-mail-sender {
-  font-size: clamp(11.5px, 4.4cqi, 14px);
+  font-size: clamp(14px, 4.6cqi, 18.5px);
   flex: 1;
   min-width: 0;
 }
 
 .m-mail-time {
-  font-size: clamp(9.5px, 3.5cqi, 11.5px);
+  font-size: clamp(11.5px, 3.6cqi, 14.5px);
   white-space: nowrap;
 }
 
 .m-unread-dot {
-  width: clamp(5px, 2cqi, 6.5px);
-  height: clamp(5px, 2cqi, 6.5px);
+  width: clamp(6px, 2cqi, 8px);
+  height: clamp(6px, 2cqi, 8px);
 }
 
 .m-mail-sub-row {
@@ -4528,116 +4533,126 @@ textarea.code-mode {
 }
 
 .m-mail-subject {
-  font-size: clamp(10.8px, 4cqi, 12.6px);
-  line-height: 1.35;
+  font-size: clamp(13px, 4.15cqi, 16.5px);
+  line-height: 1.38;
 }
 
 .m-mail-snippet {
-  font-size: clamp(10.4px, 3.85cqi, 12.2px);
-  line-height: 1.35;
-  min-height: clamp(14px, 5cqi, 17px);
+  font-size: clamp(12.5px, 4cqi, 15.8px);
+  line-height: 1.38;
+  min-height: clamp(16px, 5.2cqi, 22px);
 }
 
 .m-mail-star {
-  width: clamp(18px, 6.6cqi, 21px);
-  height: clamp(18px, 6.6cqi, 21px);
+  width: clamp(20px, 6.4cqi, 26px);
+  height: clamp(20px, 6.4cqi, 26px);
+}
+
+.m-mail-star svg {
+  width: clamp(18px, 5.4cqi, 22px);
+  height: clamp(18px, 5.4cqi, 22px);
 }
 
 /* Compose FAB scaled to phone width */
 .m-compose-fab {
   right: 4cqi;
-  bottom: clamp(52px, 19.5cqi, 64px);
-  padding: 3.4cqi 5cqi;
-  border-radius: clamp(12px, 4.8cqi, 16px);
-  font-size: clamp(11px, 4.2cqi, 13.5px);
+  bottom: clamp(58px, 19.5cqi, 78px);
+  padding: 3.6cqi 5.2cqi;
+  border-radius: clamp(14px, 4.8cqi, 18px);
+  font-size: clamp(13.5px, 4.3cqi, 17px);
   gap: 2.4cqi;
+}
+
+.m-compose-fab svg {
+  width: clamp(16px, 4.8cqi, 20px);
+  height: clamp(16px, 4.8cqi, 20px);
 }
 
 /* Bottom Navigation Bar scaled cleanly */
 .m-gmail-bottom-tabs {
-  padding: 2.6cqi 4cqi 1cqi;
+  padding: 2.6cqi 4cqi 1.2cqi;
 }
 
 .m-btab-pill,
 .m-btab.active .m-btab-pill {
-  width: clamp(48px, 19.5cqi, 62px);
-  height: clamp(26px, 10.2cqi, 32px);
+  width: clamp(56px, 19.5cqi, 76px);
+  height: clamp(30px, 10.2cqi, 38px);
 }
 
 .m-btab-badge {
-  font-size: clamp(8.5px, 3.2cqi, 10px);
-  height: clamp(14px, 5.4cqi, 17px);
-  min-width: clamp(22px, 8.4cqi, 27px);
+  font-size: clamp(10px, 3.2cqi, 12.5px);
+  height: clamp(16px, 5.2cqi, 20px);
+  min-width: clamp(25px, 8.2cqi, 32px);
   padding: 0 1.8cqi;
 }
 
 /* Mobile Thread Reader overflow safety */
 .m-gmail-detail {
-  padding: 3.5cqi 4.5cqi 6cqi;
+  padding: 3.8cqi 4.6cqi 6.5cqi;
   overflow-wrap: anywhere;
   word-break: break-word;
 }
 
 .m-detail-subject {
-  font-size: clamp(14px, 5.2cqi, 17px);
+  font-size: clamp(18px, 5.8cqi, 24px);
   overflow-wrap: anywhere;
 }
 
 .m-detail-body {
-  font-size: clamp(11.5px, 4.2cqi, 13.5px);
+  font-size: clamp(14px, 4.35cqi, 17.5px);
   overflow-wrap: anywhere;
 }
 
 /* Google Account Sheet scaled proportionally (zero overflow or awkward wrap) */
 .m-acc-topbar {
-  padding: 1.8cqi 3cqi 1cqi;
+  padding: 2cqi 3.2cqi 1.2cqi;
 }
 
 .m-acc-content {
-  gap: 3cqi;
-  padding: 0.6cqi 3.8cqi 4.5cqi;
+  gap: 3.2cqi;
+  padding: 0.8cqi 3.8cqi 4.8cqi;
 }
 
 .m-acc-main-card,
 .m-acc-storage-card {
-  border-radius: clamp(16px, 6.8cqi, 22px);
+  border-radius: clamp(18px, 6.8cqi, 26px);
 }
 
 .m-acc-hero {
-  gap: 3.2cqi;
-  padding: 4.2cqi 3.8cqi 3cqi 4.2cqi;
+  gap: 3.4cqi;
+  padding: 4.2cqi 3.8cqi 3.2cqi 4.2cqi;
 }
 
 .m-acc-avatar-wrap {
-  width: clamp(38px, 15cqi, 48px);
-  height: clamp(38px, 15cqi, 48px);
+  width: clamp(46px, 15cqi, 58px);
+  height: clamp(46px, 15cqi, 58px);
 }
 
 .m-acc-edit-badge {
-  width: clamp(15px, 5.8cqi, 19px);
-  height: clamp(15px, 5.8cqi, 19px);
+  width: clamp(18px, 5.8cqi, 23px);
+  height: clamp(18px, 5.8cqi, 23px);
 }
 
 .m-acc-hero-name {
-  font-size: clamp(12.5px, 4.9cqi, 15.5px);
+  font-size: clamp(16px, 5.2cqi, 21px);
 }
 
 .m-acc-hero-email {
-  font-size: clamp(9.5px, 3.6cqi, 11.5px);
+  font-size: clamp(12px, 3.8cqi, 15px);
 }
 
 .m-acc-chevron-btn {
-  width: clamp(20px, 7.8cqi, 25px);
-  height: clamp(26px, 9.8cqi, 31px);
+  width: clamp(24px, 7.8cqi, 32px);
+  height: clamp(30px, 9.8cqi, 38px);
 }
 
 .m-acc-manage-pill {
   width: calc(100% - 8.4cqi);
   margin: 0.6cqi 4.2cqi 3.8cqi;
-  height: clamp(30px, 11.4cqi, 36px);
-  padding: 0 3.2cqi;
+  height: clamp(36px, 11.4cqi, 46px);
+  padding: 0 3.4cqi;
   gap: 2.4cqi;
-  font-size: clamp(10px, 3.85cqi, 12.5px);
+  font-size: clamp(12.5px, 3.95cqi, 16px);
 }
 
 .m-acc-manage-pill span {
@@ -4649,8 +4664,8 @@ textarea.code-mode {
 
 .m-acc-row {
   gap: 3.4cqi;
-  padding: 3.6cqi 4.4cqi;
-  font-size: clamp(10.2px, 3.95cqi, 12.6px);
+  padding: 3.8cqi 4.4cqi;
+  font-size: clamp(13px, 4.1cqi, 16.5px);
   min-width: 0;
 }
 
@@ -4662,18 +4677,18 @@ textarea.code-mode {
 }
 
 .m-acc-plus-circle {
-  width: clamp(22px, 8.2cqi, 27px);
-  height: clamp(22px, 8.2cqi, 27px);
+  width: clamp(26px, 8.2cqi, 34px);
+  height: clamp(26px, 8.2cqi, 34px);
 }
 
 .m-acc-row-icon {
-  width: clamp(22px, 8.2cqi, 27px);
+  width: clamp(26px, 8.2cqi, 34px);
 }
 
 .m-acc-ai-card {
   gap: 3.4cqi;
-  padding: 3.8cqi 4.6cqi;
-  font-size: clamp(10.4px, 4cqi, 12.8px);
+  padding: 4cqi 4.6cqi;
+  font-size: clamp(13px, 4.1cqi, 16.5px);
 }
 
 .m-acc-ai-card span {
@@ -4684,17 +4699,17 @@ textarea.code-mode {
 }
 
 .m-acc-storage-card {
-  padding: 4.2cqi 4.6cqi 3.6cqi;
+  padding: 4.2cqi 4.6cqi 3.8cqi;
 }
 
 .m-acc-storage-top {
   gap: 3cqi;
-  font-size: clamp(10.5px, 4cqi, 12.8px);
+  font-size: clamp(13px, 4.1cqi, 16.5px);
   margin-bottom: 3cqi;
 }
 
 .m-acc-storage-sub {
-  font-size: clamp(9.5px, 3.55cqi, 11.4px);
+  font-size: clamp(11.5px, 3.65cqi, 14.5px);
   margin-bottom: 3.4cqi;
 }
 
@@ -4703,20 +4718,20 @@ textarea.code-mode {
 }
 
 .m-acc-text-action {
-  font-size: clamp(10px, 3.85cqi, 12.2px);
+  font-size: clamp(12.5px, 3.95cqi, 15.5px);
   white-space: nowrap;
 }
 
 .m-acc-footer {
   gap: 2.4cqi;
-  padding: 2.8cqi 3cqi 1.8cqi;
-  font-size: clamp(9px, 3.4cqi, 11px);
+  padding: 2.8cqi 3cqi 2cqi;
+  font-size: clamp(11px, 3.5cqi, 14px);
   white-space: nowrap;
 }
 
 /* ================= MOBILE EMAIL CONTENT & DRAWER OPTIMIZATION ================= */
 .m-detail-topbar {
-  padding: 2cqi 2.8cqi;
+  padding: 2.2cqi 3cqi;
   background: #ffffff;
   border-bottom: 1px solid #efedf2;
 }
@@ -4726,7 +4741,7 @@ textarea.code-mode {
   align-items: flex-start;
   justify-content: space-between;
   gap: 2.5cqi;
-  margin-bottom: 2.4cqi;
+  margin-bottom: 2.6cqi;
   min-width: 0;
 }
 
@@ -4734,7 +4749,7 @@ textarea.code-mode {
   margin: 0;
   flex: 1;
   min-width: 0;
-  font-size: clamp(14px, 5.2cqi, 17px);
+  font-size: clamp(18px, 5.7cqi, 24px);
   font-weight: 500;
   line-height: 1.3;
   color: #1d1b20;
@@ -4744,16 +4759,16 @@ textarea.code-mode {
 .m-detail-badges {
   display: flex;
   flex-wrap: wrap;
-  gap: 1.6cqi;
-  margin-bottom: 3.6cqi;
+  gap: 1.8cqi;
+  margin-bottom: 4cqi;
 }
 
 .m-detail-chip {
   display: inline-flex;
   align-items: center;
-  padding: 0.7cqi 2.4cqi;
+  padding: 0.8cqi 2.6cqi;
   border-radius: 6px;
-  font-size: clamp(9px, 3.2cqi, 10.5px);
+  font-size: clamp(11px, 3.4cqi, 13.5px);
   font-weight: 600;
   max-width: 100%;
   overflow: hidden;
@@ -4769,8 +4784,8 @@ textarea.code-mode {
 .m-detail-meta {
   display: flex;
   align-items: center;
-  gap: 2.8cqi;
-  margin-bottom: 3.4cqi;
+  gap: 3cqi;
+  margin-bottom: 3.6cqi;
   padding-bottom: 0;
   border-bottom: none;
   min-width: 0;
@@ -4782,7 +4797,7 @@ textarea.code-mode {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 0.4cqi;
+  gap: 0.5cqi;
 }
 
 .m-detail-sender-line {
@@ -4795,7 +4810,7 @@ textarea.code-mode {
 }
 
 .m-detail-sender-name {
-  font-size: clamp(13px, 4.5cqi, 15.5px);
+  font-size: clamp(15px, 4.7cqi, 19px);
   font-weight: 500;
   color: #1d1b20;
   overflow: hidden;
@@ -4806,7 +4821,7 @@ textarea.code-mode {
 }
 
 .m-detail-time {
-  font-size: clamp(10.5px, 3.5cqi, 12.2px);
+  font-size: clamp(12px, 3.7cqi, 15px);
   font-weight: 400;
   color: #49454f;
   white-space: nowrap;
@@ -4824,7 +4839,7 @@ textarea.code-mode {
   background: transparent;
   color: #49454f;
   font-family: inherit;
-  font-size: clamp(11px, 3.7cqi, 13px);
+  font-size: clamp(13px, 4cqi, 16px);
   font-weight: 400;
   line-height: 1.25;
   cursor: pointer;
@@ -4838,8 +4853,8 @@ textarea.code-mode {
 }
 
 .m-detail-chevron {
-  width: clamp(13px, 4.2cqi, 16px);
-  height: clamp(13px, 4.2cqi, 16px);
+  width: clamp(15px, 4.4cqi, 18px);
+  height: clamp(15px, 4.4cqi, 18px);
   flex-shrink: 0;
   color: #49454f;
   transition: transform 0.18s ease;
@@ -4852,7 +4867,7 @@ textarea.code-mode {
 .m-detail-inline-actions {
   display: inline-flex;
   align-items: center;
-  gap: clamp(2px, 1cqi, 4px);
+  gap: clamp(2px, 1cqi, 5px);
   flex-shrink: 0;
 }
 
@@ -4860,8 +4875,8 @@ textarea.code-mode {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: clamp(26px, 8.2cqi, 32px);
-  height: clamp(26px, 8.2cqi, 32px);
+  width: clamp(30px, 8.6cqi, 38px);
+  height: clamp(30px, 8.6cqi, 38px);
   padding: 0;
   border: none;
   border-radius: 999px;
@@ -4871,8 +4886,8 @@ textarea.code-mode {
 }
 
 .m-detail-inline-btn svg {
-  width: clamp(16px, 5.2cqi, 20px);
-  height: clamp(16px, 5.2cqi, 20px);
+  width: clamp(19px, 5.5cqi, 23px);
+  height: clamp(19px, 5.5cqi, 23px);
 }
 
 .m-detail-inline-btn:active {
@@ -4881,16 +4896,16 @@ textarea.code-mode {
 
 .m-detail-info-card {
   display: grid;
-  grid-template-columns: clamp(34px, 13.5cqi, 46px) minmax(0, 1fr);
-  row-gap: 2.6cqi;
-  column-gap: 2.2cqi;
+  grid-template-columns: clamp(42px, 14cqi, 56px) minmax(0, 1fr);
+  row-gap: 2.8cqi;
+  column-gap: 2.4cqi;
   align-items: start;
   background: #f2eff7;
-  border-radius: clamp(12px, 4.4cqi, 16px);
-  padding: 3.4cqi 3.8cqi;
-  margin: 0.4cqi 0 4.2cqi;
-  font-size: clamp(11px, 3.8cqi, 13.5px);
-  line-height: 1.42;
+  border-radius: clamp(14px, 4.4cqi, 18px);
+  padding: 3.6cqi 4cqi;
+  margin: 0.4cqi 0 4.4cqi;
+  font-size: clamp(13px, 4.1cqi, 16.5px);
+  line-height: 1.44;
   color: #1d1b20;
 }
 
@@ -4912,8 +4927,8 @@ textarea.code-mode {
 }
 
 .m-info-lock svg {
-  width: clamp(14px, 4.6cqi, 17px);
-  height: clamp(14px, 4.6cqi, 17px);
+  width: clamp(16px, 4.8cqi, 20px);
+  height: clamp(16px, 4.8cqi, 20px);
 }
 
 .m-info-val {
@@ -4944,7 +4959,7 @@ textarea.code-mode {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 1.4cqi;
+  gap: 1.6cqi;
 }
 
 .m-info-sec-link {
@@ -4967,7 +4982,7 @@ textarea.code-mode {
   display: flex;
   flex-direction: column;
   gap: 0.8cqi;
-  font-size: clamp(10px, 3.3cqi, 11.8px);
+  font-size: clamp(11.5px, 3.5cqi, 14px);
   color: #49454f;
 }
 
@@ -4977,12 +4992,12 @@ textarea.code-mode {
 
 .m-info-sec-extra span {
   display: inline-block;
-  min-width: 18cqi;
+  min-width: 19cqi;
   color: #6b6674;
 }
 
 .m-detail-body {
-  font-size: clamp(11.5px, 4.1cqi, 13.5px);
+  font-size: clamp(14px, 4.35cqi, 17.5px);
   line-height: 1.62;
   color: #202124;
   white-space: pre-wrap;
@@ -5002,8 +5017,8 @@ textarea.code-mode {
 }
 
 .m-detail-att-card {
-  padding: 2.6cqi 3.2cqi;
-  border-radius: 10px;
+  padding: 2.8cqi 3.4cqi;
+  border-radius: 12px;
   gap: 2.6cqi;
   min-width: 0;
 }
@@ -5015,22 +5030,22 @@ textarea.code-mode {
 
 .m-detail-att-info strong {
   display: block;
-  font-size: clamp(10.5px, 3.7cqi, 12px);
+  font-size: clamp(12.5px, 3.9cqi, 15px);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
 .m-detail-att-info span {
-  font-size: clamp(9.5px, 3.3cqi, 10.5px);
+  font-size: clamp(11px, 3.4cqi, 13.5px);
   color: #5f6368;
 }
 
 .m-detail-reply-bar {
   display: flex;
-  gap: 2.8cqi;
+  gap: 3cqi;
   margin-top: 5.5cqi;
-  padding-top: 3.5cqi;
+  padding-top: 3.8cqi;
   border-top: 1px solid #f1eff5;
 }
 
@@ -5040,31 +5055,31 @@ textarea.code-mode {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 1.8cqi;
-  padding: 2.6cqi 3cqi;
+  gap: 2cqi;
+  padding: 2.8cqi 3.2cqi;
   border: 1px solid #c4c7c5;
   border-radius: 999px;
   background: #ffffff;
   color: #444746;
-  font-size: clamp(10.5px, 3.8cqi, 12.2px);
+  font-size: clamp(13px, 4cqi, 15.5px);
   font-weight: 500;
   white-space: nowrap;
 }
 
 /* Mobile Slide-Over Drawer scaled cleanly */
 .m-drawer-brand {
-  font-size: clamp(13.5px, 5cqi, 16px);
-  padding: 1.5cqi 5cqi 3.5cqi;
+  font-size: clamp(16px, 5.4cqi, 22px);
+  padding: 1.8cqi 5cqi 3.6cqi;
 }
 
 .m-drawer-section {
-  font-size: clamp(9px, 3.1cqi, 10.5px);
-  padding: 2.6cqi 5cqi 1.4cqi;
+  font-size: clamp(11px, 3.4cqi, 13.5px);
+  padding: 2.8cqi 5cqi 1.5cqi;
 }
 
 .m-drawer-item {
-  font-size: clamp(10.8px, 3.9cqi, 12.5px);
-  padding: 2.6cqi 3.8cqi 2.6cqi 5cqi;
+  font-size: clamp(13px, 4.1cqi, 16px);
+  padding: 2.8cqi 4cqi 2.8cqi 5cqi;
 }
 
 .m-drawer-item-left {

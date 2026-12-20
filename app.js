@@ -410,7 +410,7 @@ async function renderSafeHtmlInShadow(hostEl, rawHtml) {
       width: 100%;
       box-sizing: border-box;
       font-family: "Inter", "Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      font-size: 13px;
+      font-size: 15px;
       line-height: 1.55;
       color: #202124;
       overflow-wrap: break-word;
