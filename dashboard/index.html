@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inbox Management Dashboard — Animesh Chahal</title>
+  <link rel="icon" type="image/png" href="/assets/profile-logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css?v=20261220q">
+</head>
+<body data-page="dashboard">
+  <div class="dashboard-only-shell">
+    <!-- Top Dashboard Header -->
+    <header class="top-header">
+      <div class="header-left">
+        <div class="brand-logo">
+          <img src="/assets/profile-logo.png" alt="Animesh Chahal email logo" class="brand-custom-logo">
+          <div class="brand-identity">
+            <span class="brand-name">Animesh Chahal</span>
+            <span class="brand-email">animeshchd135@gmail.com</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="header-right">
+        <a href="/" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline link-btn">
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="15" height="15" fill="currentColor">
+            <path d="M17 1.01L7 1c-1.1 0-2 .9-2 2v18c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V3c0-1.1-.9-1.99-2-1.99zM17 19H7V5h10v14z"/>
+          </svg>
+          Open Mobile Screen
+        </a>
+        <button type="button" class="btn btn-sm btn-primary" id="btn-header-add-email">
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="15" height="15" fill="currentColor">
+            <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/>
+          </svg>
+          Add Email
+        </button>
+        <button type="button" class="avatar-photo-btn" id="btn-profile" popovertarget="profile-popover" aria-label="Account profile: Animesh Chahal" title="Animesh Chahal (animeshchd135@gmail.com)">
+          <img src="/assets/profile-logo.png" alt="Animesh Chahal">
+        </button>
+      </div>
+    </header>
+
+    <!-- Full-Width Inbox Management Dashboard -->
+    <main class="dashboard-page-main">
+      <section class="dashboard-surface scroller" id="view-dashboard" aria-label="Inbox management dashboard">
+        <div class="dash-header">
+          <div>
+            <div class="dash-title-row">
+              <h1>Inbox Management Dashboard</h1>
+              <span class="dash-pill">Live Sync to /</span>
+            </div>
+            <p class="dash-subtitle">Add, edit, format (Rich Editor / HTML / photos), label, and triage emails here — changes sync instantly to the main mobile screen.</p>
+          </div>
+          <div class="dash-header-actions">
+            <button type="button" class="btn btn-primary" id="btn-simulate-email">
+              <svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17" fill="currentColor">
+                <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/>
+              </svg>
+              Add Email
+            </button>
+            <button type="button" class="btn btn-tonal" id="btn-run-rules-top">
+              <svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17" fill="currentColor">
+                <path d="M8 5v14l11-7z"/>
+              </svg>
+              Run Rules
+            </button>
+            <button type="button" class="btn btn-outline" id="btn-reset-demo">Reset Data</button>
+          </div>
+        </div>
+
+        <!-- KPI Cards -->
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-top">
+              <span class="kpi-label">Unread in Inbox</span>
+              <span class="kpi-icon blue">
+                <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+              </span>
+            </div>
+            <div class="kpi-value" id="kpi-unread">0</div>
+            <div class="kpi-sub" id="kpi-unread-sub">of 0 inbox messages</div>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-top">
+              <span class="kpi-label">Starred &amp; Priority</span>
+              <span class="kpi-icon amber">
+                <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+              </span>
+            </div>
+            <div class="kpi-value" id="kpi-starred">0</div>
+            <div class="kpi-sub">Flagged for follow-up</div>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-top">
+              <span class="kpi-label">Inbox Triage Rate</span>
+              <span class="kpi-icon green">
+                <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+              </span>
+            </div>
+            <div class="kpi-value" id="kpi-triage">0%</div>
+            <div class="kpi-sub">Read or archived ratio</div>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-top">
+              <span class="kpi-label">Spam &amp; Trash</span>
+              <span class="kpi-icon red">
+                <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg>
+              </span>
+            </div>
+            <div class="kpi-value" id="kpi-cleanup">0</div>
+            <div class="kpi-sub">Items ready to purge</div>
+          </div>
+        </div>
+
+        <!-- Master Emails Manager -->
+        <div class="dash-card">
+          <div class="dash-card-header wrap">
+            <div>
+              <h2>Emails Manager</h2>
+              <p class="dash-card-desc">Click <strong>Edit</strong> to customize sender, subject, body (Rich Editor / HTML / photos), date, time, or labels. Changes reflect immediately on the mobile view (<code>/</code>).</p>
+            </div>
+            <div class="table-filters">
+              <input type="search" id="dash-search" class="select-control" placeholder="Filter emails..." aria-label="Filter emails">
+              <select id="dash-filter-folder" class="select-control" aria-label="Filter by folder">
+                <option value="all">All Folders</option>
+                <option value="inbox">Inbox</option>
+                <option value="archived">Archived</option>
+                <option value="snoozed">Snoozed</option>
+                <option value="sent">Sent</option>
+                <option value="drafts">Drafts</option>
+                <option value="spam">Spam</option>
+                <option value="trash">Trash</option>
+              </select>
+              <select id="dash-filter-status" class="select-control" aria-label="Filter by read status">
+                <option value="all">All Status</option>
+                <option value="unread">Unread Only</option>
+                <option value="read">Read Only</option>
+                <option value="starred">Starred Only</option>
+              </select>
+            </div>
+          </div>
+          <div class="table-scroll scroller">
+            <table class="mgmt-table">
+              <thead>
+                <tr>
+                  <th scope="col">Sender</th>
+                  <th scope="col">Subject &amp; Labels</th>
+                  <th scope="col">Folder</th>
+                  <th scope="col">Status</th>
+                  <th scope="col" class="align-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="dash-messages-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Analytics + Bulk Triage Grid -->
+        <div class="dash-grid-2">
+          <div class="dash-card">
+            <div class="dash-card-header">
+              <h2>Inbox Distribution &amp; 7-Day Volume</h2>
+              <span class="dash-card-meta">Live counts</span>
+            </div>
+            <div class="category-bars" id="dash-category-bars"></div>
+            <div class="volume-chart-section">
+              <div class="volume-legend">
+                <span class="legend-item"><i class="dot received"></i>Received</span>
+                <span class="legend-item"><i class="dot archived"></i>Handled</span>
+              </div>
+              <div class="volume-chart" id="dash-volume-chart" aria-label="7-day email volume chart"></div>
+            </div>
+          </div>
+
+          <div class="dash-stack">
+            <div class="dash-card">
+              <div class="dash-card-header">
+                <h2>One-Click Bulk Triage</h2>
+                <span class="dash-card-meta">Updates mobile instantly</span>
+              </div>
+              <div class="triage-actions-grid">
+                <button type="button" class="triage-btn" data-triage="mark-promos-read">
+                  <strong>Mark Promotions Read</strong>
+                  <span id="triage-promos-count">0 unread</span>
+                </button>
+                <button type="button" class="triage-btn" data-triage="archive-read">
+                  <strong>Archive All Read Mail</strong>
+                  <span id="triage-read-count">0 read in inbox</span>
+                </button>
+                <button type="button" class="triage-btn" data-triage="star-vip">
+                  <strong>Star All VIP Emails</strong>
+                  <span id="triage-vip-count">Tag priority items</span>
+                </button>
+                <button type="button" class="triage-btn danger" data-triage="purge-junk">
+                  <strong>Empty Spam &amp; Trash</strong>
+                  <span id="triage-junk-count">0 items</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="dash-card">
+              <div class="dash-card-header">
+                <h2>Label Manager</h2>
+                <button type="button" class="btn btn-sm btn-tonal" id="btn-dash-add-label">+ New Label</button>
+              </div>
+              <div class="dash-labels-list" id="dash-labels-list"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Automated Rules Engine -->
+        <div class="dash-card">
+          <div class="dash-card-header">
+            <div>
+              <h2>Auto-Filter Rules</h2>
+              <p class="dash-card-desc">Enable rules and click "Run Enabled Rules" to automatically label, star, archive, or mark emails as read.</p>
+            </div>
+            <div class="dash-card-actions">
+              <button type="button" class="btn btn-sm btn-tonal" id="btn-add-rule">+ Create Rule</button>
+              <button type="button" class="btn btn-sm btn-primary" id="btn-run-rules">Run Enabled Rules</button>
+            </div>
+          </div>
+          <div class="rules-list" id="dash-rules-list"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ===================== HEADER PROFILE POPOVER ===================== -->
+  <div id="profile-popover" popover class="ui-popover">
+    <div class="profile-card">
+      <img src="/assets/profile-logo.png" alt="Animesh Chahal" class="avatar-lg-img">
+      <div>
+        <strong>Animesh Chahal</strong>
+        <p class="muted-small">animeshchd135@gmail.com</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== MODAL DIALOGS ===================== -->
+  <dialog id="rule-dialog" closedby="any" class="modal-dialog" aria-labelledby="rule-dialog-title">
+    <div class="modal-header">
+      <h1 id="rule-dialog-title">Create Auto-Filter Rule</h1>
+      <button type="button" class="icon-btn small" data-close-dialog="rule-dialog" aria-label="Close dialog">
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+      </button>
+    </div>
+    <form id="rule-form" class="modal-form">
+      <div class="form-field">
+        <label for="rule-name">Rule name</label>
+        <input type="text" id="rule-name" placeholder="e.g. Archive newsletter digests" required autofocus>
+      </div>
+      <div class="form-row">
+        <div class="form-field">
+          <label for="rule-cond-type">When message matches</label>
+          <select id="rule-cond-type">
+            <option value="keyword">Subject / Body keyword</option>
+            <option value="sender">Sender contains</option>
+            <option value="category">Category equals</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label for="rule-cond-value">Match value</label>
+          <input type="text" id="rule-cond-value" placeholder="e.g. digest, newsletter" required>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-field">
+          <label for="rule-action-type">Then perform action</label>
+          <select id="rule-action-type">
+            <option value="label">Apply Label</option>
+            <option value="star">Star Message</option>
+            <option value="markRead">Mark as Read</option>
+            <option value="archive">Archive Message</option>
+          </select>
+        </div>
+        <div class="form-field" id="rule-action-label-wrap">
+          <label for="rule-action-label">Target label</label>
+          <select id="rule-action-label"></select>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-outline" data-close-dialog="rule-dialog">Cancel</button>
+        <button type="submit" class="btn btn-primary">Save Rule</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="email-editor-dialog" closedby="any" class="modal-dialog wide" aria-labelledby="email-editor-title">
+    <div class="modal-header">
+      <h1 id="email-editor-title">Add Email</h1>
+      <button type="button" class="icon-btn small" data-close-dialog="email-editor-dialog" aria-label="Close dialog">
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+      </button>
+    </div>
+    <form id="email-editor-form" class="modal-form scroller">
+      <input type="hidden" id="em-edit-id" value="">
+      <div class="form-row">
+        <div class="form-field">
+          <label for="em-sender">Sender Name</label>
+          <input type="text" id="em-sender" placeholder="e.g. Jordan Lee" required autofocus>
+        </div>
+        <div class="form-field">
+          <label for="em-email">Sender Email</label>
+          <input type="email" id="em-email" placeholder="jordan@company.com" required>
+        </div>
+      </div>
+
+      <div class="form-field">
+        <label for="em-subject">Subject</label>
+        <input type="text" id="em-subject" placeholder="e.g. Q4 Budget &amp; Timeline Approval" required>
+      </div>
+
+      <div class="form-row-3">
+        <div class="form-field">
+          <label for="em-date">Date</label>
+          <input type="date" id="em-date" required>
+        </div>
+        <div class="form-field">
+          <label for="em-time">Time</label>
+          <input type="time" id="em-time" required>
+        </div>
+        <div class="form-field">
+          <label for="em-display-time">Short Display Time (optional)</label>
+          <input type="text" id="em-display-time" placeholder="Auto (e.g. 10:42 AM, Dec 18)">
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-field">
+          <label for="em-folder">Folder</label>
+          <select id="em-folder">
+            <option value="inbox">Inbox</option>
+            <option value="snoozed">Snoozed</option>
+            <option value="sent">Sent</option>
+            <option value="drafts">Drafts</option>
+            <option value="archived">Archived</option>
+            <option value="spam">Spam</option>
+            <option value="trash">Trash</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label for="em-category">Inbox Category</label>
+          <select id="em-category">
+            <option value="primary">Primary</option>
+            <option value="promotions">Promotions</option>
+            <option value="social">Social</option>
+            <option value="updates">Updates</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-field">
+        <label>Labels</label>
+        <div class="label-checkbox-group" id="em-labels-group"></div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-field">
+          <label for="em-attach-name">Attachment Name (optional)</label>
+          <input type="text" id="em-attach-name" placeholder="e.g. Report_2026.pdf">
+        </div>
+        <div class="form-field">
+          <label for="em-attach-size">Attachment Size</label>
+          <input type="text" id="em-attach-size" placeholder="e.g. 1.2 MB">
+        </div>
+      </div>
+
+      <div class="form-flags-row">
+        <label class="flag-check">
+          <input type="checkbox" id="em-unread" checked>
+          <span>Mark as Unread</span>
+        </label>
+        <label class="flag-check">
+          <input type="checkbox" id="em-starred">
+          <span>Starred</span>
+        </label>
+      </div>
+
+      <div class="form-field">
+        <div class="body-field-header">
+          <label for="em-body">Email Body</label>
+          <div class="body-format-controls">
+            <div class="format-segmented" role="radiogroup" aria-label="Email body mode">
+              <label class="format-opt">
+                <input type="radio" name="emBodyFormat" value="rich" checked>
+                <span>Rich Editor</span>
+              </label>
+              <label class="format-opt">
+                <input type="radio" name="emBodyFormat" value="html">
+                <span>HTML Code</span>
+              </label>
+              <label class="format-opt">
+                <input type="radio" name="emBodyFormat" value="text">
+                <span>Plain Text</span>
+              </label>
+            </div>
+            <button type="button" class="btn btn-sm btn-outline" id="btn-insert-html-sample">Insert Template</button>
+          </div>
+        </div>
+
+        <div class="rich-editor-shell" id="em-rich-shell">
+          <div class="rich-toolbar" role="toolbar" focusgroup="toolbar wrap" aria-label="Email formatting toolbar">
+            <div role="group" aria-label="Text block and size" class="rich-group">
+              <select class="rich-select" id="rich-block-select" aria-label="Text style" title="Text style">
+                <option value="P">Normal</option>
+                <option value="H2">Heading</option>
+                <option value="H3">Subheading</option>
+                <option value="BLOCKQUOTE">Quote</option>
+              </select>
+              <select class="rich-select" id="rich-size-select" aria-label="Font size" title="Font size">
+                <option value="">Size</option>
+                <option value="2">Small</option>
+                <option value="3">Normal</option>
+                <option value="4">Medium</option>
+                <option value="5">Large</option>
+                <option value="6">Huge</option>
+              </select>
+            </div>
+
+            <span role="separator" aria-orientation="vertical" class="rich-sep"></span>
+
+            <div role="group" aria-label="Text style" class="rich-group">
+              <button type="button" class="rich-btn" data-cmd="bold" aria-label="Bold" title="Bold"><strong>B</strong></button>
+              <button type="button" class="rich-btn" data-cmd="italic" aria-label="Italic" title="Italic"><em>I</em></button>
+              <button type="button" class="rich-btn" data-cmd="underline" aria-label="Underline" title="Underline"><u>U</u></button>
+              <button type="button" class="rich-btn" data-cmd="strikeThrough" aria-label="Strikethrough" title="Strikethrough"><s>S</s></button>
+            </div>
+
+            <span role="separator" aria-orientation="vertical" class="rich-sep"></span>
+
+            <div role="group" aria-label="Colors" class="rich-group">
+              <label class="rich-color-btn" title="Text color">
+                <span class="color-letter">A</span>
+                <span class="color-bar" id="rich-fore-bar" style="background:#0b57d0"></span>
+                <input type="color" id="rich-fore-color" value="#0b57d0" aria-label="Text color">
+              </label>
+              <label class="rich-color-btn" title="Highlight color">
+                <svg aria-hidden="true" viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M16.56 8.94L7.62 0 6.21 1.41l2.38 2.38-5.15 5.15a1.49 1.49 0 0 0 0 2.12l5.5 5.5c.29.29.68.44 1.06.44s.77-.15 1.06-.44l5.5-5.5c.59-.58.59-1.53 0-2.12zM5.21 10L10 5.21 14.79 10H5.21zM19 11.5s-2 2.17-2 3.5c0 1.1.9 2 2 2s2-.9 2-2c0-1.33-2-3.5-2-3.5z"/></svg>
+                <span class="color-bar" id="rich-bg-bar" style="background:#fef08a"></span>
+                <input type="color" id="rich-bg-color" value="#fef08a" aria-label="Background highlight color">
+              </label>
+            </div>
+
+            <span role="separator" aria-orientation="vertical" class="rich-sep"></span>
+
+            <div role="group" aria-label="Alignment and lists" class="rich-group">
+              <button type="button" class="rich-btn" data-cmd="justifyLeft" aria-label="Align left" title="Align left">
+                <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M15 15H3v2h12v-2zm0-8H3v2h12V7zM3 13h18v-2H3v2zm0 8h18v-2H3v2zM3 3v2h18V3H3z"/></svg>
+              </button>
+              <button type="button" class="rich-btn" data-cmd="justifyCenter" aria-label="Align center" title="Align center">
+                <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M7 15v2h10v-2H7zm-4 6h18v-2H3v2zm0-8h18v-2H3v2zm4-6v2h10V7H7zM3 3v2h18V3H3z"/></svg>
+              </button>
+              <button type="button" class="rich-btn" data-cmd="justifyRight" aria-label="Align right" title="Align right">
+                <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M3 21h18v-2H3v2zm6-4h12v-2H9v2zm-6-4h18v-2H3v2zm6-4h12V7H9v2zM3 3v2h18V3H3z"/></svg>
+              </button>
+              <button type="button" class="rich-btn" data-cmd="insertUnorderedList" aria-label="Bulleted list" title="Bulleted list">
+                <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M4 10.5c-.83 0-1.5.67-1.5 1.5s.67 1.5 1.5 1.5 1.5-.67 1.5-1.5-.67-1.5-1.5-1.5zm0-6c-.83 0-1.5.67-1.5 1.5S3.17 7.5 4 7.5 5.5 6.83 5.5 6 4.83 4.5 4 4.5zm0 12c-.83 0-1.5.68-1.5 1.5s.68 1.5 1.5 1.5 1.5-.68 1.5-1.5-.67-1.5-1.5-1.5zM7 19h14v-2H7v2zm0-6h14v-2H7v2zm0-8v2h14V5H7z"/></svg>
+              </button>
+              <button type="button" class="rich-btn" data-cmd="insertOrderedList" aria-label="Numbered list" title="Numbered list">
+                <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M2 17h2v.5H3v1h1v.5H2v1h3v-4H2v1zm1-9h1V4H2v1h1v3zm-1 3h1.8L2 13.1v.9h3v-1H3.2L5 10.9V10H2v1zm5-6v2h14V5H7zm0 14h14v-2H7v2zm0-6h14v-2H7v2z"/></svg>
+              </button>
+            </div>
+
+            <span role="separator" aria-orientation="vertical" class="rich-sep"></span>
+
+            <div role="group" aria-label="Insert media and elements" class="rich-group">
+              <button type="button" class="rich-btn with-text" id="btn-rich-photo" aria-label="Insert photo" title="Insert photo (upload or URL)">
+                <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/></svg>
+                <span>Photo</span>
+              </button>
+              <button type="button" class="rich-btn with-text" id="btn-rich-link" aria-label="Insert link" title="Insert link">
+                <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M3.9 12c0-1.71 1.39-3.1 3.1-3.1h4V7H7c-2.76 0-5 2.24-5 5s2.24 5 5 5h4v-1.9H7c-1.71 0-3.1-1.39-3.1-3.1zM8 13h8v-2H8v2zm9-6h-4v1.9h4c1.71 0 3.1 1.39 3.1 3.1s-1.39 3.1-3.1 3.1h-4V17h4c2.76 0 5-2.24 5-5s-2.24-5-5-5z"/></svg>
+                <span>Link</span>
+              </button>
+              <button type="button" class="rich-btn with-text" id="btn-rich-cta" aria-label="Insert styled button" title="Insert styled CTA button">
+                <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M19 5H5c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 12H5V7h14v10z"/></svg>
+                <span>Button</span>
+              </button>
+              <button type="button" class="rich-btn" data-cmd="insertHorizontalRule" aria-label="Insert divider" title="Insert divider">―</button>
+              <button type="button" class="rich-btn" data-cmd="removeFormat" aria-label="Clear formatting" title="Clear formatting">
+                <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M3.27 5L2 6.27l6.97 6.97L6.5 19h3l1.57-3.66L16.73 21 18 19.73 3.55 5.27 3.27 5zM6 5v.18L8.82 8h2.4l-.72 1.68 2.1 2.1L14.21 8H20V5H6z"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="rich-insert-drawer" id="drawer-photo" hidden>
+            <div class="drawer-row">
+              <label class="btn btn-sm btn-tonal file-upload-btn">
+                Upload Photo
+                <input type="file" id="rich-photo-file" accept="image/*" hidden>
+              </label>
+              <span class="drawer-or">or</span>
+              <input type="url" id="rich-photo-url" class="drawer-input" placeholder="Paste image URL (https://...)">
+              <select id="rich-photo-width" class="rich-select" aria-label="Image width">
+                <option value="100%">Full width</option>
+                <option value="360px">Medium (360px)</option>
+                <option value="200px">Small (200px)</option>
+              </select>
+              <button type="button" class="btn btn-sm btn-primary" id="btn-insert-photo-url">Insert</button>
+              <button type="button" class="icon-btn tiny" data-close-drawer="drawer-photo" aria-label="Close photo drawer">&times;</button>
+            </div>
+          </div>
+
+          <div class="rich-insert-drawer" id="drawer-link" hidden>
+            <div class="drawer-row">
+              <input type="text" id="rich-link-text" class="drawer-input" placeholder="Link text (optional)">
+              <input type="url" id="rich-link-url" class="drawer-input" placeholder="https://example.com">
+              <button type="button" class="btn btn-sm btn-primary" id="btn-insert-link-confirm">Insert Link</button>
+              <button type="button" class="icon-btn tiny" data-close-drawer="drawer-link" aria-label="Close link drawer">&times;</button>
+            </div>
+          </div>
+
+          <div class="rich-insert-drawer" id="drawer-cta" hidden>
+            <div class="drawer-row">
+              <input type="text" id="rich-cta-label" class="drawer-input" placeholder="Button label (e.g. Confirm Order)">
+              <input type="url" id="rich-cta-url" class="drawer-input" placeholder="https://example.com">
+              <label class="rich-color-btn" title="Button color">
+                <span class="color-bar full" id="rich-cta-color-bar" style="background:#0b57d0"></span>
+                <input type="color" id="rich-cta-color" value="#0b57d0" aria-label="Button color">
+              </label>
+              <button type="button" class="btn btn-sm btn-primary" id="btn-insert-cta-confirm">Add Button</button>
+              <button type="button" class="icon-btn tiny" data-close-drawer="drawer-cta" aria-label="Close button drawer">&times;</button>
+            </div>
+          </div>
+
+          <div
+            id="em-rich-editor"
+            class="rich-editor-canvas scroller"
+            contenteditable="true"
+            role="textbox"
+            aria-multiline="true"
+            aria-label="Rich email body editor"
+            data-placeholder="Write your email here — format text, pick colors, or insert photos and buttons..."
+          ></div>
+        </div>
+
+        <textarea id="em-body" rows="6" placeholder="Write the full email body here..." hidden></textarea>
+
+        <div class="html-preview-box" id="em-html-preview-wrap" hidden>
+          <div class="html-preview-label">Live Email Preview</div>
+          <div class="html-preview-stage" id="em-html-preview"></div>
+        </div>
+      </div>
+
+      <div class="modal-actions split">
+        <button type="button" class="btn btn-danger-outline" id="btn-em-delete-perm" hidden>Delete Permanently</button>
+        <div class="modal-actions-right">
+          <button type="button" class="btn btn-outline" data-close-dialog="email-editor-dialog">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="btn-em-submit">Add Email</button>
+        </div>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="label-dialog" closedby="any" class="modal-dialog compact" aria-labelledby="label-dialog-title">
+    <div class="modal-header">
+      <h1 id="label-dialog-title">Create New Label</h1>
+      <button type="button" class="icon-btn small" data-close-dialog="label-dialog" aria-label="Close dialog">
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+      </button>
+    </div>
+    <form id="label-form" class="modal-form">
+      <div class="form-field">
+        <label for="label-name-input">Label name</label>
+        <input type="text" id="label-name-input" placeholder="e.g. Travel, Urgent, Clients" maxlength="24" required autofocus>
+      </div>
+      <div class="form-field">
+        <label>Label color</label>
+        <div class="color-swatches" id="label-color-swatches">
+          <label><input type="radio" name="labelColor" value="#1a73e8|#e8f0fe" checked><span style="background:#1a73e8"></span></label>
+          <label><input type="radio" name="labelColor" value="#188038|#e6f4ea"><span style="background:#188038"></span></label>
+          <label><input type="radio" name="labelColor" value="#d93025|#fce8e6"><span style="background:#d93025"></span></label>
+          <label><input type="radio" name="labelColor" value="#9334e6|#f3e8fd"><span style="background:#9334e6"></span></label>
+          <label><input type="radio" name="labelColor" value="#e37400|#fef7e0"><span style="background:#e37400"></span></label>
+          <label><input type="radio" name="labelColor" value="#00838f|#e0f7fa"><span style="background:#00838f"></span></label>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-outline" data-close-dialog="label-dialog">Cancel</button>
+        <button type="submit" class="btn btn-primary">Create Label</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Live Status Toast Region -->
+  <div class="toast-region" aria-live="polite">
+    <p id="status-live" role="status" class="toast-pill"></p>
+  </div>
+
+  <script type="module" src="/app.js?v=20261220q"></script>
+</body>
+</html>

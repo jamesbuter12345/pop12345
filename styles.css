@@ -4945,3 +4945,71 @@ textarea.code-mode {
 .android-screen.is-dragging * {
   user-select: none !important;
 }
+
+/* ================= SEPARATE PAGES: PURE MOBILE (/) & DEDICATED DASHBOARD (/dashboard) ================= */
+.pure-mobile-body {
+  margin: 0;
+  padding: 0;
+  height: 100dvh;
+  overflow: hidden;
+  background: #efedf2;
+}
+
+.pure-mobile-mount {
+  width: 100%;
+  height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #efedf2;
+}
+
+/* Pure borderless mobile screen: NO hardware bezel, NO border line, NO rounded outer frame */
+.pure-mobile-screen {
+  width: min(100vw, 430px);
+  height: 100dvh;
+  border-radius: 0 !important;
+  border: none !important;
+  box-shadow: none !important;
+  container-type: inline-size;
+}
+
+@media (min-width: 520px) {
+  .pure-mobile-screen {
+    height: 100dvh;
+    width: auto;
+    aspect-ratio: 9 / 20;
+    max-width: 100vw;
+  }
+}
+
+@media (max-width: 519px) {
+  .pure-mobile-screen {
+    width: 100vw;
+    height: 100dvh;
+    aspect-ratio: auto;
+  }
+}
+
+/* Dedicated /dashboard page shell */
+.dashboard-only-shell {
+  display: grid;
+  grid-template-rows: var(--header-h) 1fr;
+  height: 100dvh;
+  overflow: hidden;
+  background: var(--bg-shell);
+}
+
+.dashboard-page-main {
+  min-height: 0;
+  padding: 0 20px 16px;
+  display: flex;
+  flex-direction: column;
+  max-width: 1280px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.link-btn {
+  text-decoration: none;
+}

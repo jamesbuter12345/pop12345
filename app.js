@@ -1,4 +1,4 @@
-import { ACCOUNT_PROFILE, DEFAULT_EMAILS, DEFAULT_LABELS, DEFAULT_RULES, WEEKLY_VOLUME } from './data.js?v=20261220e';
+import { ACCOUNT_PROFILE, DEFAULT_EMAILS, DEFAULT_LABELS, DEFAULT_RULES, WEEKLY_VOLUME } from './data.js?v=20261220q';
 
 const STORAGE_KEY = 'gmail_android_studio_v3';
 
@@ -451,22 +451,25 @@ function parseDateFullToInputs(email) {
 // ================= MASTER RENDER =================
 function renderAll() {
   renderStudioLayout();
-  renderDashboardView();
-  renderAndroidPhone();
+  if ($('#view-dashboard')) renderDashboardView();
+  if ($('#android-screen')) renderAndroidPhone();
   populateRuleLabelSelect();
 }
 
 function renderStudioLayout() {
-  $('#studio-shell').dataset.view = ui.studioView;
+  const shell = $('#studio-shell');
+  if (!shell) return;
+  shell.dataset.view = ui.studioView;
   const isSplit = ui.studioView === 'split';
-  $('#tab-view-split').classList.toggle('active', isSplit);
-  $('#tab-view-split').setAttribute('aria-selected', String(isSplit));
-  $('#tab-view-phone').classList.toggle('active', !isSplit);
-  $('#tab-view-phone').setAttribute('aria-selected', String(!isSplit));
+  $('#tab-view-split')?.classList.toggle('active', isSplit);
+  $('#tab-view-split')?.setAttribute('aria-selected', String(isSplit));
+  $('#tab-view-phone')?.classList.toggle('active', !isSplit);
+  $('#tab-view-phone')?.setAttribute('aria-selected', String(!isSplit));
 }
 
 // ================= DASHBOARD RENDERING =================
 function renderDashboardView() {
+  if (!$('#view-dashboard')) return;
   const inboxEmails = data.emails.filter((e) => e.folder === 'inbox');
   const inboxUnread = inboxEmails.filter((e) => e.unread).length;
   const starredTotal = data.emails.filter((e) => e.starred && e.folder !== 'trash' && e.folder !== 'spam').length;
@@ -645,14 +648,15 @@ function renderDashboardView() {
 
 // ================= LIVE 6-INCH ANDROID PHONE RENDERING =================
 function updateAndroidClock() {
+  if (!$('#android-status-time')) return;
   const now = new Date();
   const hh = String(now.getHours()).padStart(2, '0');
   const mm = String(now.getMinutes()).padStart(2, '0');
   const h12 = now.getHours() % 12 || 12;
   const days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
   $('#android-status-time').textContent = `${h12}:${mm}`;
-  $('#android-clock-big').textContent = `${hh}:${mm}`;
-  $('#android-glance-date').textContent = `${days[now.getDay()]}, ${MONTHS_SHORT[now.getMonth()]} ${now.getDate()}`;
+  if ($('#android-clock-big')) $('#android-clock-big').textContent = `${hh}:${mm}`;
+  if ($('#android-glance-date')) $('#android-glance-date').textContent = `${days[now.getDay()]}, ${MONTHS_SHORT[now.getMonth()]} ${now.getDate()}`;
 }
 
 function getMobileFilteredEmails() {
@@ -684,9 +688,10 @@ function getMobileFilteredEmails() {
 }
 
 function renderAndroidPhone() {
+  const screenEl = $('#android-screen');
+  if (!screenEl) return;
   updateAndroidClock();
 
-  const screenEl = $('#android-screen');
   screenEl.dataset.wallpaper = WALLPAPERS[ui.wallpaperIdx];
 
   const isHome = ui.phoneScreen === 'home';
@@ -694,10 +699,10 @@ function renderAndroidPhone() {
   $('#android-home-view').hidden = !isHome;
   $('#android-gmail-view').hidden = isHome;
 
-  $('#btn-phone-go-home').classList.toggle('active', isHome);
-  $('#btn-phone-go-home').setAttribute('aria-selected', String(isHome));
-  $('#btn-phone-go-gmail').classList.toggle('active', !isHome);
-  $('#btn-phone-go-gmail').setAttribute('aria-selected', String(!isHome));
+  $('#btn-phone-go-home')?.classList.toggle('active', isHome);
+  $('#btn-phone-go-home')?.setAttribute('aria-selected', String(isHome));
+  $('#btn-phone-go-gmail')?.classList.toggle('active', !isHome);
+  $('#btn-phone-go-gmail')?.setAttribute('aria-selected', String(!isHome));
 
   const inboxEmails = data.emails.filter((e) => e.folder === 'inbox');
   const unreadInbox = inboxEmails.filter((e) => e.unread);
@@ -1320,7 +1325,7 @@ function wireEvents() {
     if (dlg && typeof dlg.showModal === 'function') dlg.showModal();
   };
 
-  // Studio view tabs (Split vs Phone-only)
+  // Studio view tabs (Split vs Phone-only, if present)
   $$('[data-view-mode]').forEach((btn) => {
     btn.addEventListener('click', () => {
       ui.studioView = btn.dataset.viewMode;
@@ -1328,435 +1333,443 @@ function wireEvents() {
     });
   });
 
-  // Add Email triggers
-  $('#btn-header-add-email').addEventListener('click', () => openEmailEditor(null));
-  $('#btn-simulate-email').addEventListener('click', () => openEmailEditor(null));
+  // ================= DASHBOARD EVENTS =================
+  if ($('#view-dashboard')) {
+    $('#btn-header-add-email')?.addEventListener('click', () => openEmailEditor(null));
+    $('#btn-simulate-email')?.addEventListener('click', () => openEmailEditor(null));
 
-  // Dashboard Rules & Reset
-  $('#btn-run-rules').addEventListener('click', runEnabledRules);
-  $('#btn-run-rules-top').addEventListener('click', runEnabledRules);
-  $('#btn-add-rule').addEventListener('click', () => openModal('rule-dialog'));
-  $('#btn-dash-add-label').addEventListener('click', () => openModal('label-dialog'));
+    $('#btn-run-rules')?.addEventListener('click', runEnabledRules);
+    $('#btn-run-rules-top')?.addEventListener('click', runEnabledRules);
+    $('#btn-add-rule')?.addEventListener('click', () => openModal('rule-dialog'));
+    $('#btn-dash-add-label')?.addEventListener('click', () => openModal('label-dialog'));
 
-  $('#btn-reset-demo').addEventListener('click', () => {
-    data = {
-      emails: structuredClone(DEFAULT_EMAILS),
-      labels: structuredClone(DEFAULT_LABELS),
-      rules: structuredClone(DEFAULT_RULES),
-    };
-    ui.phoneOpenEmailId = null;
-    ui.phoneLabelId = null;
-    ui.phoneFolder = 'inbox';
-    ui.phoneCategory = 'primary';
-    persist();
-    renderAll();
-    showToast('Inbox & Android screen data reset');
-  });
-
-  // Bulk triage buttons
-  $('.triage-actions-grid').addEventListener('click', (e) => {
-    const btn = e.target.closest('[data-triage]');
-    if (!btn) return;
-    const type = btn.dataset.triage;
-    let count = 0;
-
-    if (type === 'mark-promos-read') {
-      data.emails.forEach((m) => {
-        if (m.folder === 'inbox' && m.category === 'promotions' && m.unread) {
-          m.unread = false;
-          count++;
-        }
-      });
-      showToast(count ? `Marked ${count} promotion${count > 1 ? 's' : ''} as read` : 'No unread promotions left');
-    } else if (type === 'archive-read') {
-      data.emails.forEach((m) => {
-        if (m.folder === 'inbox' && !m.unread) {
-          m.folder = 'archived';
-          count++;
-        }
-      });
-      showToast(count ? `Archived ${count} read inbox message${count > 1 ? 's' : ''}` : 'No read emails in Inbox to archive');
-    } else if (type === 'star-vip') {
-      data.emails.forEach((m) => {
-        if (m.labels.includes('vip') && !m.starred) {
-          m.starred = true;
-          count++;
-        }
-      });
-      showToast(count ? `Starred ${count} VIP email${count > 1 ? 's' : ''}` : 'All VIP emails are already starred');
-    } else if (type === 'purge-junk') {
-      const before = data.emails.length;
-      data.emails = data.emails.filter((m) => m.folder !== 'spam' && m.folder !== 'trash');
-      count = before - data.emails.length;
-      showToast(count ? `Cleared ${count} spam & trash item${count > 1 ? 's' : ''}` : 'Spam & Trash already empty');
-    }
-
-    persist();
-    renderAll();
-  });
-
-  // Dashboard Label Manager
-  $('#dash-labels-list').addEventListener('click', (e) => {
-    const jump = e.target.closest('[data-dash-jump-label]');
-    if (jump) {
-      ui.phoneScreen = 'gmail';
-      ui.phoneLabelId = jump.dataset.dashJumpLabel;
+    $('#btn-reset-demo')?.addEventListener('click', () => {
+      data = {
+        emails: structuredClone(DEFAULT_EMAILS),
+        labels: structuredClone(DEFAULT_LABELS),
+        rules: structuredClone(DEFAULT_RULES),
+      };
       ui.phoneOpenEmailId = null;
-      renderAndroidPhone();
-      return;
-    }
-
-    const del = e.target.closest('[data-delete-label]');
-    if (del) {
-      const id = del.dataset.deleteLabel;
-      const lbl = getLabelById(id);
-      data.labels = data.labels.filter((l) => l.id !== id);
-      data.emails.forEach((m) => {
-        m.labels = m.labels.filter((lid) => lid !== id);
-      });
-      if (ui.phoneLabelId === id) ui.phoneLabelId = null;
-      persist();
-      renderAll();
-      showToast(`Deleted label "${lbl?.name || id}"`);
-    }
-  });
-
-  // Dashboard Rules
-  $('#dash-rules-list').addEventListener('change', (e) => {
-    const chk = e.target.closest('[data-toggle-rule]');
-    if (!chk) return;
-    const rule = data.rules.find((r) => r.id === chk.dataset.toggleRule);
-    if (rule) {
-      rule.enabled = chk.checked;
-      persist();
-      showToast(`Rule "${rule.name}" ${rule.enabled ? 'enabled' : 'disabled'}`);
-    }
-  });
-
-  $('#dash-rules-list').addEventListener('click', (e) => {
-    const del = e.target.closest('[data-delete-rule]');
-    if (!del) return;
-    data.rules = data.rules.filter((r) => r.id !== del.dataset.deleteRule);
-    persist();
-    renderAll();
-    showToast('Rule deleted');
-  });
-
-  // Dashboard Emails Manager filters & actions
-  $('#dash-search').addEventListener('input', (e) => {
-    ui.dashSearch = e.target.value;
-    renderDashboardView();
-  });
-  $('#dash-filter-folder').addEventListener('change', (e) => {
-    ui.dashFolderFilter = e.target.value;
-    renderDashboardView();
-  });
-  $('#dash-filter-status').addEventListener('change', (e) => {
-    ui.dashStatusFilter = e.target.value;
-    renderDashboardView();
-  });
-
-  $('#dash-messages-tbody').addEventListener('change', (e) => {
-    const sel = e.target.closest('[data-move-folder]');
-    if (!sel) return;
-    const email = data.emails.find((m) => m.id === sel.dataset.moveFolder);
-    if (email) {
-      email.folder = sel.value;
-      persist();
-      renderAll();
-      showToast(`Moved "${email.subject.slice(0, 26)}…" to ${sel.value}`);
-    }
-  });
-
-  $('#dash-messages-tbody').addEventListener('click', (e) => {
-    const btn = e.target.closest('[data-dash-action]');
-    if (!btn) return;
-    const email = data.emails.find((m) => m.id === btn.dataset.id);
-    if (!email) return;
-    const act = btn.dataset.dashAction;
-
-    if (act === 'open') {
-      email.unread = false;
-      ui.phoneScreen = 'gmail';
-      ui.phoneOpenEmailId = email.id;
-      ui.phoneDrawerOpen = false;
-      ui.phoneAccountOpen = false;
-      persist();
-      renderAll();
-    } else if (act === 'edit') {
-      openEmailEditor(email.id);
-    } else if (act === 'toggleRead') {
-      email.unread = !email.unread;
-      persist();
-      renderAll();
-    } else if (act === 'star') {
-      email.starred = !email.starred;
-      persist();
-      renderAll();
-    }
-  });
-
-  // ================= ANDROID PHONE INTERACTIONS =================
-  const cycleWallpaper = () => {
-    ui.wallpaperIdx = (ui.wallpaperIdx + 1) % WALLPAPERS.length;
-    renderAndroidPhone();
-  };
-
-  $('#btn-phone-go-home').addEventListener('click', () => {
-    ui.phoneScreen = 'home';
-    ui.phoneDrawerOpen = false;
-    ui.phoneAccountOpen = false;
-    renderAndroidPhone();
-  });
-
-  $('#btn-phone-go-gmail').addEventListener('click', () => {
-    ui.phoneScreen = 'gmail';
-    renderAndroidPhone();
-  });
-
-  $('#btn-android-wallpaper').addEventListener('click', cycleWallpaper);
-  $('#android-app-settings').addEventListener('click', cycleWallpaper);
-
-  // Toggle hidden cursor inside the mobile screen only (default: hidden)
-  $('#btn-android-cursor').addEventListener('click', () => {
-    const dev = $('#android-device');
-    const btn = $('#btn-android-cursor');
-    const hidden = dev.classList.toggle('hide-cursor');
-    $('#m-detail-html-host')?.classList.toggle('hide-cursor', hidden);
-    btn.classList.toggle('active', hidden);
-    btn.setAttribute('aria-pressed', String(hidden));
-    btn.textContent = hidden ? 'No Cursor' : 'Cursor On';
-  });
-
-  // Touch-style drag-to-scroll inside mobile scrollable panes (works seamlessly alongside mouse wheel & clicks)
-  const enableTouchDragScroll = (el) => {
-    if (!el) return;
-    let pointerDown = false;
-    let startY = 0;
-    let startScrollTop = 0;
-    let dragged = false;
-
-    el.addEventListener('pointerdown', (e) => {
-      if (e.button !== 0) return;
-      if (e.target.closest('input, textarea, select')) return;
-      pointerDown = true;
-      dragged = false;
-      startY = e.clientY;
-      startScrollTop = el.scrollTop;
-    });
-
-    window.addEventListener('pointermove', (e) => {
-      if (!pointerDown) return;
-      const dy = e.clientY - startY;
-      if (Math.abs(dy) > 6) {
-        dragged = true;
-        $('#android-screen').classList.add('is-dragging');
-      }
-      if (dragged) {
-        el.scrollTop = startScrollTop - dy;
-      }
-    });
-
-    window.addEventListener('pointerup', () => {
-      if (!pointerDown) return;
-      pointerDown = false;
-      $('#android-screen').classList.remove('is-dragging');
-      if (dragged) {
-        el.dataset.justDragged = '1';
-        setTimeout(() => {
-          delete el.dataset.justDragged;
-        }, 60);
-      }
-    });
-
-    el.addEventListener(
-      'click',
-      (e) => {
-        if (el.dataset.justDragged === '1') {
-          e.preventDefault();
-          e.stopPropagation();
-        }
-      },
-      true
-    );
-  };
-
-  enableTouchDragScroll($('#android-gmail-list'));
-  enableTouchDragScroll($('#android-gmail-detail'));
-  enableTouchDragScroll($('#m-account-overlay'));
-  enableTouchDragScroll($('#m-gmail-drawer'));
-
-  $('#android-app-gmail').addEventListener('click', () => {
-    ui.phoneScreen = 'gmail';
-    ui.phoneOpenEmailId = null;
-    renderAndroidPhone();
-  });
-
-  $('#android-notif-card').addEventListener('click', (e) => {
-    const id = e.currentTarget.dataset.emailId;
-    ui.phoneScreen = 'gmail';
-    if (id) {
-      const email = data.emails.find((m) => m.id === id);
-      if (email) email.unread = false;
-      ui.phoneOpenEmailId = id;
-      persist();
-      renderAll();
-    } else {
-      renderAndroidPhone();
-    }
-  });
-
-  $('#btn-android-home-pill').addEventListener('click', () => {
-    ui.phoneScreen = 'home';
-    ui.phoneDrawerOpen = false;
-    ui.phoneAccountOpen = false;
-    renderAndroidPhone();
-  });
-
-  $$('[data-android-app]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      showToast(`${btn.dataset.androidApp} icon tapped on Android Home Screen`);
-    });
-  });
-
-  // Mobile Gmail search
-  $('#m-gmail-search-input').addEventListener('input', (e) => {
-    ui.phoneSearch = e.target.value;
-    renderMobileList();
-  });
-
-  // Mobile Gmail drawer & account overlay
-  $('#btn-m-drawer-open').addEventListener('click', () => {
-    ui.phoneDrawerOpen = true;
-    renderAndroidPhone();
-  });
-  $('#m-drawer-backdrop').addEventListener('click', () => {
-    ui.phoneDrawerOpen = false;
-    renderAndroidPhone();
-  });
-  $('#m-drawer-items').addEventListener('click', (e) => {
-    const catBtn = e.target.closest('[data-m-cat]');
-    const folBtn = e.target.closest('[data-m-folder]');
-    const lblBtn = e.target.closest('[data-m-label]');
-    if (catBtn) {
+      ui.phoneLabelId = null;
       ui.phoneFolder = 'inbox';
-      ui.phoneCategory = catBtn.dataset.mCat;
-      ui.phoneLabelId = null;
-    } else if (folBtn) {
-      ui.phoneFolder = folBtn.dataset.mFolder;
-      ui.phoneLabelId = null;
-    } else if (lblBtn) {
-      ui.phoneLabelId = lblBtn.dataset.mLabel;
-    } else {
-      return;
-    }
-    ui.phoneOpenEmailId = null;
-    ui.phoneDrawerOpen = false;
-    renderAndroidPhone();
-  });
-
-  $('#btn-m-account').addEventListener('click', () => {
-    ui.phoneAccountOpen = true;
-    renderAndroidPhone();
-  });
-  $('#btn-m-acc-close').addEventListener('click', () => {
-    ui.phoneAccountOpen = false;
-    renderAndroidPhone();
-  });
-  $('#btn-m-acc-collapse').addEventListener('click', () => {
-    const col = $('#m-acc-collapsible');
-    const btn = $('#btn-m-acc-collapse');
-    col.hidden = !col.hidden;
-    btn.classList.toggle('collapsed', col.hidden);
-    btn.setAttribute('aria-expanded', String(!col.hidden));
-  });
-  $$('[data-acc-toast]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      showToast(btn.dataset.accToast);
+      ui.phoneCategory = 'primary';
+      persist();
+      renderAll();
+      showToast('Inbox & mobile data reset');
     });
-  });
 
-  // Mobile Gmail list clicks (star vs open email)
-  $('#android-gmail-list').addEventListener('click', (e) => {
-    const starBtn = e.target.closest('[data-m-star-id]');
-    if (starBtn) {
-      e.stopPropagation();
-      const email = data.emails.find((m) => m.id === starBtn.dataset.mStarId);
+    // Bulk triage buttons
+    $('.triage-actions-grid')?.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-triage]');
+      if (!btn) return;
+      const type = btn.dataset.triage;
+      let count = 0;
+
+      if (type === 'mark-promos-read') {
+        data.emails.forEach((m) => {
+          if (m.folder === 'inbox' && m.category === 'promotions' && m.unread) {
+            m.unread = false;
+            count++;
+          }
+        });
+        showToast(count ? `Marked ${count} promotion${count > 1 ? 's' : ''} as read` : 'No unread promotions left');
+      } else if (type === 'archive-read') {
+        data.emails.forEach((m) => {
+          if (m.folder === 'inbox' && !m.unread) {
+            m.folder = 'archived';
+            count++;
+          }
+        });
+        showToast(count ? `Archived ${count} read inbox message${count > 1 ? 's' : ''}` : 'No read emails in Inbox to archive');
+      } else if (type === 'star-vip') {
+        data.emails.forEach((m) => {
+          if (m.labels.includes('vip') && !m.starred) {
+            m.starred = true;
+            count++;
+          }
+        });
+        showToast(count ? `Starred ${count} VIP email${count > 1 ? 's' : ''}` : 'All VIP emails are already starred');
+      } else if (type === 'purge-junk') {
+        const before = data.emails.length;
+        data.emails = data.emails.filter((m) => m.folder !== 'spam' && m.folder !== 'trash');
+        count = before - data.emails.length;
+        showToast(count ? `Cleared ${count} spam & trash item${count > 1 ? 's' : ''}` : 'Spam & Trash already empty');
+      }
+
+      persist();
+      renderAll();
+    });
+
+    // Dashboard Label Manager
+    $('#dash-labels-list')?.addEventListener('click', (e) => {
+      const jump = e.target.closest('[data-dash-jump-label]');
+      if (jump) {
+        if ($('#android-screen')) {
+          ui.phoneScreen = 'gmail';
+          ui.phoneLabelId = jump.dataset.dashJumpLabel;
+          ui.phoneOpenEmailId = null;
+          renderAndroidPhone();
+        } else {
+          window.open(`/?label=${encodeURIComponent(jump.dataset.dashJumpLabel)}`, '_blank', 'noopener');
+        }
+        return;
+      }
+
+      const del = e.target.closest('[data-delete-label]');
+      if (del) {
+        const id = del.dataset.deleteLabel;
+        const lbl = getLabelById(id);
+        data.labels = data.labels.filter((l) => l.id !== id);
+        data.emails.forEach((m) => {
+          m.labels = m.labels.filter((lid) => lid !== id);
+        });
+        if (ui.phoneLabelId === id) ui.phoneLabelId = null;
+        persist();
+        renderAll();
+        showToast(`Deleted label "${lbl?.name || id}"`);
+      }
+    });
+
+    // Dashboard Rules
+    $('#dash-rules-list')?.addEventListener('change', (e) => {
+      const chk = e.target.closest('[data-toggle-rule]');
+      if (!chk) return;
+      const rule = data.rules.find((r) => r.id === chk.dataset.toggleRule);
+      if (rule) {
+        rule.enabled = chk.checked;
+        persist();
+        showToast(`Rule "${rule.name}" ${rule.enabled ? 'enabled' : 'disabled'}`);
+      }
+    });
+
+    $('#dash-rules-list')?.addEventListener('click', (e) => {
+      const del = e.target.closest('[data-delete-rule]');
+      if (!del) return;
+      data.rules = data.rules.filter((r) => r.id !== del.dataset.deleteRule);
+      persist();
+      renderAll();
+      showToast('Rule deleted');
+    });
+
+    // Dashboard Emails Manager filters & actions
+    $('#dash-search')?.addEventListener('input', (e) => {
+      ui.dashSearch = e.target.value;
+      renderDashboardView();
+    });
+    $('#dash-filter-folder')?.addEventListener('change', (e) => {
+      ui.dashFolderFilter = e.target.value;
+      renderDashboardView();
+    });
+    $('#dash-filter-status')?.addEventListener('change', (e) => {
+      ui.dashStatusFilter = e.target.value;
+      renderDashboardView();
+    });
+
+    $('#dash-messages-tbody')?.addEventListener('change', (e) => {
+      const sel = e.target.closest('[data-move-folder]');
+      if (!sel) return;
+      const email = data.emails.find((m) => m.id === sel.dataset.moveFolder);
       if (email) {
+        email.folder = sel.value;
+        persist();
+        renderAll();
+        showToast(`Moved "${email.subject.slice(0, 26)}…" to ${sel.value}`);
+      }
+    });
+
+    $('#dash-messages-tbody')?.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-dash-action]');
+      if (!btn) return;
+      const email = data.emails.find((m) => m.id === btn.dataset.id);
+      if (!email) return;
+      const act = btn.dataset.dashAction;
+
+      if (act === 'open') {
+        email.unread = false;
+        persist();
+        if ($('#android-screen')) {
+          ui.phoneScreen = 'gmail';
+          ui.phoneOpenEmailId = email.id;
+          ui.phoneDrawerOpen = false;
+          ui.phoneAccountOpen = false;
+          renderAll();
+        } else {
+          renderAll();
+          window.open(`/?email=${encodeURIComponent(email.id)}`, '_blank', 'noopener');
+        }
+      } else if (act === 'edit') {
+        openEmailEditor(email.id);
+      } else if (act === 'toggleRead') {
+        email.unread = !email.unread;
+        persist();
+        renderAll();
+      } else if (act === 'star') {
         email.starred = !email.starred;
         persist();
         renderAll();
       }
-      return;
-    }
+    });
+  }
 
-    const row = e.target.closest('[data-m-email-id]');
-    if (row) {
-      const email = data.emails.find((m) => m.id === row.dataset.mEmailId);
+  // ================= ANDROID PHONE INTERACTIONS =================
+  if ($('#android-screen')) {
+    const cycleWallpaper = () => {
+      ui.wallpaperIdx = (ui.wallpaperIdx + 1) % WALLPAPERS.length;
+      renderAndroidPhone();
+    };
+
+    $('#btn-phone-go-home')?.addEventListener('click', () => {
+      ui.phoneScreen = 'home';
+      ui.phoneDrawerOpen = false;
+      ui.phoneAccountOpen = false;
+      renderAndroidPhone();
+    });
+
+    $('#btn-phone-go-gmail')?.addEventListener('click', () => {
+      ui.phoneScreen = 'gmail';
+      renderAndroidPhone();
+    });
+
+    $('#btn-android-wallpaper')?.addEventListener('click', cycleWallpaper);
+    $('#android-app-settings')?.addEventListener('click', cycleWallpaper);
+
+    $('#btn-android-cursor')?.addEventListener('click', () => {
+      const dev = $('#android-device');
+      const btn = $('#btn-android-cursor');
+      if (!dev || !btn) return;
+      const hidden = dev.classList.toggle('hide-cursor');
+      $('#m-detail-html-host')?.classList.toggle('hide-cursor', hidden);
+      btn.classList.toggle('active', hidden);
+      btn.setAttribute('aria-pressed', String(hidden));
+      btn.textContent = hidden ? 'No Cursor' : 'Cursor On';
+    });
+
+    const enableTouchDragScroll = (el) => {
+      if (!el) return;
+      let pointerDown = false;
+      let startY = 0;
+      let startScrollTop = 0;
+      let dragged = false;
+
+      el.addEventListener('pointerdown', (e) => {
+        if (e.button !== 0) return;
+        if (e.target.closest('input, textarea, select')) return;
+        pointerDown = true;
+        dragged = false;
+        startY = e.clientY;
+        startScrollTop = el.scrollTop;
+      });
+
+      window.addEventListener('pointermove', (e) => {
+        if (!pointerDown) return;
+        const dy = e.clientY - startY;
+        if (Math.abs(dy) > 6) {
+          dragged = true;
+          $('#android-screen')?.classList.add('is-dragging');
+        }
+        if (dragged) {
+          el.scrollTop = startScrollTop - dy;
+        }
+      });
+
+      window.addEventListener('pointerup', () => {
+        if (!pointerDown) return;
+        pointerDown = false;
+        $('#android-screen')?.classList.remove('is-dragging');
+        if (dragged) {
+          el.dataset.justDragged = '1';
+          setTimeout(() => {
+            delete el.dataset.justDragged;
+          }, 60);
+        }
+      });
+
+      el.addEventListener(
+        'click',
+        (e) => {
+          if (el.dataset.justDragged === '1') {
+            e.preventDefault();
+            e.stopPropagation();
+          }
+        },
+        true
+      );
+    };
+
+    enableTouchDragScroll($('#android-gmail-list'));
+    enableTouchDragScroll($('#android-gmail-detail'));
+    enableTouchDragScroll($('#m-account-overlay'));
+    enableTouchDragScroll($('#m-gmail-drawer'));
+
+    $('#android-app-gmail')?.addEventListener('click', () => {
+      ui.phoneScreen = 'gmail';
+      ui.phoneOpenEmailId = null;
+      renderAndroidPhone();
+    });
+
+    $('#android-notif-card')?.addEventListener('click', (e) => {
+      const id = e.currentTarget.dataset.emailId;
+      ui.phoneScreen = 'gmail';
+      if (id) {
+        const email = data.emails.find((m) => m.id === id);
+        if (email) email.unread = false;
+        ui.phoneOpenEmailId = id;
+        persist();
+        renderAll();
+      } else {
+        renderAndroidPhone();
+      }
+    });
+
+    $('#btn-android-home-pill')?.addEventListener('click', () => {
+      ui.phoneScreen = 'home';
+      ui.phoneDrawerOpen = false;
+      ui.phoneAccountOpen = false;
+      renderAndroidPhone();
+    });
+
+    $$('[data-android-app]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        showToast(`${btn.dataset.androidApp} icon tapped on Android Home Screen`);
+      });
+    });
+
+    $('#m-gmail-search-input')?.addEventListener('input', (e) => {
+      ui.phoneSearch = e.target.value;
+      renderMobileList();
+    });
+
+    $('#btn-m-drawer-open')?.addEventListener('click', () => {
+      ui.phoneDrawerOpen = true;
+      renderAndroidPhone();
+    });
+    $('#m-drawer-backdrop')?.addEventListener('click', () => {
+      ui.phoneDrawerOpen = false;
+      renderAndroidPhone();
+    });
+    $('#m-drawer-items')?.addEventListener('click', (e) => {
+      const catBtn = e.target.closest('[data-m-cat]');
+      const folBtn = e.target.closest('[data-m-folder]');
+      const lblBtn = e.target.closest('[data-m-label]');
+      if (catBtn) {
+        ui.phoneFolder = 'inbox';
+        ui.phoneCategory = catBtn.dataset.mCat;
+        ui.phoneLabelId = null;
+      } else if (folBtn) {
+        ui.phoneFolder = folBtn.dataset.mFolder;
+        ui.phoneLabelId = null;
+      } else if (lblBtn) {
+        ui.phoneLabelId = lblBtn.dataset.mLabel;
+      } else {
+        return;
+      }
+      ui.phoneOpenEmailId = null;
+      ui.phoneDrawerOpen = false;
+      renderAndroidPhone();
+    });
+
+    $('#btn-m-account')?.addEventListener('click', () => {
+      ui.phoneAccountOpen = true;
+      renderAndroidPhone();
+    });
+    $('#btn-m-acc-close')?.addEventListener('click', () => {
+      ui.phoneAccountOpen = false;
+      renderAndroidPhone();
+    });
+    $('#btn-m-acc-collapse')?.addEventListener('click', () => {
+      const col = $('#m-acc-collapsible');
+      const btn = $('#btn-m-acc-collapse');
+      col.hidden = !col.hidden;
+      btn.classList.toggle('collapsed', col.hidden);
+      btn.setAttribute('aria-expanded', String(!col.hidden));
+    });
+    $$('[data-acc-toast]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        showToast(btn.dataset.accToast);
+      });
+    });
+
+    $('#android-gmail-list')?.addEventListener('click', (e) => {
+      const starBtn = e.target.closest('[data-m-star-id]');
+      if (starBtn) {
+        e.stopPropagation();
+        const email = data.emails.find((m) => m.id === starBtn.dataset.mStarId);
+        if (email) {
+          email.starred = !email.starred;
+          persist();
+          renderAll();
+        }
+        return;
+      }
+
+      const row = e.target.closest('[data-m-email-id]');
+      if (row) {
+        const email = data.emails.find((m) => m.id === row.dataset.mEmailId);
+        if (email) {
+          email.unread = false;
+          ui.phoneOpenEmailId = email.id;
+          persist();
+          renderAll();
+        }
+      }
+    });
+
+    $('#btn-m-detail-back')?.addEventListener('click', () => {
+      ui.phoneOpenEmailId = null;
+      renderAndroidPhone();
+    });
+    $('#m-act-archive')?.addEventListener('click', () => {
+      const email = data.emails.find((m) => m.id === ui.phoneOpenEmailId);
       if (email) {
-        email.unread = false;
-        ui.phoneOpenEmailId = email.id;
+        email.folder = 'archived';
+        ui.phoneOpenEmailId = null;
         persist();
         renderAll();
       }
-    }
-  });
-
-  // Mobile Gmail detail header actions
-  $('#btn-m-detail-back').addEventListener('click', () => {
-    ui.phoneOpenEmailId = null;
-    renderAndroidPhone();
-  });
-  $('#m-act-archive').addEventListener('click', () => {
-    const email = data.emails.find((m) => m.id === ui.phoneOpenEmailId);
-    if (email) {
-      email.folder = 'archived';
-      ui.phoneOpenEmailId = null;
-      persist();
-      renderAll();
-      showToast('Archived email');
-    }
-  });
-  $('#m-act-trash').addEventListener('click', () => {
-    const email = data.emails.find((m) => m.id === ui.phoneOpenEmailId);
-    if (email) {
-      email.folder = 'trash';
-      ui.phoneOpenEmailId = null;
-      persist();
-      renderAll();
-      showToast('Moved to Trash');
-    }
-  });
-  $('#m-act-unread').addEventListener('click', () => {
-    const email = data.emails.find((m) => m.id === ui.phoneOpenEmailId);
-    if (email) {
-      email.unread = true;
-      ui.phoneOpenEmailId = null;
-      persist();
-      renderAll();
-      showToast('Marked as unread');
-    }
-  });
-  $('#m-act-edit').addEventListener('click', () => {
-    if (ui.phoneOpenEmailId) openEmailEditor(ui.phoneOpenEmailId);
-  });
-
-  $('#btn-m-compose').addEventListener('click', () => {
-    openEmailEditor(null, {
-      sender: ACCOUNT_PROFILE.name,
-      senderEmail: ACCOUNT_PROFILE.email,
-      folder: 'sent',
-      unread: false,
     });
-  });
+    $('#m-act-trash')?.addEventListener('click', () => {
+      const email = data.emails.find((m) => m.id === ui.phoneOpenEmailId);
+      if (email) {
+        email.folder = 'trash';
+        ui.phoneOpenEmailId = null;
+        persist();
+        renderAll();
+      }
+    });
+    $('#m-act-unread')?.addEventListener('click', () => {
+      const email = data.emails.find((m) => m.id === ui.phoneOpenEmailId);
+      if (email) {
+        email.unread = true;
+        ui.phoneOpenEmailId = null;
+        persist();
+        renderAll();
+      }
+    });
+    $('#m-act-edit')?.addEventListener('click', () => {
+      if (ui.phoneOpenEmailId && $('#email-editor-dialog')) {
+        openEmailEditor(ui.phoneOpenEmailId);
+      }
+    });
 
-  $('#btn-m-tab-mail').addEventListener('click', () => {
-    ui.phoneOpenEmailId = null;
-    renderAndroidPhone();
-  });
-  $('#btn-m-tab-meet').addEventListener('click', () => {
-    showToast('Google Meet tab inside Android Gmail');
-  });
+    $('#btn-m-compose')?.addEventListener('click', () => {
+      if ($('#email-editor-dialog')) {
+        openEmailEditor(null, {
+          sender: ACCOUNT_PROFILE.name,
+          senderEmail: ACCOUNT_PROFILE.email,
+          folder: 'sent',
+          unread: false,
+        });
+      }
+    });
+
+    $('#btn-m-tab-mail')?.addEventListener('click', () => {
+      ui.phoneOpenEmailId = null;
+      renderAndroidPhone();
+    });
+    $('#btn-m-tab-meet')?.addEventListener('click', () => {
+      showToast('Google Meet');
+    });
+  }
 
   // ================= MODAL DIALOGS & RICH EDITOR =================
   $$('[data-close-dialog]').forEach((btn) => {
@@ -1765,44 +1778,45 @@ function wireEvents() {
     });
   });
 
-  $('#rule-action-type').addEventListener('change', (e) => {
-    $('#rule-action-label-wrap').hidden = e.target.value !== 'label';
-  });
-
-  $('#rule-form').addEventListener('submit', (e) => {
-    e.preventDefault();
-    const actionType = $('#rule-action-type').value;
-    data.rules.unshift({
-      id: `rule-${Date.now()}`,
-      name: $('#rule-name').value.trim(),
-      conditionType: $('#rule-cond-type').value,
-      conditionValue: $('#rule-cond-value').value.trim(),
-      actionType,
-      actionValue: actionType === 'label' ? $('#rule-action-label').value : '',
-      enabled: true,
-      matchCount: 0,
+  if ($('#email-editor-form')) {
+    $('#rule-action-type')?.addEventListener('change', (e) => {
+      $('#rule-action-label-wrap').hidden = e.target.value !== 'label';
     });
-    $('#rule-form').reset();
-    $('#rule-action-label-wrap').hidden = false;
-    $('#rule-dialog').close();
-    persist();
-    renderAll();
-    showToast('Auto-filter rule created');
-  });
 
-  $('#label-form').addEventListener('submit', (e) => {
-    e.preventDefault();
-    const name = $('#label-name-input').value.trim();
-    if (!name) return;
-    const [color, bg] = $('input[name="labelColor"]:checked').value.split('|');
-    const id = name.toLowerCase().replace(/[^a-z0-9]+/g, '-') + '-' + Date.now().toString(36).slice(-3);
-    data.labels.push({ id, name, color, bg });
-    $('#label-form').reset();
-    $('#label-dialog').close();
-    persist();
-    renderAll();
-    showToast(`Created label "${name}"`);
-  });
+    $('#rule-form')?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const actionType = $('#rule-action-type').value;
+      data.rules.unshift({
+        id: `rule-${Date.now()}`,
+        name: $('#rule-name').value.trim(),
+        conditionType: $('#rule-cond-type').value,
+        conditionValue: $('#rule-cond-value').value.trim(),
+        actionType,
+        actionValue: actionType === 'label' ? $('#rule-action-label').value : '',
+        enabled: true,
+        matchCount: 0,
+      });
+      $('#rule-form').reset();
+      $('#rule-action-label-wrap').hidden = false;
+      $('#rule-dialog').close();
+      persist();
+      renderAll();
+      showToast('Auto-filter rule created');
+    });
+
+    $('#label-form')?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = $('#label-name-input').value.trim();
+      if (!name) return;
+      const [color, bg] = $('input[name="labelColor"]:checked').value.split('|');
+      const id = name.toLowerCase().replace(/[^a-z0-9]+/g, '-') + '-' + Date.now().toString(36).slice(-3);
+      data.labels.push({ id, name, color, bg });
+      $('#label-form').reset();
+      $('#label-dialog').close();
+      persist();
+      renderAll();
+      showToast(`Created label "${name}"`);
+    });
 
   // Rich Editor controls
   $$('input[name="emBodyFormat"]').forEach((radio) => {
@@ -2105,15 +2119,24 @@ function wireEvents() {
     renderAll();
   });
 
-  $('#btn-em-delete-perm').addEventListener('click', () => {
-    const editId = $('#em-edit-id').value.trim();
-    if (!editId) return;
-    data.emails = data.emails.filter((m) => m.id !== editId);
-    if (ui.phoneOpenEmailId === editId) ui.phoneOpenEmailId = null;
-    $('#email-editor-dialog').close();
-    persist();
-    renderAll();
-    showToast('Email permanently deleted');
+    $('#btn-em-delete-perm').addEventListener('click', () => {
+      const editId = $('#em-edit-id').value.trim();
+      if (!editId) return;
+      data.emails = data.emails.filter((m) => m.id !== editId);
+      if (ui.phoneOpenEmailId === editId) ui.phoneOpenEmailId = null;
+      $('#email-editor-dialog').close();
+      persist();
+      renderAll();
+      showToast('Email permanently deleted');
+    });
+  }
+
+  // Live cross-tab sync between /dashboard and / (main mobile screen)
+  window.addEventListener('storage', (ev) => {
+    if (ev.key === STORAGE_KEY) {
+      data = loadState();
+      renderAll();
+    }
   });
 
   // Fallback for <dialog closedby="any">
@@ -2163,6 +2186,15 @@ function wireEvents() {
 }
 
 // ================= INIT =================
+const urlParams = new URLSearchParams(window.location.search);
+if (urlParams.get('email')) {
+  ui.phoneScreen = 'gmail';
+  ui.phoneOpenEmailId = urlParams.get('email');
+} else if (urlParams.get('label')) {
+  ui.phoneScreen = 'gmail';
+  ui.phoneLabelId = urlParams.get('label');
+}
+
 wireEvents();
 renderAll();
 setInterval(updateAndroidClock, 15000);

@@ -1,7 +1,7 @@
 export const ACCOUNT_PROFILE = {
   name: 'Animesh Chahal',
   email: 'animeshchd135@gmail.com',
-  avatarUrl: './assets/profile-logo.png',
+  avatarUrl: '/assets/profile-logo.png',
 };
 
 export const DEFAULT_LABELS = [
