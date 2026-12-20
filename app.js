@@ -37,6 +37,8 @@ const ui = {
   phoneLabelId: null,
   phoneSearch: '',
   phoneOpenEmailId: null,
+  phoneDetailInfoOpenForId: null,
+  phoneDetailSecOpenForId: null,
   phoneDrawerOpen: false,
   phoneAccountOpen: false,
   wallpaperIdx: 0,
@@ -869,10 +871,15 @@ function renderAndroidPhone() {
     const email = data.emails.find((m) => m.id === ui.phoneOpenEmailId);
     if (!email) {
       ui.phoneOpenEmailId = null;
+      ui.phoneDetailInfoOpenForId = null;
+      ui.phoneDetailSecOpenForId = null;
     } else {
       renderMobileDetail(email);
       return;
     }
+  } else {
+    ui.phoneDetailInfoOpenForId = null;
+    ui.phoneDetailSecOpenForId = null;
   }
 
   renderMobileList();
@@ -973,6 +980,33 @@ function renderMobileList() {
     .join('');
 }
 
+function formatAndroidDetailDate(email) {
+  if (email.isoDate) {
+    const parts = String(email.isoDate).split('-').map(Number);
+    if (parts.length === 3 && parts.every((n) => Number.isFinite(n))) {
+      const [y, m, d] = parts;
+      const mon = MONTHS_SHORT[m - 1] || 'Dec';
+      const timeStr = email.isoTime && /^\d{1,2}:\d{2}/.test(email.isoTime)
+        ? email.isoTime.slice(0, 5).padStart(5, '0')
+        : '12:00';
+      return `${d} ${mon} ${y}, ${timeStr}`;
+    }
+  }
+  if (email.dateFull) {
+    const parsed = new Date(email.dateFull);
+    if (!Number.isNaN(parsed.getTime())) {
+      const d = parsed.getDate();
+      const mon = MONTHS_SHORT[parsed.getMonth()];
+      const y = parsed.getFullYear();
+      const hh = String(parsed.getHours()).padStart(2, '0');
+      const mm = String(parsed.getMinutes()).padStart(2, '0');
+      return `${d} ${mon} ${y}, ${hh}:${mm}`;
+    }
+    return email.dateFull;
+  }
+  return email.time || '';
+}
+
 function renderMobileDetail(email) {
   $('#m-gmail-list-header').hidden = true;
   $('#m-gmail-detail-header').hidden = false;
@@ -984,6 +1018,23 @@ function renderMobileDetail(email) {
 
   const isHtml = email.bodyFormat === 'html';
   const avatarHtml = buildMobileAvatarHtml(email);
+  const isSent = email.folder === 'sent';
+  const rawRecipient = String(email.sender || '').replace(/^To:\s*/i, '').trim();
+  const displaySender = isSent ? ACCOUNT_PROFILE.name : email.sender;
+  const toSummaryLabel = isSent ? `to ${rawRecipient || 'recipient'}` : 'to me';
+  const fromName = isSent ? ACCOUNT_PROFILE.name : email.sender;
+  const fromEmail = isSent
+    ? ACCOUNT_PROFILE.email
+    : (email.senderEmail || `${String(email.sender || 'sender').toLowerCase().replace(/[^a-z0-9]+/g, '')}@mail.com`);
+  const toEmail = isSent
+    ? (email.senderEmail && email.senderEmail.toLowerCase() !== ACCOUNT_PROFILE.email.toLowerCase()
+        ? email.senderEmail
+        : rawRecipient || ACCOUNT_PROFILE.email)
+    : ACCOUNT_PROFILE.email;
+  const detailDateStr = formatAndroidDetailDate(email);
+  const mailedByDomain = (fromEmail.split('@')[1] || 'gmail.com').toLowerCase();
+  const isInfoOpen = ui.phoneDetailInfoOpenForId === email.id;
+  const isSecOpen = ui.phoneDetailSecOpenForId === email.id;
 
   const labelsHtml = email.labels
     .map((lid) => {
@@ -1035,11 +1086,66 @@ function renderMobileDetail(email) {
       ${avatarHtml}
       <div class="m-detail-sender-col">
         <div class="m-detail-sender-line">
-          <strong class="m-detail-sender-name">${esc(email.sender)}</strong>
+          <strong class="m-detail-sender-name">${esc(displaySender)}</strong>
           <span class="m-detail-time">${esc(email.time)}</span>
         </div>
-        <div class="m-detail-to-line">to me (${esc(ACCOUNT_PROFILE.email)})</div>
-        <div class="m-detail-date-sub">${esc(email.dateFull)}</div>
+        <button type="button" class="m-detail-to-toggle" id="btn-m-detail-toggle" aria-expanded="${isInfoOpen}" aria-controls="m-detail-info-card">
+          <span class="m-detail-to-text">${esc(toSummaryLabel)}</span>
+          <svg class="m-detail-chevron${isInfoOpen ? ' open' : ''}" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 9l6 6 6-6"/>
+          </svg>
+        </button>
+      </div>
+      <div class="m-detail-inline-actions">
+        <button type="button" class="m-detail-inline-btn" id="m-hdr-react" aria-label="Add emoji reaction" title="Add reaction">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9.2"/>
+            <circle cx="9" cy="10" r="1.2" fill="currentColor" stroke="none"/>
+            <circle cx="15" cy="10" r="1.2" fill="currentColor" stroke="none"/>
+            <path d="M8.4 14.1h7.2a3.6 3.6 0 0 1-7.2 0Z" fill="currentColor" stroke="none"/>
+          </svg>
+        </button>
+        <button type="button" class="m-detail-inline-btn" id="m-hdr-reply" aria-label="Reply" title="Reply">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="9 14 4 9 9 4"/>
+            <path d="M20 19v-5a5 5 0 0 0-5-5H4"/>
+          </svg>
+        </button>
+        <button type="button" class="m-detail-inline-btn" id="m-hdr-more" aria-label="More options" title="More options">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
+            <circle cx="12" cy="5.5" r="1.75"/>
+            <circle cx="12" cy="12" r="1.75"/>
+            <circle cx="12" cy="18.5" r="1.75"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <div class="m-detail-info-card" id="m-detail-info-card" ${isInfoOpen ? '' : 'hidden'}>
+      <span class="m-info-label">From</span>
+      <div class="m-info-val">
+        <span class="m-info-sender">${esc(fromName)}</span>
+        <span class="m-info-dot">&bull;</span>
+        <span class="m-info-muted">${esc(fromEmail)}</span>
+      </div>
+      <span class="m-info-label">To</span>
+      <div class="m-info-val m-info-muted">${esc(toEmail)}</div>
+      <span class="m-info-label">Date</span>
+      <div class="m-info-val m-info-dark">${esc(detailDateStr)}</div>
+      <span class="m-info-label m-info-lock" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="5" y="10.5" width="14" height="10" rx="2"/>
+          <path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/>
+          <circle cx="12" cy="15.5" r="1.2" fill="currentColor" stroke="none"/>
+        </svg>
+      </span>
+      <div class="m-info-val m-info-sec-col">
+        <div class="m-info-dark">Standard encryption (TLS).</div>
+        <button type="button" class="m-info-sec-link" id="btn-m-detail-sec" aria-expanded="${isSecOpen}">See security details</button>
+        <div class="m-info-sec-extra" id="m-detail-sec-extra" ${isSecOpen ? '' : 'hidden'}>
+          <div><span>mailed-by</span> ${esc(mailedByDomain)}</div>
+          <div><span>signed-by</span> ${esc(mailedByDomain)}</div>
+          <div><span>security</span> Standard encryption (TLS)</div>
+        </div>
       </div>
     </div>
     ${isHtml ? '<div id="m-detail-html-host" class="m-detail-html-host"></div>' : `<div class="m-detail-body">${esc(email.body)}</div>`}
@@ -1060,13 +1166,37 @@ function renderMobileDetail(email) {
     renderSafeHtmlInShadow($('#m-detail-html-host'), email.body);
   }
 
+  const toggleDetailsCard = () => {
+    const card = $('#m-detail-info-card');
+    const btn = $('#btn-m-detail-toggle');
+    const chevron = btn?.querySelector('.m-detail-chevron');
+    if (!card || !btn) return;
+    const willOpen = card.hidden;
+    card.hidden = !willOpen;
+    btn.setAttribute('aria-expanded', String(willOpen));
+    chevron?.classList.toggle('open', willOpen);
+    ui.phoneDetailInfoOpenForId = willOpen ? email.id : null;
+  };
+
+  $('#btn-m-detail-toggle')?.addEventListener('click', toggleDetailsCard);
+
+  $('#btn-m-detail-sec')?.addEventListener('click', () => {
+    const extra = $('#m-detail-sec-extra');
+    const secBtn = $('#btn-m-detail-sec');
+    if (!extra || !secBtn) return;
+    const willOpen = extra.hidden;
+    extra.hidden = !willOpen;
+    secBtn.setAttribute('aria-expanded', String(willOpen));
+    ui.phoneDetailSecOpenForId = willOpen ? email.id : null;
+  });
+
   $('#m-detail-star-btn')?.addEventListener('click', () => {
     email.starred = !email.starred;
     persist();
     renderAll();
   });
 
-  $('#m-btn-reply')?.addEventListener('click', () => {
+  const handleReply = () => {
     openEmailEditor(null, {
       sender: `To: ${email.sender}`,
       senderEmail: ACCOUNT_PROFILE.email,
@@ -1074,7 +1204,12 @@ function renderMobileDetail(email) {
       folder: 'sent',
       unread: false,
     });
-  });
+  };
+
+  $('#m-hdr-reply')?.addEventListener('click', handleReply);
+  $('#m-btn-reply')?.addEventListener('click', handleReply);
+
+  $('#m-hdr-more')?.addEventListener('click', toggleDetailsCard);
 
   $('#m-btn-forward')?.addEventListener('click', () => {
     openEmailEditor(null, {
