@@ -4784,7 +4784,7 @@ textarea.code-mode {
 .m-detail-meta {
   display: flex;
   align-items: center;
-  gap: 3cqi;
+  gap: 2.4cqi;
   margin-bottom: 3.6cqi;
   padding-bottom: 0;
   border-bottom: none;
@@ -4867,7 +4867,7 @@ textarea.code-mode {
 .m-detail-inline-actions {
   display: inline-flex;
   align-items: center;
-  gap: clamp(2px, 1cqi, 5px);
+  gap: clamp(1px, 0.8cqi, 4px);
   flex-shrink: 0;
 }
 
@@ -4875,8 +4875,8 @@ textarea.code-mode {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: clamp(30px, 8.6cqi, 38px);
-  height: clamp(30px, 8.6cqi, 38px);
+  width: clamp(28px, 8cqi, 34px);
+  height: clamp(28px, 8cqi, 34px);
   padding: 0;
   border: none;
   border-radius: 999px;

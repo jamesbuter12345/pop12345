@@ -1011,6 +1011,28 @@ function renderMobileList() {
     .join('');
 }
 
+function formatAndroidShortDate(email) {
+  if (email.isoDate) {
+    const parts = String(email.isoDate).split('-').map(Number);
+    if (parts.length === 3 && parts.every((n) => Number.isFinite(n))) {
+      const [, m, d] = parts;
+      const mon = MONTHS_SHORT[m - 1] || 'Dec';
+      return `${d} ${mon}`;
+    }
+  }
+  if (email.dateFull) {
+    const parsed = new Date(email.dateFull);
+    if (!Number.isNaN(parsed.getTime())) {
+      return `${parsed.getDate()} ${MONTHS_SHORT[parsed.getMonth()]}`;
+    }
+  }
+  if (email.time && !/^\d{1,2}:\d{2}(\s*[AP]M)?$/i.test(String(email.time).trim())) {
+    return email.time;
+  }
+  const now = new Date();
+  return `${now.getDate()} ${MONTHS_SHORT[now.getMonth()]}`;
+}
+
 function formatAndroidDetailDate(email) {
   if (email.isoDate) {
     const parts = String(email.isoDate).split('-').map(Number);
@@ -1062,6 +1084,7 @@ function renderMobileDetail(email) {
         ? email.senderEmail
         : rawRecipient || ACCOUNT_PROFILE.email)
     : ACCOUNT_PROFILE.email;
+  const detailShortDateStr = formatAndroidShortDate(email);
   const detailDateStr = formatAndroidDetailDate(email);
   const mailedByDomain = (fromEmail.split('@')[1] || 'gmail.com').toLowerCase();
   const isInfoOpen = ui.phoneDetailInfoOpenForId === email.id;
@@ -1118,7 +1141,7 @@ function renderMobileDetail(email) {
       <div class="m-detail-sender-col">
         <div class="m-detail-sender-line">
           <strong class="m-detail-sender-name">${esc(displaySender)}</strong>
-          <span class="m-detail-time">${esc(email.time)}</span>
+          <span class="m-detail-time">${esc(detailShortDateStr)}</span>
         </div>
         <button type="button" class="m-detail-to-toggle" id="btn-m-detail-toggle" aria-expanded="${isInfoOpen}" aria-controls="m-detail-info-card">
           <span class="m-detail-to-text">${esc(toSummaryLabel)}</span>
