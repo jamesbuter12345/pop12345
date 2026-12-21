@@ -7,6 +7,45 @@ if (!Object.hasOwn(HTMLElement.prototype, 'popover')) {
   import('https://unpkg.com/@oddbird/popover-polyfill@latest/dist/popover.min.js').catch(() => {});
 }
 
+function getEmailTimestamp(email) {
+  if (!email) return 0;
+  if (email.isoDate) {
+    const dParts = String(email.isoDate).trim().split('-').map(Number);
+    if (dParts.length === 3 && dParts.every((n) => Number.isFinite(n))) {
+      const [y, m, d] = dParts;
+      let hh = 0;
+      let mm = 0;
+      let ss = 0;
+      if (email.isoTime) {
+        const tParts = String(email.isoTime).trim().split(':').map(Number);
+        if (Number.isFinite(tParts[0])) hh = tParts[0];
+        if (Number.isFinite(tParts[1])) mm = tParts[1];
+        if (Number.isFinite(tParts[2])) ss = tParts[2];
+      }
+      return Date.UTC(y, m - 1, d, hh, mm, ss);
+    }
+  }
+  if (email.dateFull) {
+    const ms = Date.parse(email.dateFull);
+    if (Number.isFinite(ms)) return ms;
+  }
+  const idMatch = String(email.id || '').match(/^em-(\d{10,})$/);
+  if (idMatch) return Number(idMatch[1]);
+  return 0;
+}
+
+function sortEmailsNewestFirst(emails) {
+  if (!Array.isArray(emails)) return emails;
+  emails.sort((a, b) => {
+    const diff = getEmailTimestamp(b) - getEmailTimestamp(a);
+    if (diff !== 0) return diff;
+    const idA = Number(String(a?.id || '').match(/(\d+)/)?.[1] || 0);
+    const idB = Number(String(b?.id || '').match(/(\d+)/)?.[1] || 0);
+    return idB - idA;
+  });
+  return emails;
+}
+
 // ================= STATE =================
 function loadState() {
   try {
@@ -14,14 +53,17 @@ function loadState() {
     if (raw) {
       const parsed = JSON.parse(raw);
       if (Array.isArray(parsed.emails) && Array.isArray(parsed.labels) && Array.isArray(parsed.rules)) {
+        sortEmailsNewestFirst(parsed.emails);
         return parsed;
       }
     }
   } catch {
     // ignore storage parse errors
   }
+  const emails = structuredClone(DEFAULT_EMAILS);
+  sortEmailsNewestFirst(emails);
   return {
-    emails: structuredClone(DEFAULT_EMAILS),
+    emails,
     labels: structuredClone(DEFAULT_LABELS),
     rules: structuredClone(DEFAULT_RULES),
   };
@@ -186,6 +228,7 @@ async function pullStateFromCloud({ isInitial = false } = {}) {
         remoteTs !== lastSyncedAt ||
         (remoteEtag && remoteEtag !== lastSyncedEtag);
       if (hasChanged && !pendingCloudPush && !pushInFlight) {
+        sortEmailsNewestFirst(json.state.emails);
         data = json.state;
         lastSyncedAt = remoteTs;
         if (remoteEtag) lastSyncedEtag = remoteEtag;
@@ -738,22 +781,24 @@ function renderDashboardView() {
     })
     .join('');
 
-  // Emails Manager Table
-  const filteredTable = data.emails.filter((e) => {
-    if (ui.dashFolderFilter !== 'all' && e.folder !== ui.dashFolderFilter) return false;
-    if (ui.dashStatusFilter === 'unread' && !e.unread) return false;
-    if (ui.dashStatusFilter === 'read' && e.unread) return false;
-    if (ui.dashStatusFilter === 'starred' && !e.starred) return false;
-    if (ui.dashSearch.trim()) {
-      const q = ui.dashSearch.trim().toLowerCase();
-      return (
-        e.sender.toLowerCase().includes(q) ||
-        e.subject.toLowerCase().includes(q) ||
-        e.snippet.toLowerCase().includes(q)
-      );
-    }
-    return true;
-  });
+  // Emails Manager Table (always newest date & time first)
+  const filteredTable = sortEmailsNewestFirst(
+    data.emails.filter((e) => {
+      if (ui.dashFolderFilter !== 'all' && e.folder !== ui.dashFolderFilter) return false;
+      if (ui.dashStatusFilter === 'unread' && !e.unread) return false;
+      if (ui.dashStatusFilter === 'read' && e.unread) return false;
+      if (ui.dashStatusFilter === 'starred' && !e.starred) return false;
+      if (ui.dashSearch.trim()) {
+        const q = ui.dashSearch.trim().toLowerCase();
+        return (
+          e.sender.toLowerCase().includes(q) ||
+          e.subject.toLowerCase().includes(q) ||
+          e.snippet.toLowerCase().includes(q)
+        );
+      }
+      return true;
+    })
+  );
 
   const tbody = $('#dash-messages-tbody');
   if (!filteredTable.length) {
@@ -821,29 +866,31 @@ function updateAndroidClock() {
 function getMobileFilteredEmails() {
   const q = ui.phoneSearch.trim().toLowerCase();
 
-  return data.emails.filter((email) => {
-    if (ui.phoneLabelId) {
-      if (email.folder === 'trash' || email.folder === 'spam') return false;
-      if (!email.labels.includes(ui.phoneLabelId)) return false;
-    } else if (ui.phoneFolder === 'starred') {
-      if (!email.starred || email.folder === 'trash' || email.folder === 'spam') return false;
-    } else if (ui.phoneFolder === 'all') {
-      if (email.folder === 'trash' || email.folder === 'spam') return false;
-    } else {
-      if (email.folder !== ui.phoneFolder) return false;
-      if (ui.phoneFolder === 'inbox' && !q) {
-        if (email.category !== ui.phoneCategory) return false;
+  return sortEmailsNewestFirst(
+    data.emails.filter((email) => {
+      if (ui.phoneLabelId) {
+        if (email.folder === 'trash' || email.folder === 'spam') return false;
+        if (!email.labels.includes(ui.phoneLabelId)) return false;
+      } else if (ui.phoneFolder === 'starred') {
+        if (!email.starred || email.folder === 'trash' || email.folder === 'spam') return false;
+      } else if (ui.phoneFolder === 'all') {
+        if (email.folder === 'trash' || email.folder === 'spam') return false;
+      } else {
+        if (email.folder !== ui.phoneFolder) return false;
+        if (ui.phoneFolder === 'inbox' && !q) {
+          if (email.category !== ui.phoneCategory) return false;
+        }
       }
-    }
 
-    if (!q) return true;
-    return (
-      email.sender.toLowerCase().includes(q) ||
-      email.senderEmail.toLowerCase().includes(q) ||
-      email.subject.toLowerCase().includes(q) ||
-      email.snippet.toLowerCase().includes(q)
-    );
-  });
+      if (!q) return true;
+      return (
+        email.sender.toLowerCase().includes(q) ||
+        email.senderEmail.toLowerCase().includes(q) ||
+        email.subject.toLowerCase().includes(q) ||
+        email.snippet.toLowerCase().includes(q)
+      );
+    })
+  );
 }
 
 function renderAndroidPhone() {
@@ -2429,6 +2476,7 @@ function wireEvents() {
       showToast(`Added email from ${sender} — live on Android screen`);
     }
 
+    sortEmailsNewestFirst(data.emails);
     $('#email-editor-dialog').close();
     persist();
     renderAll();
