@@ -4893,7 +4893,7 @@ textarea.code-mode {
 .m-detail-inline-actions {
   display: inline-flex;
   align-items: center;
-  gap: clamp(1px, 0.8cqi, 4px);
+  gap: clamp(8px, 3.2cqi, 16px);
   flex-shrink: 0;
 }
 
@@ -4901,19 +4901,19 @@ textarea.code-mode {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: clamp(28px, 8cqi, 34px);
-  height: clamp(28px, 8cqi, 34px);
+  width: clamp(28px, 7.6cqi, 34px);
+  height: clamp(28px, 7.6cqi, 34px);
   padding: 0;
   border: none;
   border-radius: 999px;
   background: transparent;
-  color: #49454f;
+  color: #44424b;
   cursor: pointer;
 }
 
 .m-detail-inline-btn svg {
-  width: clamp(19px, 5.5cqi, 23px);
-  height: clamp(19px, 5.5cqi, 23px);
+  width: clamp(20px, 5.7cqi, 24px);
+  height: clamp(20px, 5.7cqi, 24px);
 }
 
 .m-detail-inline-btn:active {

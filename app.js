@@ -1152,24 +1152,24 @@ function renderMobileDetail(email) {
       </div>
       <div class="m-detail-inline-actions">
         <button type="button" class="m-detail-inline-btn" id="m-hdr-react" aria-label="Add emoji reaction" title="Add reaction">
-          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="9.2"/>
-            <circle cx="9" cy="10" r="1.2" fill="currentColor" stroke="none"/>
-            <circle cx="15" cy="10" r="1.2" fill="currentColor" stroke="none"/>
-            <path d="M8.4 14.1h7.2a3.6 3.6 0 0 1-7.2 0Z" fill="currentColor" stroke="none"/>
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
+            <circle cx="12" cy="12" r="8.8" stroke="currentColor" stroke-width="2.1"/>
+            <circle cx="9.1" cy="10.2" r="1.45" fill="currentColor"/>
+            <circle cx="14.9" cy="10.2" r="1.45" fill="currentColor"/>
+            <path d="M8.1 13.8h7.8c-.45 2.05-1.95 3.2-3.9 3.2s-3.45-1.15-3.9-3.2Z" fill="currentColor"/>
           </svg>
         </button>
         <button type="button" class="m-detail-inline-btn" id="m-hdr-reply" aria-label="Reply" title="Reply">
-          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="9 14 4 9 9 4"/>
-            <path d="M20 19v-5a5 5 0 0 0-5-5H4"/>
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.15" stroke-linecap="butt" stroke-linejoin="miter">
+            <path d="M10.8 6.4L5.8 11.2L10.8 16"/>
+            <path d="M6.2 11.2H15.1C17.3 11.2 18.6 12.5 18.6 14.7V18.2"/>
           </svg>
         </button>
         <button type="button" class="m-detail-inline-btn" id="m-hdr-more" aria-label="More options" title="More options">
           <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
-            <circle cx="12" cy="5.5" r="1.75"/>
-            <circle cx="12" cy="12" r="1.75"/>
-            <circle cx="12" cy="18.5" r="1.75"/>
+            <circle cx="12" cy="6.6" r="1.9"/>
+            <circle cx="12" cy="12" r="1.9"/>
+            <circle cx="12" cy="17.4" r="1.9"/>
           </svg>
         </button>
       </div>
