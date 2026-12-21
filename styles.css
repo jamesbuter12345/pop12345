@@ -4731,9 +4731,35 @@ textarea.code-mode {
 
 /* ================= MOBILE EMAIL CONTENT & DRAWER OPTIMIZATION ================= */
 .m-detail-topbar {
-  padding: 2.2cqi 3cqi;
-  background: #ffffff;
-  border-bottom: 1px solid #efedf2;
+  padding: 2.2cqi 2.2cqi 2.6cqi 2.6cqi;
+  background: #efedf2;
+  border-bottom: none;
+}
+
+.m-detail-topbar .m-icon-btn {
+  width: clamp(32px, 9.2cqi, 40px);
+  height: clamp(32px, 9.2cqi, 40px);
+  color: #201e24;
+  border-radius: 999px;
+}
+
+.m-detail-topbar .m-icon-btn svg {
+  width: clamp(21px, 6.2cqi, 25px);
+  height: clamp(21px, 6.2cqi, 25px);
+}
+
+.m-detail-topbar .m-detail-back-btn {
+  color: #3f3d44;
+}
+
+.m-detail-topbar .m-detail-actions {
+  display: flex;
+  align-items: center;
+  gap: clamp(8px, 3.8cqi, 18px);
+}
+
+.m-detail-topbar .m-icon-btn:active {
+  background: #e2dfe8;
 }
 
 .m-detail-head-row {
