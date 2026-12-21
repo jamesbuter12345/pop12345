@@ -1,3 +1,4 @@
+import { Redis } from '@upstash/redis';
 import * as blobSdk from '@vercel/blob';
 
 const { put } = blobSdk;
@@ -11,18 +12,32 @@ function setNoCache(res) {
 }
 
 function getRedisConfig() {
-  const url =
-    process.env.UPSTASH_REDIS_REST_URL ||
-    process.env.KV_REST_API_URL ||
-    Object.entries(process.env).find(([k, v]) => k.endsWith('_REST_API_URL') && v)?.[1] ||
-    '';
-  const token =
-    process.env.UPSTASH_REDIS_REST_TOKEN ||
-    process.env.KV_REST_API_TOKEN ||
-    Object.entries(process.env).find(([k, v]) => k.endsWith('_REST_API_TOKEN') && v)?.[1] ||
-    '';
-  if (url && token) return { url: url.replace(/\/+$/, ''), token };
+  const env = process.env;
+  const directPairs = [
+    ['UPSTASH_REDIS_REST_URL', 'UPSTASH_REDIS_REST_TOKEN'],
+    ['KV_REST_API_URL', 'KV_REST_API_TOKEN'],
+  ];
+  for (const [uKey, tKey] of directPairs) {
+    if (env[uKey] && env[tKey]) {
+      return { url: env[uKey].replace(/\/+$/, ''), token: env[tKey] };
+    }
+  }
+
+  // Match prefixed Upstash/KV env vars such as <PREFIX>_KV_REST_API_URL or <PREFIX>_REDIS_REST_URL
+  const urlEntry = Object.entries(env).find(
+    ([k, v]) => (k.endsWith('_REST_API_URL') || k.endsWith('_REDIS_REST_URL')) && Boolean(v)
+  );
+  const tokenEntry = Object.entries(env).find(
+    ([k, v]) => (k.endsWith('_REST_API_TOKEN') || k.endsWith('_REDIS_REST_TOKEN')) && Boolean(v)
+  );
+  if (urlEntry && tokenEntry) {
+    return { url: urlEntry[1].replace(/\/+$/, ''), token: tokenEntry[1] };
+  }
   return null;
+}
+
+function createRedisClient(cfg) {
+  return new Redis({ url: cfg.url, token: cfg.token });
 }
 
 function isBlobConfigured() {
@@ -52,25 +67,6 @@ async function readStreamToString(stream) {
   }
   result += decoder.decode();
   return result;
-}
-
-async function redisCommand(cfg, commandArray) {
-  const resp = await fetch(cfg.url, {
-    method: 'POST',
-    headers: {
-      Authorization: `Bearer ${cfg.token}`,
-      'Content-Type': 'application/json',
-    },
-    body: JSON.stringify(commandArray),
-    cache: 'no-store',
-  });
-  if (!resp.ok) {
-    const txt = await resp.text().catch(() => '');
-    throw new Error(`Redis error (${resp.status}): ${txt.slice(0, 120)}`);
-  }
-  const data = await resp.json();
-  if (data.error) throw new Error(`Redis error: ${data.error}`);
-  return data.result;
 }
 
 async function readBlobDirect() {
@@ -160,16 +156,17 @@ export default async function handler(req, res) {
   try {
     // ================= UPSTASH REDIS / VERCEL KV (PREFERRED — 500K FREE OPS/MO) =================
     if (redisCfg) {
+      const redis = createRedisClient(redisCfg);
       if (req.method === 'GET') {
-        const raw = await redisCommand(redisCfg, ['GET', REDIS_KEY]);
+        const raw = await redis.get(REDIS_KEY);
         if (!raw) {
-          return res.status(200).json({ configured: true, exists: false, provider: 'redis' });
+          return res.status(200).json({ configured: true, exists: false, provider: 'upstash-redis' });
         }
         const payload = typeof raw === 'string' ? JSON.parse(raw) : raw;
         return res.status(200).json({
           configured: true,
           exists: true,
-          provider: 'redis',
+          provider: 'upstash-redis',
           updatedAt: Number(payload.updatedAt) || Date.now(),
           etag: String(payload.updatedAt || ''),
           state: {
@@ -192,11 +189,11 @@ export default async function handler(req, res) {
           rules: body.rules,
           updatedAt,
         };
-        await redisCommand(redisCfg, ['SET', REDIS_KEY, JSON.stringify(payload)]);
+        await redis.set(REDIS_KEY, payload);
         return res.status(200).json({
           ok: true,
           configured: true,
-          provider: 'redis',
+          provider: 'upstash-redis',
           updatedAt,
         });
       }

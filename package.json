@@ -4,6 +4,7 @@
   "private": true,
   "type": "module",
   "dependencies": {
+    "@upstash/redis": "^1.34.3",
     "@vercel/blob": "^3.0.0"
   }
 }
