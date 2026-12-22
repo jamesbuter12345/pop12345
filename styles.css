@@ -5276,3 +5276,190 @@ textarea.code-mode {
 .link-btn {
   text-decoration: none;
 }
+
+/* ================= REALISTIC XIAOMI / HYPEROS HOME SCREEN ================= */
+.android-screen:not(.in-light-app) {
+  position: relative;
+  background: #1a104c;
+}
+
+.android-screen:not(.in-light-app) .android-status-bar {
+  background: #1a104c;
+  color: #ffffff;
+  z-index: 4;
+}
+
+.android-screen:not(.in-light-app) .status-r-badge {
+  background: rgba(255, 255, 255, 0.92);
+  color: #1a104c;
+}
+
+.android-screen:not(.in-light-app) .status-batt-shell {
+  background: rgba(255, 255, 255, 0.34);
+}
+
+.android-screen:not(.in-light-app) .status-batt-nub {
+  background: rgba(255, 255, 255, 0.55);
+}
+
+.android-screen:not(.in-light-app) .android-nav-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 8;
+  background: transparent;
+  padding: 4px 0 6px;
+}
+
+.miui-home-view {
+  position: relative;
+  flex: 1 1 0;
+  min-height: 0;
+  padding: 0 !important;
+  gap: 0 !important;
+  overflow: hidden;
+  background: #1a104c;
+}
+
+.miui-home-view[hidden] {
+  display: none !important;
+}
+
+.miui-home-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  display: block;
+  user-select: none;
+  pointer-events: none;
+}
+
+.miui-clock-widget {
+  position: absolute;
+  top: 2.6%;
+  left: 3.4%;
+  z-index: 3;
+  color: #ffffff;
+  pointer-events: none;
+  text-align: left;
+  font-family: "Inter", "Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.miui-clock-time {
+  font-size: clamp(46px, 16.5cqi, 68px);
+  font-weight: 400;
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+  text-shadow: 0 1px 6px rgba(15, 10, 40, 0.25);
+}
+
+.miui-clock-date {
+  margin-top: 1.4cqi;
+  font-size: clamp(12.5px, 3.8cqi, 16px);
+  font-weight: 400;
+  line-height: 1.25;
+  color: rgba(255, 255, 255, 0.96);
+  text-shadow: 0 1px 4px rgba(15, 10, 40, 0.35);
+}
+
+.miui-google-hotspot {
+  position: absolute;
+  left: 2.5%;
+  top: 53%;
+  width: 23.5%;
+  height: 12.2%;
+  z-index: 4;
+  border: none;
+  border-radius: 18px;
+  background: transparent;
+  cursor: pointer;
+  padding: 0;
+}
+
+.miui-google-hotspot:active {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+/* Blurred MIUI Google Folder Overlay */
+.miui-folder-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 12;
+  background: rgba(18, 14, 38, 0.45);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6cqi;
+}
+
+.miui-folder-backdrop[hidden] {
+  display: none !important;
+}
+
+.miui-folder-panel {
+  width: 100%;
+  max-width: 86cqi;
+  background: rgba(255, 255, 255, 0.22);
+  border: 1px solid rgba(255, 255, 255, 0.26);
+  border-radius: clamp(22px, 7.2cqi, 30px);
+  padding: 5.5cqi 5cqi 6cqi;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+}
+
+.miui-folder-title {
+  text-align: center;
+  font-size: clamp(18px, 5.6cqi, 23px);
+  font-weight: 500;
+  color: #ffffff;
+  margin-bottom: 5.5cqi;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.22);
+}
+
+.miui-folder-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4.8cqi 3.2cqi;
+}
+
+.miui-folder-app {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.8cqi;
+  border: none;
+  background: transparent;
+  padding: 0;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: clamp(11px, 3.4cqi, 13.5px);
+  font-weight: 400;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+  cursor: pointer;
+}
+
+.miui-folder-tile {
+  position: relative;
+  width: clamp(48px, 15.2cqi, 60px);
+  height: clamp(48px, 15.2cqi, 60px);
+  border-radius: clamp(13px, 4.2cqi, 17px);
+  background: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.miui-folder-tile svg {
+  width: 60%;
+  height: 60%;
+}
+
+.miui-folder-app:active .miui-folder-tile {
+  transform: scale(0.94);
+}

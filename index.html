@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/styles.css?v=20261222c">
+  <link rel="stylesheet" href="/styles.css?v=20261222d">
 </head>
 <body data-page="mobile" class="pure-mobile-body">
   <main class="pure-mobile-mount" aria-label="Android Gmail Mobile Screen">
@@ -52,113 +52,95 @@
       </div>
 
       <!-- SCREEN A: ANDROID HOME SCREEN -->
-      <div class="android-home-view" id="android-home-view" hidden>
-        <div class="at-a-glance">
-          <div class="glance-date" id="android-glance-date">Sun, Dec 20</div>
-          <div class="glance-weather">
-            <svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="#fde047"><circle cx="12" cy="12" r="5"/><path d="M12 1v3M12 20v3M4.22 4.22l2.12 2.12M17.66 17.66l2.12 2.12M1 12h3M20 12h3M4.22 19.78l2.12-2.12M17.66 6.34l2.12-2.12" stroke="#fde047" stroke-width="2" stroke-linecap="round"/></svg>
-            <span>72°F</span>
-          </div>
+      <!-- SCREEN A: ANDROID HOME SCREEN (EXACT XIAOMI / HYPEROS IMAGE + LIVE CLOCK) -->
+      <div class="android-home-view miui-home-view" id="android-home-view" hidden>
+        <img src="/assets/android-home-bg.jpg" alt="" class="miui-home-bg" draggable="false">
+
+        <!-- Live Current Time & Date Widget (Top-Left) -->
+        <div class="miui-clock-widget">
+          <div class="miui-clock-time" id="android-clock-big">16:42</div>
+          <div class="miui-clock-date" id="android-glance-date">Tue, 22 December</div>
         </div>
 
-        <div class="android-clock-widget">
-          <div class="clock-big" id="android-clock-big">02:19</div>
-          <div class="clock-sub">Animesh Chahal • Android 15</div>
-        </div>
+        <!-- Tappable Hotspot over Google Folder Icon -->
+        <button type="button" class="miui-google-hotspot" id="btn-miui-google-folder" aria-label="Open Google folder" title="Open Google apps (Gmail)"></button>
 
-        <button type="button" class="android-notif-card" id="android-notif-card">
-          <div class="notif-icon-wrap">
-            <img src="/assets/profile-logo.png" alt="" class="notif-brand-img">
-          </div>
-          <div class="notif-copy">
-            <div class="notif-top">
-              <span class="notif-app">Gmail • animeshchd135</span>
-              <span class="notif-time" id="android-notif-time">now</span>
+        <!-- Blurred MIUI Google Folder Overlay (Tapping Gmail opens Inbox) -->
+        <div class="miui-folder-backdrop" id="miui-google-folder" hidden>
+          <div class="miui-folder-panel" role="dialog" aria-label="Google folder">
+            <div class="miui-folder-title">Google</div>
+            <div class="miui-folder-grid">
+              <button type="button" class="miui-folder-app" data-miui-close>
+                <span class="miui-folder-tile">
+                  <svg aria-hidden="true" viewBox="0 0 24 24"><path fill="#4285f4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z"/><path fill="#34a853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#fbbc05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#ea4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+                </span>
+                <span>Google</span>
+              </button>
+
+              <button type="button" class="miui-folder-app" id="android-app-gmail">
+                <span class="miui-folder-tile">
+                  <svg aria-hidden="true" viewBox="0 0 48 36">
+                    <path fill="#4285F4" d="M3 33h7V16.5L0 9v21c0 1.66 1.34 3 3 3z"/>
+                    <path fill="#34A853" d="M38 33h7c1.66 0 3-1.34 3-3V9l-10 7.5V33z"/>
+                    <path fill="#FBBC04" d="M38 3v13.5L48 9V5c0-3.71-4.24-5.82-7.2-3.6L38 3z"/>
+                    <path fill="#EA4335" d="M10 16.5V3l14 10.5L38 3v13.5L24 27 10 16.5z"/>
+                    <path fill="#C5221F" d="M0 5v4l10 7.5V3L7.2 1.4C4.24-.82 0 1.29 0 5z"/>
+                  </svg>
+                  <span class="app-unread-badge" id="android-gmail-badge">99+</span>
+                </span>
+                <span>Gmail</span>
+              </button>
+
+              <button type="button" class="miui-folder-app" data-miui-close>
+                <span class="miui-folder-tile">
+                  <svg aria-hidden="true" viewBox="0 0 24 24" fill="#34a853"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg>
+                </span>
+                <span>Maps</span>
+              </button>
+
+              <button type="button" class="miui-folder-app" data-miui-close>
+                <span class="miui-folder-tile">
+                  <svg aria-hidden="true" viewBox="0 0 24 24" fill="#ff0000"><path d="M21.58 7.19a2.5 2.5 0 0 0-1.76-1.77C18.25 5 12 5 12 5s-6.25 0-7.82.42a2.5 2.5 0 0 0-1.76 1.77C2 8.76 2 12 2 12s0 3.24.42 4.81a2.5 2.5 0 0 0 1.76 1.77C5.75 19 12 19 12 19s6.25 0 7.82-.42a2.5 2.5 0 0 0 1.76-1.77C22 15.24 22 12 22 12s0-3.24-.42-4.81zM10 15V9l5.2 3-5.2 3z"/></svg>
+                </span>
+                <span>YouTube</span>
+              </button>
+
+              <button type="button" class="miui-folder-app" data-miui-close>
+                <span class="miui-folder-tile">
+                  <svg aria-hidden="true" viewBox="0 0 24 24"><path fill="#0f9d58" d="M7.71 3.5L1.15 15l3.43 5.95L11.14 9.5z"/><path fill="#4285f4" d="M22.85 15H9.43L6 20.95h13.42z"/><path fill="#fbbc04" d="M15.14 3.5H8.28L14.85 15h6.86z"/></svg>
+                </span>
+                <span>Drive</span>
+              </button>
+
+              <button type="button" class="miui-folder-app" data-miui-close>
+                <span class="miui-folder-tile">
+                  <svg aria-hidden="true" viewBox="0 0 24 24" fill="#ea4335"><circle cx="12" cy="12" r="9.5"/><polygon points="10,8.5 16.5,12 10,15.5" fill="#ffffff"/></svg>
+                </span>
+                <span>YT Music</span>
+              </button>
+
+              <button type="button" class="miui-folder-app" data-miui-close>
+                <span class="miui-folder-tile">
+                  <svg aria-hidden="true" viewBox="0 0 24 24"><path fill="#00832d" d="M15 8v8H5V8h10m1-2H4c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h12c.55 0 1-.45 1-1v-3.5l4 4v-11l-4 4V7c0-.55-.45-1-1-1z"/></svg>
+                </span>
+                <span>Meet</span>
+              </button>
+
+              <button type="button" class="miui-folder-app" data-miui-close>
+                <span class="miui-folder-tile">
+                  <svg aria-hidden="true" viewBox="0 0 24 24" fill="#1a73e8"><path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20a2 2 0 0 0 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10z"/></svg>
+                </span>
+                <span>Calendar</span>
+              </button>
+
+              <button type="button" class="miui-folder-app" data-miui-close>
+                <span class="miui-folder-tile">
+                  <svg aria-hidden="true" viewBox="0 0 24 24"><path fill="#ea4335" d="M12 2a5 5 0 0 0-5 5v5h5V2z"/><path fill="#fbbc04" d="M2 12a5 5 0 0 0 5 5h5v-5H2z"/><path fill="#34a853" d="M12 22a5 5 0 0 0 5-5v-5h-5v10z"/><path fill="#4285f4" d="M22 12a5 5 0 0 0-5-5h-5v5h10z"/></svg>
+                </span>
+                <span>Photos</span>
+              </button>
             </div>
-            <div class="notif-title" id="android-notif-sender">Google</div>
-            <div class="notif-body" id="android-notif-subject">Finish setting up your Google Account</div>
           </div>
-        </button>
-
-        <div class="android-app-grid">
-          <button type="button" class="android-app-icon" id="android-app-gmail">
-            <span class="app-tile white">
-              <svg aria-hidden="true" viewBox="0 0 48 36" width="26" height="20">
-                <path fill="#4285F4" d="M3 33h7V16.5L0 9v21c0 1.66 1.34 3 3 3z"/>
-                <path fill="#34A853" d="M38 33h7c1.66 0 3-1.34 3-3V9l-10 7.5V33z"/>
-                <path fill="#FBBC04" d="M38 3v13.5L48 9V5c0-3.71-4.24-5.82-7.2-3.6L38 3z"/>
-                <path fill="#EA4335" d="M10 16.5V3l14 10.5L38 3v13.5L24 27 10 16.5z"/>
-                <path fill="#C5221F" d="M0 5v4l10 7.5V3L7.2 1.4C4.24-.82 0 1.29 0 5z"/>
-              </svg>
-              <span class="app-unread-badge" id="android-gmail-badge">99+</span>
-            </span>
-            <span class="app-name">Gmail</span>
-          </button>
-
-          <button type="button" class="android-app-icon" data-android-app="Calendar">
-            <span class="app-tile white">
-              <svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="#1a73e8"><path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20a2 2 0 0 0 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10z"/></svg>
-            </span>
-            <span class="app-name">Calendar</span>
-          </button>
-
-          <button type="button" class="android-app-icon" data-android-app="Photos">
-            <span class="app-tile white">
-              <svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24"><path fill="#ea4335" d="M12 2a5 5 0 0 0-5 5v5h5V2z"/><path fill="#fbbc04" d="M2 12a5 5 0 0 0 5 5h5v-5H2z"/><path fill="#34a853" d="M12 22a5 5 0 0 0 5-5v-5h-5v10z"/><path fill="#4285f4" d="M22 12a5 5 0 0 0-5-5h-5v5h10z"/></svg>
-            </span>
-            <span class="app-name">Photos</span>
-          </button>
-
-          <button type="button" class="android-app-icon" data-android-app="YouTube">
-            <span class="app-tile white">
-              <svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="#ff0000"><path d="M21.58 7.19a2.5 2.5 0 0 0-1.76-1.77C18.25 5 12 5 12 5s-6.25 0-7.82.42a2.5 2.5 0 0 0-1.76 1.77C2 8.76 2 12 2 12s0 3.24.42 4.81a2.5 2.5 0 0 0 1.76 1.77C5.75 19 12 19 12 19s6.25 0 7.82-.42a2.5 2.5 0 0 0 1.76-1.77C22 15.24 22 12 22 12s0-3.24-.42-4.81zM10 15V9l5.2 3-5.2 3z"/></svg>
-            </span>
-            <span class="app-name">YouTube</span>
-          </button>
-
-          <button type="button" class="android-app-icon" data-android-app="Drive">
-            <span class="app-tile white">
-              <svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24"><path fill="#0f9d58" d="M7.71 3.5L1.15 15l3.43 5.95L11.14 9.5z"/><path fill="#4285f4" d="M22.85 15H9.43L6 20.95h13.42z"/><path fill="#fbbc04" d="M15.14 3.5H8.28L14.85 15h6.86z"/></svg>
-            </span>
-            <span class="app-name">Drive</span>
-          </button>
-
-          <button type="button" class="android-app-icon" data-android-app="Maps">
-            <span class="app-tile white">
-              <svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="#34a853"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg>
-            </span>
-            <span class="app-name">Maps</span>
-          </button>
-
-          <button type="button" class="android-app-icon" data-android-app="Play Store">
-            <span class="app-tile white">
-              <svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="#01875f"><path d="M3 20.5v-17c0-.83.94-1.3 1.6-.8l14 8.5c.6.37.6 1.23 0 1.6l-14 8.5c-.66.5-1.6.03-1.6-.8z"/></svg>
-            </span>
-            <span class="app-name">Play Store</span>
-          </button>
-
-          <button type="button" class="android-app-icon" id="android-app-settings">
-            <span class="app-tile slate">
-              <svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="#ffffff"><path d="M19.14 12.94c.04-.3.06-.61.06-.94s-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.49.49 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96a.49.49 0 0 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6A3.6 3.6 0 1 1 15.6 12 3.6 3.6 0 0 1 12 15.6z"/></svg>
-            </span>
-            <span class="app-name">Wallpaper</span>
-          </button>
-        </div>
-
-        <div class="android-search-pill">
-          <span class="g-dot" aria-hidden="true">G</span>
-          <span class="android-search-placeholder">Search Google</span>
-          <div class="android-search-icons">
-            <svg aria-hidden="true" viewBox="0 0 24 24" width="15" height="15" fill="#4285f4"><path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.91-3c-.49 0-.9.36-.98.85C16.52 14.2 14.47 16 12 16s-4.52-1.8-4.93-4.15a.998.998 0 0 0-.98-.85c-.61 0-1.09.54-1 1.14.49 3 2.89 5.35 5.91 5.78V20c0 .55.45 1 1 1s1-.45 1-1v-2.08c3.02-.43 5.42-2.78 5.91-5.78.1-.6-.39-1.14-1-1.14z"/></svg>
-            <svg aria-hidden="true" viewBox="0 0 24 24" width="15" height="15" fill="#5f6368"><path d="M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6zm8-4h-3.17L15 3H9L7.17 5H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm-8 12a5 5 0 1 1 0-10 5 5 0 0 1 0 10z"/></svg>
-          </div>
-        </div>
-
-        <div class="android-dock">
-          <button type="button" class="dock-btn green" data-android-app="Phone" aria-label="Phone"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="#ffffff"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2z"/></svg></button>
-          <button type="button" class="dock-btn blue" data-android-app="Messages" aria-label="Messages"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="#ffffff"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg></button>
-          <button type="button" class="dock-btn white" data-android-app="Chrome" aria-label="Chrome"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><circle cx="12" cy="12" r="10" fill="#4285f4"/><path fill="#ea4335" d="M12 2a10 10 0 0 1 8.66 5H12a5 5 0 0 0-4.33 2.5L3.34 7A10 10 0 0 1 12 2z"/><path fill="#34a853" d="M3.34 7l4.33 2.5A5 5 0 0 0 12 17l-4.33 7.5A10 10 0 0 1 3.34 7z" opacity=".95"/><path fill="#fbbc04" d="M12 7h8.66A10 10 0 0 1 12 22l-4.33-7.5A5 5 0 0 0 12 17a5 5 0 0 0 0-10z"/><circle cx="12" cy="12" r="4" fill="#ffffff"/><circle cx="12" cy="12" r="3" fill="#4285f4"/></svg></button>
-          <button type="button" class="dock-btn dark" data-android-app="Camera" aria-label="Camera"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="#ffffff"><circle cx="12" cy="12" r="3.2"/><path d="M9 2L7.17 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2h-3.17L15 2H9zm3 15c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5z"/></svg></button>
         </div>
       </div>
 
@@ -385,6 +367,6 @@
     </div>
   </main>
 
-  <script type="module" src="/app.js?v=20261222c"></script></script></script></script></script></script>
+  <script type="module" src="/app.js?v=20261222d"></script></script></script></script></script></script></script>
 </body>
 </html>

@@ -91,6 +91,7 @@ const ui = {
 
 const WALLPAPERS = ['pixel-blue', 'emerald-bloom', 'sunset-coral', 'midnight-amoled'];
 const MONTHS_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const MONTHS_FULL = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 
 function persistLocalOnly() {
   try {
@@ -860,7 +861,9 @@ function updateAndroidClock() {
   const days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
   $('#android-status-time').textContent = `${h12}:${mm}`;
   if ($('#android-clock-big')) $('#android-clock-big').textContent = `${hh}:${mm}`;
-  if ($('#android-glance-date')) $('#android-glance-date').textContent = `${days[now.getDay()]}, ${MONTHS_SHORT[now.getMonth()]} ${now.getDate()}`;
+  if ($('#android-glance-date')) {
+    $('#android-glance-date').textContent = `${days[now.getDay()]}, ${now.getDate()} ${MONTHS_FULL[now.getMonth()]}`;
+  }
 }
 
 function getMobileFilteredEmails() {
@@ -915,21 +918,23 @@ function renderAndroidPhone() {
   const unreadCount = unreadInbox.length;
 
   const badgeLabel = unreadCount >= 5 ? '99+' : unreadCount > 0 ? String(unreadCount) : '';
-  $('#android-gmail-badge').textContent = badgeLabel;
-  $('#m-btab-unread').textContent = badgeLabel;
-  $('#android-status-mail').hidden = false;
+  if ($('#android-gmail-badge')) $('#android-gmail-badge').textContent = badgeLabel;
+  if ($('#m-btab-unread')) $('#m-btab-unread').textContent = badgeLabel;
+  if ($('#android-status-mail')) $('#android-status-mail').hidden = false;
 
-  // Live Notification Card on Home Screen
+  // Live Notification Card on Home Screen (if present)
   const latest = unreadInbox[0] || inboxEmails[0];
   const notifCard = $('#android-notif-card');
-  if (latest) {
-    notifCard.hidden = false;
-    notifCard.dataset.emailId = latest.id;
-    $('#android-notif-time').textContent = latest.time || 'now';
-    $('#android-notif-sender').textContent = latest.sender;
-    $('#android-notif-subject').textContent = latest.subject;
-  } else {
-    notifCard.hidden = true;
+  if (notifCard) {
+    if (latest) {
+      notifCard.hidden = false;
+      notifCard.dataset.emailId = latest.id;
+      if ($('#android-notif-time')) $('#android-notif-time').textContent = latest.time || 'now';
+      if ($('#android-notif-sender')) $('#android-notif-sender').textContent = latest.sender;
+      if ($('#android-notif-subject')) $('#android-notif-subject').textContent = latest.subject;
+    } else {
+      notifCard.hidden = true;
+    }
   }
 
   // Account sheet storage display matches reference
@@ -1978,7 +1983,20 @@ function wireEvents() {
     enableTouchDragScroll($('#m-account-overlay'));
     enableTouchDragScroll($('#m-gmail-drawer'));
 
+    $('#btn-miui-google-folder')?.addEventListener('click', () => {
+      const folder = $('#miui-google-folder');
+      if (folder) folder.hidden = false;
+    });
+
+    $('#miui-google-folder')?.addEventListener('click', (e) => {
+      if (e.target === e.currentTarget || e.target.closest('[data-miui-close]')) {
+        e.currentTarget.hidden = true;
+      }
+    });
+
     $('#android-app-gmail')?.addEventListener('click', () => {
+      const folder = $('#miui-google-folder');
+      if (folder) folder.hidden = true;
       ui.phoneScreen = 'gmail';
       ui.phoneOpenEmailId = null;
       renderAndroidPhone();
@@ -2575,7 +2593,7 @@ if (urlParams.get('email')) {
 
 wireEvents();
 renderAll();
-setInterval(updateAndroidClock, 15000);
+setInterval(updateAndroidClock, 5000);
 
 // Initial cloud hydration + live cross-device sync polling (every 10s while tab is visible)
 pullStateFromCloud({ isInitial: true });
