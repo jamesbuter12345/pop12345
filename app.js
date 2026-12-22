@@ -1169,7 +1169,7 @@ function renderMobileDetail(email) {
   detailEl.innerHTML = `
     <div class="m-detail-scroll scroller" id="m-detail-scroll">
       <div class="m-detail-head-row">
-        <h2 class="m-detail-subject">${esc(email.subject)}</h2>
+        <h2 class="m-detail-subject">${esc(email.subject)}<span class="m-detail-chip folder">${esc(titleCase(email.folder))}</span>${labelsHtml}</h2>
         <button type="button" class="m-mail-star" id="m-detail-star-btn" aria-pressed="${email.starred}" aria-label="Toggle star">
           <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
             ${
@@ -1179,10 +1179,6 @@ function renderMobileDetail(email) {
             }
           </svg>
         </button>
-      </div>
-      <div class="m-detail-badges">
-        <span class="m-detail-chip folder">${esc(titleCase(email.folder))}</span>
-        ${labelsHtml}
       </div>
       <div class="m-detail-meta">
         ${avatarHtml}

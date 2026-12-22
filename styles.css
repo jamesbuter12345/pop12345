@@ -4790,7 +4790,7 @@ textarea.code-mode {
   align-items: flex-start;
   justify-content: space-between;
   gap: 2.5cqi;
-  margin-bottom: 2.6cqi;
+  margin-bottom: 4.2cqi;
   min-width: 0;
 }
 
@@ -4800,25 +4800,23 @@ textarea.code-mode {
   min-width: 0;
   font-size: clamp(18px, 5.7cqi, 24px);
   font-weight: 500;
-  line-height: 1.3;
+  line-height: 1.32;
   color: #1d1b20;
   overflow-wrap: anywhere;
-}
-
-.m-detail-badges {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1.8cqi;
-  margin-bottom: 4cqi;
 }
 
 .m-detail-chip {
   display: inline-flex;
   align-items: center;
-  padding: 0.8cqi 2.6cqi;
+  vertical-align: middle;
+  margin-left: 1.8cqi;
+  margin-top: -0.15em;
+  padding: 0.55cqi 2.2cqi;
   border-radius: 6px;
-  font-size: clamp(11px, 3.4cqi, 13.5px);
-  font-weight: 600;
+  font-size: clamp(11px, 3.35cqi, 13.5px);
+  font-weight: 400;
+  line-height: 1.35;
+  letter-spacing: 0.01em;
   max-width: 100%;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -4826,8 +4824,8 @@ textarea.code-mode {
 }
 
 .m-detail-chip.folder {
-  background: #efedf2;
-  color: #49454f;
+  background: #e7e1fa;
+  color: #48425e;
 }
 
 .m-detail-meta {
