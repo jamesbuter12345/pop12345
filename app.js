@@ -618,6 +618,14 @@ function format12HourTime(hhmm) {
   return `${h}:${m} ${ampm}`;
 }
 
+function formatListTime12h(rawTime) {
+  const s = String(rawTime || '').trim();
+  if (/^\d{1,2}:\d{2}(:\d{2})?$/.test(s)) {
+    return format12HourTime(s);
+  }
+  return s;
+}
+
 function formatEmailDateTime(isoDate, isoTime, customShort = '') {
   const [yStr, mStr, dStr] = String(isoDate || getTodayPlainDate()).split('-');
   const monthIdx = Math.max(0, Math.min(11, Number(mStr) - 1));
@@ -626,8 +634,8 @@ function formatEmailDateTime(isoDate, isoTime, customShort = '') {
   const time12 = format12HourTime(isoTime);
   const dateFull = `${monthName} ${dayNum}, ${yStr}, ${time12}`;
   const trimmed = customShort.trim();
-  if (trimmed) return { time: trimmed, dateFull };
-  const shortTime = isoDate === getTodayPlainDate() ? time12 : `${monthName} ${dayNum}`;
+  if (trimmed) return { time: formatListTime12h(trimmed), dateFull };
+  const shortTime = isoDate === getTodayPlainDate() ? time12 : `${dayNum} ${monthName}`;
   return { time: shortTime, dateFull };
 }
 
@@ -821,7 +829,7 @@ function renderDashboardView() {
         <tr>
           <td>
             <strong>${esc(e.sender)}</strong>
-            <div style="font-size:11px;color:var(--text-muted)">${esc(e.time)} • ${esc(e.category)}</div>
+            <div style="font-size:11px;color:var(--text-muted)">${esc(formatListTime12h(e.time))} • ${esc(e.category)}</div>
           </td>
           <td>
             <div style="font-weight:${e.unread ? '600' : '400'}">${esc(e.subject)}</div>
@@ -1036,7 +1044,7 @@ function renderMobileList() {
             <div class="m-mail-top">
               <span class="m-mail-sender">${esc(m.sender)}</span>
               <span class="m-mail-time-wrap">
-                <span class="m-mail-time">${esc(m.time)}</span>
+                <span class="m-mail-time">${esc(formatListTime12h(m.time))}</span>
                 ${unreadDot}
               </span>
             </div>
@@ -1092,8 +1100,8 @@ function formatAndroidDetailDate(email) {
       const [y, m, d] = parts;
       const mon = MONTHS_SHORT[m - 1] || 'Dec';
       const timeStr = email.isoTime && /^\d{1,2}:\d{2}/.test(email.isoTime)
-        ? email.isoTime.slice(0, 5).padStart(5, '0')
-        : '12:00';
+        ? format12HourTime(email.isoTime)
+        : '12:00 PM';
       return `${d} ${mon} ${y}, ${timeStr}`;
     }
   }
@@ -1103,13 +1111,12 @@ function formatAndroidDetailDate(email) {
       const d = parsed.getDate();
       const mon = MONTHS_SHORT[parsed.getMonth()];
       const y = parsed.getFullYear();
-      const hh = String(parsed.getHours()).padStart(2, '0');
-      const mm = String(parsed.getMinutes()).padStart(2, '0');
-      return `${d} ${mon} ${y}, ${hh}:${mm}`;
+      const time12 = format12HourTime(`${parsed.getHours()}:${parsed.getMinutes()}`);
+      return `${d} ${mon} ${y}, ${time12}`;
     }
     return email.dateFull;
   }
-  return email.time || '';
+  return formatListTime12h(email.time || '');
 }
 
 function renderMobileDetail(email) {
