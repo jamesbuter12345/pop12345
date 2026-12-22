@@ -1167,90 +1167,92 @@ function renderMobileDetail(email) {
 
   const detailEl = $('#android-gmail-detail');
   detailEl.innerHTML = `
-    <div class="m-detail-head-row">
-      <h2 class="m-detail-subject">${esc(email.subject)}</h2>
-      <button type="button" class="m-mail-star" id="m-detail-star-btn" aria-pressed="${email.starred}" aria-label="Toggle star">
-        <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
-          ${
-            email.starred
-              ? '<path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>'
-              : '<path d="M22 9.24l-7.19-.62L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21 12 17.27 18.18 21l-1.63-7.03L22 9.24zM12 15.4l-3.76 2.27 1-4.28-3.32-2.88 4.38-.38L12 6.1l1.71 4.04 4.38.38-3.32 2.88 1 4.28L12 15.4z"/>'
-          }
-        </svg>
-      </button>
-    </div>
-    <div class="m-detail-badges">
-      <span class="m-detail-chip folder">${esc(titleCase(email.folder))}</span>
-      ${labelsHtml}
-    </div>
-    <div class="m-detail-meta">
-      ${avatarHtml}
-      <div class="m-detail-sender-col">
-        <div class="m-detail-sender-line">
-          <strong class="m-detail-sender-name">${esc(displaySender)}</strong>
-          <span class="m-detail-time">${esc(detailShortDateStr)}</span>
+    <div class="m-detail-scroll scroller" id="m-detail-scroll">
+      <div class="m-detail-head-row">
+        <h2 class="m-detail-subject">${esc(email.subject)}</h2>
+        <button type="button" class="m-mail-star" id="m-detail-star-btn" aria-pressed="${email.starred}" aria-label="Toggle star">
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+            ${
+              email.starred
+                ? '<path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>'
+                : '<path d="M22 9.24l-7.19-.62L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21 12 17.27 18.18 21l-1.63-7.03L22 9.24zM12 15.4l-3.76 2.27 1-4.28-3.32-2.88 4.38-.38L12 6.1l1.71 4.04 4.38.38-3.32 2.88 1 4.28L12 15.4z"/>'
+            }
+          </svg>
+        </button>
+      </div>
+      <div class="m-detail-badges">
+        <span class="m-detail-chip folder">${esc(titleCase(email.folder))}</span>
+        ${labelsHtml}
+      </div>
+      <div class="m-detail-meta">
+        ${avatarHtml}
+        <div class="m-detail-sender-col">
+          <div class="m-detail-sender-line">
+            <strong class="m-detail-sender-name">${esc(displaySender)}</strong>
+            <span class="m-detail-time">${esc(detailShortDateStr)}</span>
+          </div>
+          <button type="button" class="m-detail-to-toggle" id="btn-m-detail-toggle" aria-expanded="${isInfoOpen}" aria-controls="m-detail-info-card">
+            <span class="m-detail-to-text">${esc(toSummaryLabel)}</span>
+            <svg class="m-detail-chevron${isInfoOpen ? ' open' : ''}" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 9l6 6 6-6"/>
+            </svg>
+          </button>
         </div>
-        <button type="button" class="m-detail-to-toggle" id="btn-m-detail-toggle" aria-expanded="${isInfoOpen}" aria-controls="m-detail-info-card">
-          <span class="m-detail-to-text">${esc(toSummaryLabel)}</span>
-          <svg class="m-detail-chevron${isInfoOpen ? ' open' : ''}" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M6 9l6 6 6-6"/>
-          </svg>
-        </button>
-      </div>
-      <div class="m-detail-inline-actions">
-        <button type="button" class="m-detail-inline-btn" id="m-hdr-react" aria-label="Add emoji reaction" title="Add reaction">
-          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
-            <circle cx="12" cy="12" r="8.8" stroke="currentColor" stroke-width="2.1"/>
-            <circle cx="9.1" cy="10.2" r="1.45" fill="currentColor"/>
-            <circle cx="14.9" cy="10.2" r="1.45" fill="currentColor"/>
-            <path d="M8.1 13.8h7.8c-.45 2.05-1.95 3.2-3.9 3.2s-3.45-1.15-3.9-3.2Z" fill="currentColor"/>
-          </svg>
-        </button>
-        <button type="button" class="m-detail-inline-btn" id="m-hdr-reply" aria-label="Reply" title="Reply">
-          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.15" stroke-linecap="butt" stroke-linejoin="miter">
-            <path d="M10.8 6.4L5.8 11.2L10.8 16"/>
-            <path d="M6.2 11.2H15.1C17.3 11.2 18.6 12.5 18.6 14.7V18.2"/>
-          </svg>
-        </button>
-        <button type="button" class="m-detail-inline-btn" id="m-hdr-more" aria-label="More options" title="More options">
-          <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
-            <circle cx="12" cy="6.6" r="1.9"/>
-            <circle cx="12" cy="12" r="1.9"/>
-            <circle cx="12" cy="17.4" r="1.9"/>
-          </svg>
-        </button>
-      </div>
-    </div>
-    <div class="m-detail-info-card" id="m-detail-info-card" ${isInfoOpen ? '' : 'hidden'}>
-      <span class="m-info-label">From</span>
-      <div class="m-info-val">
-        <span class="m-info-sender">${esc(fromName)}</span>
-        <span class="m-info-dot">&bull;</span>
-        <span class="m-info-muted">${esc(fromEmail)}</span>
-      </div>
-      <span class="m-info-label">To</span>
-      <div class="m-info-val m-info-muted">${esc(toEmail)}</div>
-      <span class="m-info-label">Date</span>
-      <div class="m-info-val m-info-dark">${esc(detailDateStr)}</div>
-      <span class="m-info-label m-info-lock" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="5" y="10.5" width="14" height="10" rx="2"/>
-          <path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/>
-          <circle cx="12" cy="15.5" r="1.2" fill="currentColor" stroke="none"/>
-        </svg>
-      </span>
-      <div class="m-info-val m-info-sec-col">
-        <div class="m-info-dark">Standard encryption (TLS).</div>
-        <button type="button" class="m-info-sec-link" id="btn-m-detail-sec" aria-expanded="${isSecOpen}">See security details</button>
-        <div class="m-info-sec-extra" id="m-detail-sec-extra" ${isSecOpen ? '' : 'hidden'}>
-          <div><span>mailed-by</span> ${esc(mailedByDomain)}</div>
-          <div><span>signed-by</span> ${esc(mailedByDomain)}</div>
-          <div><span>security</span> Standard encryption (TLS)</div>
+        <div class="m-detail-inline-actions">
+          <button type="button" class="m-detail-inline-btn" id="m-hdr-react" aria-label="Add emoji reaction" title="Add reaction">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
+              <circle cx="12" cy="12" r="8.8" stroke="currentColor" stroke-width="2.1"/>
+              <circle cx="9.1" cy="10.2" r="1.45" fill="currentColor"/>
+              <circle cx="14.9" cy="10.2" r="1.45" fill="currentColor"/>
+              <path d="M8.1 13.8h7.8c-.45 2.05-1.95 3.2-3.9 3.2s-3.45-1.15-3.9-3.2Z" fill="currentColor"/>
+            </svg>
+          </button>
+          <button type="button" class="m-detail-inline-btn" id="m-hdr-reply" aria-label="Reply" title="Reply">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.15" stroke-linecap="butt" stroke-linejoin="miter">
+              <path d="M10.8 6.4L5.8 11.2L10.8 16"/>
+              <path d="M6.2 11.2H15.1C17.3 11.2 18.6 12.5 18.6 14.7V18.2"/>
+            </svg>
+          </button>
+          <button type="button" class="m-detail-inline-btn" id="m-hdr-more" aria-label="More options" title="More options">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
+              <circle cx="12" cy="6.6" r="1.9"/>
+              <circle cx="12" cy="12" r="1.9"/>
+              <circle cx="12" cy="17.4" r="1.9"/>
+            </svg>
+          </button>
         </div>
       </div>
+      <div class="m-detail-info-card" id="m-detail-info-card" ${isInfoOpen ? '' : 'hidden'}>
+        <span class="m-info-label">From</span>
+        <div class="m-info-val">
+          <span class="m-info-sender">${esc(fromName)}</span>
+          <span class="m-info-dot">&bull;</span>
+          <span class="m-info-muted">${esc(fromEmail)}</span>
+        </div>
+        <span class="m-info-label">To</span>
+        <div class="m-info-val m-info-muted">${esc(toEmail)}</div>
+        <span class="m-info-label">Date</span>
+        <div class="m-info-val m-info-dark">${esc(detailDateStr)}</div>
+        <span class="m-info-label m-info-lock" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="5" y="10.5" width="14" height="10" rx="2"/>
+            <path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/>
+            <circle cx="12" cy="15.5" r="1.2" fill="currentColor" stroke="none"/>
+          </svg>
+        </span>
+        <div class="m-info-val m-info-sec-col">
+          <div class="m-info-dark">Standard encryption (TLS).</div>
+          <button type="button" class="m-info-sec-link" id="btn-m-detail-sec" aria-expanded="${isSecOpen}">See security details</button>
+          <div class="m-info-sec-extra" id="m-detail-sec-extra" ${isSecOpen ? '' : 'hidden'}>
+            <div><span>mailed-by</span> ${esc(mailedByDomain)}</div>
+            <div><span>signed-by</span> ${esc(mailedByDomain)}</div>
+            <div><span>security</span> Standard encryption (TLS)</div>
+          </div>
+        </div>
+      </div>
+      ${isHtml ? '<div id="m-detail-html-host" class="m-detail-html-host"></div>' : `<div class="m-detail-body">${esc(email.body)}</div>`}
+      ${attachmentsHtml}
     </div>
-    ${isHtml ? '<div id="m-detail-html-host" class="m-detail-html-host"></div>' : `<div class="m-detail-body">${esc(email.body)}</div>`}
-    ${attachmentsHtml}
     <div class="m-detail-reply-bar">
       <button type="button" class="m-reply-btn" id="m-btn-reply">
         <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round">
@@ -1926,14 +1928,17 @@ function wireEvents() {
       let startY = 0;
       let startScrollTop = 0;
       let dragged = false;
+      let activeTarget = el;
 
       el.addEventListener('pointerdown', (e) => {
+        if (e.pointerType === 'touch') return; // let native touch momentum scrolling handle mobile
         if (e.button !== 0) return;
         if (e.target.closest('input, textarea, select')) return;
+        activeTarget = el.id === 'android-gmail-detail' ? (el.querySelector('#m-detail-scroll') || el) : el;
         pointerDown = true;
         dragged = false;
         startY = e.clientY;
-        startScrollTop = el.scrollTop;
+        startScrollTop = activeTarget.scrollTop;
       });
 
       window.addEventListener('pointermove', (e) => {
@@ -1944,7 +1949,7 @@ function wireEvents() {
           $('#android-screen')?.classList.add('is-dragging');
         }
         if (dragged) {
-          el.scrollTop = startScrollTop - dy;
+          activeTarget.scrollTop = startScrollTop - dy;
         }
       });
 
