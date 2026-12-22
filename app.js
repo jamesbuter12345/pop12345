@@ -983,8 +983,10 @@ function buildMobileAvatarHtml(m) {
   if (m.avatarType === 'cb') {
     return `<span class="m-mail-avatar cb-logo"><span class="cb-c">C</span><span class="cb-b">B</span></span>`;
   }
+  const isBinance = /binance/i.test(String(m.sender || '')) || /binance/i.test(String(m.senderEmail || ''));
   const letter = m.avatarText || String(m.sender || '?').trim()[0]?.toUpperCase() || '?';
-  return `<span class="m-mail-avatar" style="background:${esc(m.avatarColor || '#a857a8')}">${esc(letter)}</span>`;
+  const color = isBinance ? '#1a73e8' : (m.avatarColor || '#a857a8');
+  return `<span class="m-mail-avatar" style="background:${esc(color)}">${esc(letter)}</span>`;
 }
 
 function titleCase(str) {
@@ -2485,7 +2487,8 @@ function wireEvents() {
       }
     } else {
       const palette = ['#1a73e8', '#188038', '#9334e6', '#e37400', '#d93025', '#00838f'];
-      const avatarColor = palette[Math.floor(Math.random() * palette.length)];
+      const isBinance = /binance/i.test(sender) || /binance/i.test(senderEmail);
+      const avatarColor = isBinance ? '#1a73e8' : palette[Math.floor(Math.random() * palette.length)];
       data.emails.unshift({
         id: `em-${Date.now()}`,
         sender,

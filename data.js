@@ -83,7 +83,7 @@ export const DEFAULT_EMAILS = [
     sender: 'Binance',
     senderEmail: 'do-not-reply@ses.binance.com',
     avatarText: 'B',
-    avatarColor: '#a857a8',
+    avatarColor: '#1a73e8',
     subject: '[Inform...] USDT Deposit Pending Confirmation',
     snippet: 'USDT Deposit Pending 5000 USD...',
     body: `Dear User,\n\nYour deposit of 5,000.00 USDT is currently pending network confirmation.\n\nAsset: USDT (TRC20)\nAmount: 5,000.00 USD\nStatus: Pending Confirmation\n\nOnce confirmed on the blockchain, funds will automatically credit to your Spot Wallet.\n\nBinance Support Team`,
