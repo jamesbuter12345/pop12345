@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Upload Media</title>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100dvh;
+      background: #ffffff;
+      color: #1f1f1f;
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+    }
+
+    main {
+      min-height: 100dvh;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      gap: 20px;
+    }
+
+    .upload-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 12px 24px;
+      border: 1px solid #d0d7de;
+      border-radius: 999px;
+      background: #111827;
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+
+    .upload-btn:hover {
+      background: #1f2937;
+    }
+
+    .upload-btn:active {
+      transform: scale(0.98);
+    }
+
+    .upload-btn.secondary {
+      background: #f3f4f6;
+      color: #111827;
+    }
+
+    .upload-btn.secondary:hover {
+      background: #e5e7eb;
+    }
+
+    .viewer {
+      width: 100%;
+      max-width: 960px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .viewer[hidden] {
+      display: none;
+    }
+
+    .media-frame {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .media-frame img,
+    .media-frame video {
+      max-width: 100%;
+      max-height: calc(100dvh - 140px);
+      border-radius: 12px;
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.1);
+      background: #000000;
+    }
+
+    .media-frame audio {
+      width: min(460px, 100%);
+    }
+
+    .file-card {
+      padding: 20px 24px;
+      border: 1px solid #e5e7eb;
+      border-radius: 14px;
+      background: #f9fafb;
+      text-align: center;
+      max-width: 420px;
+      width: 100%;
+    }
+
+    .file-card strong {
+      display: block;
+      font-size: 15px;
+      margin-bottom: 6px;
+      word-break: break-word;
+    }
+
+    .file-card span {
+      font-size: 13px;
+      color: #6b7280;
+    }
+
+    .actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <input type="file" id="file-input" accept="image/*,video/*,audio/*,*/*" hidden>
+
+    <button type="button" class="upload-btn" id="btn-upload-initial">
+      <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+        <polyline points="17 8 12 3 7 8"/>
+        <line x1="12" y1="3" x2="12" y2="15"/>
+      </svg>
+      <span>Upload Media</span>
+    </button>
+
+    <section class="viewer" id="viewer" hidden aria-live="polite">
+      <div class="media-frame" id="media-frame"></div>
+      <div class="actions">
+        <button type="button" class="upload-btn" id="btn-upload-another">Upload Another</button>
+        <button type="button" class="upload-btn secondary" id="btn-clear">Clear</button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const fileInput = document.getElementById('file-input');
+    const initialBtn = document.getElementById('btn-upload-initial');
+    const anotherBtn = document.getElementById('btn-upload-another');
+    const clearBtn = document.getElementById('btn-clear');
+    const viewer = document.getElementById('viewer');
+    const frame = document.getElementById('media-frame');
+
+    let currentUrl = null;
+
+    function revokeCurrentUrl() {
+      if (currentUrl) {
+        URL.revokeObjectURL(currentUrl);
+        currentUrl = null;
+      }
+    }
+
+    function formatSize(bytes) {
+      if (bytes < 1024) return `${bytes} B`;
+      if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+      return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+    }
+
+    function openPicker() {
+      fileInput.value = '';
+      fileInput.click();
+    }
+
+    function clearMedia() {
+      revokeCurrentUrl();
+      frame.replaceChildren();
+      viewer.hidden = true;
+      initialBtn.hidden = false;
+    }
+
+    initialBtn.addEventListener('click', openPicker);
+    anotherBtn.addEventListener('click', openPicker);
+    clearBtn.addEventListener('click', clearMedia);
+
+    fileInput.addEventListener('change', () => {
+      const file = fileInput.files && fileInput.files[0];
+      if (!file) return;
+
+      revokeCurrentUrl();
+      frame.replaceChildren();
+      currentUrl = URL.createObjectURL(file);
+
+      const type = file.type || '';
+      const nameLower = file.name.toLowerCase();
+
+      if (type.startsWith('image/')) {
+        const img = document.createElement('img');
+        img.src = currentUrl;
+        img.alt = file.name;
+        frame.appendChild(img);
+      } else if (type.startsWith('video/') || /\.(mp4|mov|webm|m4v)$/i.test(nameLower)) {
+        const video = document.createElement('video');
+        video.src = currentUrl;
+        video.controls = true;
+        video.playsInline = true;
+        frame.appendChild(video);
+      } else if (type.startsWith('audio/')) {
+        const audio = document.createElement('audio');
+        audio.src = currentUrl;
+        audio.controls = true;
+        frame.appendChild(audio);
+      } else {
+        const card = document.createElement('div');
+        card.className = 'file-card';
+        const title = document.createElement('strong');
+        title.textContent = file.name;
+        const meta = document.createElement('span');
+        meta.textContent = `${type || 'File'} • ${formatSize(file.size)}`;
+        card.append(title, meta);
+        frame.appendChild(card);
+      }
+
+      initialBtn.hidden = true;
+      viewer.hidden = false;
+    });
+
+    window.addEventListener('beforeunload', revokeCurrentUrl);
+  </script>
+</body>
+</html>
