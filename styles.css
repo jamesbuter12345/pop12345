@@ -5466,7 +5466,7 @@ textarea.code-mode {
 
 .miui-tile.white { background: #ffffff; }
 .miui-tile.indus { background: #14172f; }
-.miui-tile.music { background: linear-gradient(145deg, #ff5d38, #f4254a); }
+.miui-tile.music { background: linear-gradient(180deg, #ff6338 0%, #ff393a 52%, #ff1654 100%); }
 .miui-tile.themes { background: linear-gradient(145deg, #d72b8d, #f58a36); }
 .miui-tile.game { background: linear-gradient(145deg, #2774ff, #16a8ff); }
 .miui-tile.security { background: linear-gradient(145deg, #28d76a, #0eae49); }
