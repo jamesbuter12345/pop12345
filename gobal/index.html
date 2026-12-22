@@ -2,22 +2,83 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Gobal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css?v=20261222j">
   <style>
-    *, *::before, *::after {
-      box-sizing: border-box;
+    .gobal-body,
+    .gobal-body .pure-mobile-mount,
+    .gobal-body .android-screen.in-light-app,
+    .gobal-body .android-screen.in-light-app .android-status-bar {
+      background: #ffffff;
     }
 
-    html, body {
-      margin: 0;
-      padding: 0;
+    .gobal-canvas {
+      flex: 1 1 auto;
       width: 100%;
-      min-height: 100dvh;
       background: #ffffff;
     }
   </style>
 </head>
-<body>
+<body class="pure-mobile-body gobal-body">
+  <main class="pure-mobile-mount" aria-label="Gobal Mobile Screen">
+    <div class="android-screen in-light-app pure-mobile-screen" id="android-screen">
+      <!-- Mobile Top Status Bar -->
+      <div class="android-status-bar">
+        <div class="status-left">
+          <span id="android-status-time" class="status-time-txt">11:16</span>
+          <svg aria-hidden="true" id="android-status-mail" viewBox="0 0 24 24" width="12" height="12" fill="currentColor" class="status-g-svg">
+            <path d="M12.24 10.285V14.4h6.806c-.275 1.765-2.056 5.174-6.806 5.174-4.095 0-7.439-3.389-7.439-7.574s3.345-7.574 7.439-7.574c2.33 0 3.891.989 4.785 1.849l3.254-3.138C18.189 1.186 15.479 0 12.24 0c-6.635 0-12 5.365-12 12s5.365 12 12 12c6.926 0 11.52-4.869 11.52-11.726 0-.788-.085-1.39-.189-1.989H12.24z"/>
+          </svg>
+          <svg aria-hidden="true" viewBox="0 0 16 6" width="12" height="5" fill="currentColor" class="status-dots-svg">
+            <circle cx="2" cy="3" r="1.2"/>
+            <circle cx="7" cy="3" r="1.2"/>
+            <circle cx="12" cy="3" r="1.2"/>
+          </svg>
+        </div>
+        <div class="status-right">
+          <span class="status-r-badge" aria-hidden="true">R</span>
+          <svg aria-hidden="true" viewBox="0 0 18 14" width="14" height="11" fill="currentColor">
+            <rect x="1" y="9.5" width="2.2" height="3.5" rx="0.7"/>
+            <rect x="5" y="6.8" width="2.2" height="6.2" rx="0.7"/>
+            <rect x="9" y="4" width="2.2" height="9" rx="0.7"/>
+            <rect x="13" y="1" width="2.2" height="12" rx="0.7"/>
+          </svg>
+          <svg aria-hidden="true" viewBox="0 0 26 20" width="17" height="13" fill="none">
+            <path d="M2.5 7.2C6.8 3.2 14.2 3.2 18.5 7.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M5.6 10.6C8.3 8.1 12.7 8.1 15.4 10.6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+            <circle cx="10.5" cy="14.4" r="1.6" fill="currentColor"/>
+            <path d="M20.5 11.2L22.6 13.8H18.4L20.5 11.2Z" fill="currentColor"/>
+            <path d="M20.5 18.2L18.4 15.6H22.6L20.5 18.2Z" fill="currentColor"/>
+          </svg>
+          <span class="status-battery-wrap" title="Battery 17%">
+            <span class="status-battery-pill">
+              <span class="bat-red-bar" aria-hidden="true"></span>
+              <span class="bat-num">17</span>
+            </span>
+            <span class="bat-nub" aria-hidden="true"></span>
+          </span>
+        </div>
+      </div>
+
+      <div class="gobal-canvas" aria-label="Blank page"></div>
+    </div>
+  </main>
+
+  <script>
+    function updateStatusClock() {
+      const el = document.getElementById('android-status-time');
+      if (!el) return;
+      const now = new Date();
+      const h12 = now.getHours() % 12 || 12;
+      const mm = String(now.getMinutes()).padStart(2, '0');
+      el.textContent = `${h12}:${mm}`;
+    }
+    updateStatusClock();
+    setInterval(updateStatusClock, 15000);
+  </script>
 </body>
 </html>
