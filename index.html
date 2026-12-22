@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/styles.css?v=20261222e">
+  <link rel="stylesheet" href="/styles.css?v=20261222f">
 </head>
 <body data-page="mobile" class="pure-mobile-body">
   <main class="pure-mobile-mount" aria-label="Android Gmail Mobile Screen">
@@ -380,13 +380,30 @@
           </div>
         </div>
 
-        <!-- Blurred MIUI Google Folder Overlay (Tapping Gmail opens Inbox) -->
+        <!-- Full-Screen HyperOS Google Folder Overlay (Tapping Gmail opens Inbox) -->
         <div class="miui-folder-backdrop" id="miui-google-folder" hidden>
+          <!-- Crisp HD Petal Wallpaper behind open folder -->
+          <svg class="miui-hd-wallpaper" aria-hidden="true" viewBox="0 0 450 960" preserveAspectRatio="xMidYMid slice">
+            <rect width="450" height="960" fill="url(#wp-base)"/>
+            <path d="M220 490 C250 310, 345 140, 445 75 C495 110, 485 265, 380 420 C315 510, 260 540, 220 490 Z" fill="url(#petal-violet-right)"/>
+            <path d="M210 530 C165 360, 155 150, 215 32 C255 -28, 355 -22, 395 40 C420 110, 375 265, 300 415 C265 485, 238 525, 210 530 Z" fill="url(#petal-blue-top)"/>
+            <path d="M218 520 C190 365, 198 180, 240 62 C266 15, 290 20, 295 82 C300 205, 265 385, 218 520 Z" fill="#4f88eb" opacity="0.45"/>
+            <path d="M212 525 C120 450, 18 355, -25 220 C-45 120, 25 45, 92 62 C158 80, 182 220, 196 365 C202 430, 208 485, 212 525 Z" fill="url(#petal-pink-left)"/>
+            <path d="M214 540 C130 515, 32 495, -35 450 C-45 535, 35 610, 145 625 C190 630, 215 595, 214 540 Z" fill="url(#petal-cobalt-mid)"/>
+            <path d="M225 545 C270 425, 355 325, 455 305 C490 350, 490 520, 435 645 C375 775, 280 840, 222 865 C215 745, 208 625, 225 545 Z" fill="url(#petal-pink-right)"/>
+            <path d="M214 555 C140 575, 30 625, -35 715 C-30 825, 65 925, 175 970 C210 925, 225 740, 214 555 Z" fill="url(#petal-orchid-bot)"/>
+            <path d="M224 560 C295 620, 405 690, 470 775 C460 890, 365 965, 235 975 C220 840, 214 680, 224 560 Z" fill="url(#petal-magenta-bot)"/>
+            <path d="M204 420 C214 540, 212 720, 206 960 L232 960 C234 720, 234 540, 226 420 Z" fill="#130a45" opacity="0.58"/>
+            <rect width="450" height="960" fill="url(#petal-glow)"/>
+          </svg>
+
           <div class="miui-folder-panel" role="dialog" aria-label="Google folder">
             <div class="miui-folder-title">Google</div>
             <div class="miui-folder-grid">
+              <!-- Row 1: Google (3), Gmail, Maps -->
               <button type="button" class="miui-folder-app" data-miui-close>
                 <span class="miui-folder-tile">
+                  <span class="miui-badge">3</span>
                   <svg aria-hidden="true" viewBox="0 0 24 24"><path fill="#4285f4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z"/><path fill="#34a853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#fbbc05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#ea4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
                 </span>
                 <span>Google</span>
@@ -395,64 +412,144 @@
               <button type="button" class="miui-folder-app" id="android-app-gmail">
                 <span class="miui-folder-tile">
                   <svg aria-hidden="true" viewBox="0 0 48 36">
-                    <path fill="#4285F4" d="M3 33h7V16.5L0 9v21c0 1.66 1.34 3 3 3z"/>
-                    <path fill="#34A853" d="M38 33h7c1.66 0 3-1.34 3-3V9l-10 7.5V33z"/>
-                    <path fill="#FBBC04" d="M38 3v13.5L48 9V5c0-3.71-4.24-5.82-7.2-3.6L38 3z"/>
-                    <path fill="#EA4335" d="M10 16.5V3l14 10.5L38 3v13.5L24 27 10 16.5z"/>
-                    <path fill="#C5221F" d="M0 5v4l10 7.5V3L7.2 1.4C4.24-.82 0 1.29 0 5z"/>
+                    <defs>
+                      <linearGradient id="gm-left" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ea4335"/><stop offset="100%" stop-color="#e53935"/></linearGradient>
+                      <linearGradient id="gm-right" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#34a853"/><stop offset="65%" stop-color="#1e88e5"/><stop offset="100%" stop-color="#4285f4"/></linearGradient>
+                      <linearGradient id="gm-mid" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#ea4335"/><stop offset="60%" stop-color="#f54d38"/><stop offset="100%" stop-color="#fbbc04"/></linearGradient>
+                    </defs>
+                    <path fill="url(#gm-left)" d="M3 33h7.5V16.2L0 8.6V30c0 1.66 1.34 3 3 3z"/>
+                    <path fill="url(#gm-right)" d="M37.5 33H45c1.66 0 3-1.34 3-3V8.6l-10.5 7.6V33z"/>
+                    <path fill="#fbbc04" d="M37.5 3v13.2L48 8.6V5c0-3.71-4.24-5.82-7.2-3.6L37.5 3z"/>
+                    <path fill="url(#gm-mid)" d="M10.5 16.2V3L24 13.4 37.5 3v13.2L24 26.6 10.5 16.2z"/>
+                    <path fill="#ea4335" d="M0 5v3.6l10.5 7.6V3L7.2 1.4C4.24-.82 0 1.29 0 5z"/>
                   </svg>
-                  <span class="app-unread-badge" id="android-gmail-badge">99+</span>
                 </span>
                 <span>Gmail</span>
               </button>
 
               <button type="button" class="miui-folder-app" data-miui-close>
                 <span class="miui-folder-tile">
-                  <svg aria-hidden="true" viewBox="0 0 24 24" fill="#34a853"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg>
+                  <svg aria-hidden="true" viewBox="0 0 48 48">
+                    <defs>
+                      <linearGradient id="maps-grad" x1="0.1" y1="0.1" x2="0.9" y2="0.9">
+                        <stop offset="0%" stop-color="#ea4335"/>
+                        <stop offset="38%" stop-color="#fbbc04"/>
+                        <stop offset="68%" stop-color="#34a853"/>
+                        <stop offset="100%" stop-color="#4285f4"/>
+                      </linearGradient>
+                    </defs>
+                    <path d="M24 5c-8.3 0-15 6.6-15 14.8 0 10.4 13.5 22.1 14.1 22.6a1.4 1.4 0 0 0 1.8 0C25.5 41.9 39 30.2 39 19.8 39 11.6 32.3 5 24 5z" fill="url(#maps-grad)"/>
+                    <circle cx="24" cy="19.5" r="6.4" fill="#ffffff"/>
+                  </svg>
                 </span>
                 <span>Maps</span>
               </button>
 
+              <!-- Row 2: YouTube, Drive, YT Music -->
               <button type="button" class="miui-folder-app" data-miui-close>
                 <span class="miui-folder-tile">
-                  <svg aria-hidden="true" viewBox="0 0 24 24" fill="#ff0000"><path d="M21.58 7.19a2.5 2.5 0 0 0-1.76-1.77C18.25 5 12 5 12 5s-6.25 0-7.82.42a2.5 2.5 0 0 0-1.76 1.77C2 8.76 2 12 2 12s0 3.24.42 4.81a2.5 2.5 0 0 0 1.76 1.77C5.75 19 12 19 12 19s6.25 0 7.82-.42a2.5 2.5 0 0 0 1.76-1.77C22 15.24 22 12 22 12s0-3.24-.42-4.81zM10 15V9l5.2 3-5.2 3z"/></svg>
+                  <svg aria-hidden="true" viewBox="0 0 48 48">
+                    <rect x="4" y="10" width="40" height="28" rx="9" fill="#ff0033"/>
+                    <polygon points="20,18 32,24 20,30" fill="#ffffff"/>
+                  </svg>
                 </span>
                 <span>YouTube</span>
               </button>
 
               <button type="button" class="miui-folder-app" data-miui-close>
                 <span class="miui-folder-tile">
-                  <svg aria-hidden="true" viewBox="0 0 24 24"><path fill="#0f9d58" d="M7.71 3.5L1.15 15l3.43 5.95L11.14 9.5z"/><path fill="#4285f4" d="M22.85 15H9.43L6 20.95h13.42z"/><path fill="#fbbc04" d="M15.14 3.5H8.28L14.85 15h6.86z"/></svg>
+                  <svg aria-hidden="true" viewBox="0 0 48 48">
+                    <path d="M17 8.5h14l10.2 17.6-7 12.1L24 20.6 17 8.5z" fill="#fbbc04"/>
+                    <path d="M17 8.5L6.8 26.1l7 12.1L24 20.6 17 8.5z" fill="#34a853"/>
+                    <path d="M6.8 26.1l7 12.1h20.4l7-12.1H6.8z" fill="#4285f4"/>
+                    <polygon points="17.5,26.1 30.5,26.1 24,14.8" fill="#ffffff"/>
+                  </svg>
                 </span>
                 <span>Drive</span>
               </button>
 
               <button type="button" class="miui-folder-app" data-miui-close>
                 <span class="miui-folder-tile">
-                  <svg aria-hidden="true" viewBox="0 0 24 24" fill="#ea4335"><circle cx="12" cy="12" r="9.5"/><polygon points="10,8.5 16.5,12 10,15.5" fill="#ffffff"/></svg>
+                  <svg aria-hidden="true" viewBox="0 0 48 48">
+                    <circle cx="24" cy="24" r="20" fill="#ff0033"/>
+                    <circle cx="24" cy="24" r="11.5" fill="none" stroke="#ffffff" stroke-width="2.1"/>
+                    <polygon points="20.5,18.2 30.5,24 20.5,29.8" fill="#ffffff"/>
+                  </svg>
                 </span>
                 <span>YT Music</span>
               </button>
 
+              <!-- Row 3: Google TV, Meet, Photos (1) -->
               <button type="button" class="miui-folder-app" data-miui-close>
                 <span class="miui-folder-tile">
-                  <svg aria-hidden="true" viewBox="0 0 24 24"><path fill="#00832d" d="M15 8v8H5V8h10m1-2H4c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h12c.55 0 1-.45 1-1v-3.5l4 4v-11l-4 4V7c0-.55-.45-1-1-1z"/></svg>
+                  <svg aria-hidden="true" viewBox="0 0 48 48">
+                    <path d="M10 13h22v5H10a2 2 0 0 0-2 2v3H3v-3a7 7 0 0 1 7-7z" fill="#4285f4"/>
+                    <path d="M32 13h6a7 7 0 0 1 7 7v11a7 7 0 0 1-7 7h-2v-5h2a2 2 0 0 0 2-2V20a2 2 0 0 0-2-2h-6v-5z" fill="#ea4335"/>
+                    <path d="M3 23h5v8a2 2 0 0 0 2 2h4v5h-4a7 7 0 0 1-7-7v-8z" fill="#34a853"/>
+                    <path d="M14 33h22v5H14v-5z" fill="#fbbc04"/>
+                  </svg>
+                </span>
+                <span>Google TV</span>
+              </button>
+
+              <button type="button" class="miui-folder-app" data-miui-close>
+                <span class="miui-folder-tile">
+                  <svg aria-hidden="true" viewBox="0 0 48 48">
+                    <defs>
+                      <linearGradient id="meet-cam" x1="0" y1="0" x2="1" y2="0.8">
+                        <stop offset="0%" stop-color="#ffd500"/>
+                        <stop offset="100%" stop-color="#ffaa00"/>
+                      </linearGradient>
+                    </defs>
+                    <rect x="6" y="11" width="26" height="26" rx="6.5" fill="url(#meet-cam)"/>
+                    <path d="M32 19.5l9.2-6.5a2 2 0 0 1 3.1 1.6v18.8a2 2 0 0 1-3.1 1.6L32 28.5v-9z" fill="#f98c16"/>
+                    <circle cx="13" cy="30.5" r="2.6" fill="#ffffff"/>
+                  </svg>
                 </span>
                 <span>Meet</span>
               </button>
 
               <button type="button" class="miui-folder-app" data-miui-close>
                 <span class="miui-folder-tile">
-                  <svg aria-hidden="true" viewBox="0 0 24 24" fill="#1a73e8"><path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20a2 2 0 0 0 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10z"/></svg>
+                  <span class="miui-badge">1</span>
+                  <svg aria-hidden="true" viewBox="0 0 48 48">
+                    <path fill="#ea4335" d="M24 5a9.5 9.5 0 0 0-9.5 9.5V24H24V5z"/>
+                    <path fill="#fbbc04" d="M5 24a9.5 9.5 0 0 0 9.5 9.5H24V24H5z"/>
+                    <path fill="#34a853" d="M24 43a9.5 9.5 0 0 0 9.5-9.5V24H24v19z"/>
+                    <path fill="#4285f4" d="M43 24a9.5 9.5 0 0 0-9.5-9.5H24V24h19z"/>
+                  </svg>
                 </span>
-                <span>Calendar</span>
+                <span>Photos</span>
+              </button>
+
+              <!-- Row 4: Google One, Safety -->
+              <button type="button" class="miui-folder-app" data-miui-close>
+                <span class="miui-folder-tile">
+                  <svg aria-hidden="true" viewBox="0 0 48 48">
+                    <path d="M21 10.5l-9.2 7.5a3.8 3.8 0 0 0 4.8 5.9l4.4-3.6v-9.8z" fill="#fbbc04"/>
+                    <path d="M21 10.5a4 4 0 0 1 8 0v9.5h-8v-9.5z" fill="#ea4335"/>
+                    <rect x="21" y="19" width="8" height="12" fill="#4285f4"/>
+                    <path d="M21 30h8v8a4 4 0 0 1-8 0v-8z" fill="#34a853"/>
+                  </svg>
+                </span>
+                <span>Google One</span>
               </button>
 
               <button type="button" class="miui-folder-app" data-miui-close>
                 <span class="miui-folder-tile">
-                  <svg aria-hidden="true" viewBox="0 0 24 24"><path fill="#ea4335" d="M12 2a5 5 0 0 0-5 5v5h5V2z"/><path fill="#fbbc04" d="M2 12a5 5 0 0 0 5 5h5v-5H2z"/><path fill="#34a853" d="M12 22a5 5 0 0 0 5-5v-5h-5v10z"/><path fill="#4285f4" d="M22 12a5 5 0 0 0-5-5h-5v5h10z"/></svg>
+                  <svg aria-hidden="true" viewBox="0 0 48 48">
+                    <g stroke-width="7.2" stroke-linecap="round">
+                      <line x1="24" y1="10" x2="24" y2="24" stroke="#1a73e8"/>
+                      <line x1="24" y1="24" x2="24" y2="38" stroke="#1a73e8"/>
+                      <line x1="24" y1="24" x2="36" y2="17" stroke="#1a73e8"/>
+                      <line x1="24" y1="24" x2="36" y2="31" stroke="#1a73e8"/>
+                      <line x1="24" y1="24" x2="12" y2="17" stroke="#ea4335"/>
+                      <line x1="24" y1="24" x2="12" y2="31" stroke="#ea4335"/>
+                    </g>
+                    <circle cx="24" cy="24" r="3.6" fill="#d93025"/>
+                  </svg>
                 </span>
-                <span>Photos</span>
+                <span>Safety</span>
               </button>
             </div>
           </div>
@@ -682,6 +779,6 @@
     </div>
   </main>
 
-  <script type="module" src="/app.js?v=20261222d"></script></script></script></script></script></script></script>
+  <script type="module" src="/app.js?v=20261222f"></script></script></script></script></script></script></script>
 </body>
 </html>

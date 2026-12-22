@@ -1989,7 +1989,7 @@ function wireEvents() {
     });
 
     $('#miui-google-folder')?.addEventListener('click', (e) => {
-      if (e.target === e.currentTarget || e.target.closest('[data-miui-close]')) {
+      if (!e.target.closest('#android-app-gmail')) {
         e.currentTarget.hidden = true;
       }
     });
