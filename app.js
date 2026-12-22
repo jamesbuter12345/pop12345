@@ -1114,7 +1114,7 @@ function renderMobileDetail(email) {
   $('#android-gmail-list').hidden = true;
   $('#android-gmail-detail').hidden = false;
   $('#btn-m-compose').hidden = true;
-  $('#m-gmail-bottom-tabs').hidden = true;
+  $('#m-gmail-bottom-tabs').hidden = false;
 
   const isHtml = email.bodyFormat === 'html';
   const avatarHtml = buildMobileAvatarHtml(email);
@@ -1253,12 +1253,26 @@ function renderMobileDetail(email) {
     ${attachmentsHtml}
     <div class="m-detail-reply-bar">
       <button type="button" class="m-reply-btn" id="m-btn-reply">
-        <svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M10 9V5l-7 7 7 7v-4.1c5 0 8.5 1.6 11 5.1-1-5-4-10-11-11z"/></svg>
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M10.5 6.8L5.5 11.4L10.5 16"/>
+          <path d="M6 11.4H14.8C17 11.4 18.5 12.8 18.5 15V18"/>
+        </svg>
         <span>Reply</span>
       </button>
       <button type="button" class="m-reply-btn" id="m-btn-forward">
-        <svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M14 9V5l7 7-7 7v-4.1c-5 0-8.5 1.6-11 5.1 1-5 4-10 11-11z"/></svg>
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M13.5 6.8L18.5 11.4L13.5 16"/>
+          <path d="M18 11.4H9.2C7 11.4 5.5 12.8 5.5 15V18"/>
+        </svg>
         <span>Forward</span>
+      </button>
+      <button type="button" class="m-reply-react-btn" id="m-btn-react" aria-label="Add emoji reaction" title="Add reaction">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
+          <circle cx="12" cy="12" r="8.8" stroke="currentColor" stroke-width="2.1"/>
+          <circle cx="9.1" cy="10.2" r="1.45" fill="currentColor"/>
+          <circle cx="14.9" cy="10.2" r="1.45" fill="currentColor"/>
+          <path d="M8.1 13.8h7.8c-.45 2.05-1.95 3.2-3.9 3.2s-3.45-1.15-3.9-3.2Z" fill="currentColor"/>
+        </svg>
       </button>
     </div>
   `;

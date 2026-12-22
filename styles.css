@@ -4588,9 +4588,15 @@ textarea.code-mode {
 
 /* Mobile Thread Reader overflow safety */
 .m-gmail-detail {
-  padding: 3.8cqi 4.6cqi 6.5cqi;
+  display: flex;
+  flex-direction: column;
+  padding: 3.8cqi 4.6cqi 0;
   overflow-wrap: anywhere;
   word-break: break-word;
+}
+
+.m-gmail-detail[hidden] {
+  display: none;
 }
 
 .m-detail-subject {
@@ -5029,12 +5035,14 @@ textarea.code-mode {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
   word-break: break-word;
+  margin-bottom: 5cqi;
 }
 
 .m-detail-html-host {
   width: 100%;
   max-width: 100%;
   overflow-x: hidden;
+  margin-bottom: 5cqi;
 }
 
 .m-detail-attachments {
@@ -5068,28 +5076,67 @@ textarea.code-mode {
 }
 
 .m-detail-reply-bar {
+  position: sticky;
+  bottom: 0;
+  z-index: 4;
   display: flex;
-  gap: 3cqi;
-  margin-top: 5.5cqi;
-  padding-top: 3.8cqi;
-  border-top: 1px solid #f1eff5;
+  align-items: center;
+  gap: 2.4cqi;
+  margin: auto -4.6cqi 0;
+  padding: 3cqi 3cqi 3.4cqi;
+  background: #f5f2f9;
+  border-top: none;
+  flex-shrink: 0;
 }
 
 .m-reply-btn {
   flex: 1;
   min-width: 0;
+  height: clamp(44px, 13.4cqi, 54px);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 2cqi;
-  padding: 2.8cqi 3.2cqi;
-  border: 1px solid #c4c7c5;
+  gap: 2.2cqi;
+  padding: 0 3.6cqi;
+  border: none;
   border-radius: 999px;
-  background: #ffffff;
-  color: #444746;
-  font-size: clamp(13px, 4cqi, 15.5px);
+  background: #5c586d;
+  color: #ffffff;
+  font-size: clamp(14px, 4.25cqi, 16.8px);
   font-weight: 500;
   white-space: nowrap;
+  cursor: pointer;
+}
+
+.m-reply-btn svg {
+  width: clamp(18px, 5.4cqi, 22px);
+  height: clamp(18px, 5.4cqi, 22px);
+  flex-shrink: 0;
+}
+
+.m-reply-react-btn {
+  width: clamp(38px, 11.2cqi, 46px);
+  height: clamp(38px, 11.2cqi, 46px);
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: #5c586d;
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.m-reply-react-btn svg {
+  width: clamp(20px, 5.8cqi, 24px);
+  height: clamp(20px, 5.8cqi, 24px);
+}
+
+.m-reply-btn:active,
+.m-reply-react-btn:active {
+  background: #4b475a;
 }
 
 /* Mobile Slide-Over Drawer scaled cleanly */
@@ -5115,9 +5162,9 @@ textarea.code-mode {
 }
 
 @media (hover: hover) {
-  .m-reply-btn:hover {
-    background: #f6f8fc;
-    border-color: #a8c7fa;
+  .m-reply-btn:hover,
+  .m-reply-react-btn:hover {
+    background: #504c60;
   }
 }
 
