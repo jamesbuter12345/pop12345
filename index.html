@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/styles.css?v=20261222i">
+  <link rel="stylesheet" href="/styles.css?v=20261222j">
 </head>
 <body data-page="mobile" class="pure-mobile-body">
   <main class="pure-mobile-mount" aria-label="Android Gmail Mobile Screen">
@@ -59,34 +59,38 @@
 
         <!-- Foreground Crisp Native HD Home Screen UI -->
         <div class="miui-home-layer">
-          <!-- Top Row: Live Clock -->
-          <div class="miui-top-widgets">
-            <div class="miui-clock-widget">
-              <div class="miui-clock-time" id="android-clock-big">18:00</div>
-              <div class="miui-clock-date" id="android-glance-date">Tue, 22 December</div>
-            </div>
-          </div>
+          <!-- Swipeable 2-Page Home Screen Track -->
+          <div class="miui-pages-viewport scroller" id="miui-pages-viewport">
+            <!-- PAGE 1: Primary Home Screen -->
+            <div class="miui-home-page" data-home-page="0">
+              <!-- Top Row: Live Clock -->
+              <div class="miui-top-widgets">
+                <div class="miui-clock-widget">
+                  <div class="miui-clock-time" id="android-clock-big">18:00</div>
+                  <div class="miui-clock-date" id="android-glance-date">Tue, 22 December</div>
+                </div>
+              </div>
 
-          <!-- Crisp Vector Google Search Bar -->
-          <div class="miui-search-bar" role="search">
-            <svg aria-hidden="true" viewBox="0 0 24 24" class="miui-g-icon">
-              <path fill="#4285f4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z"/>
-              <path fill="#34a853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
-              <path fill="#fbbc05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
-              <path fill="#ea4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
-            </svg>
-            <span class="miui-search-spacer"></span>
-            <svg aria-hidden="true" viewBox="0 0 24 24" class="miui-bar-icon" fill="#202124">
-              <path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.3-3c0 3-2.54 5.1-5.3 5.1S6.7 14 6.7 11H5c0 3.41 2.72 6.23 6 6.72V21h2v-3.28c3.28-.48 6-3.3 6-6.72h-1.7z"/>
-            </svg>
-            <svg aria-hidden="true" viewBox="0 0 24 24" class="miui-bar-icon" fill="none" stroke="#202124" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M4 9V7a3 3 0 0 1 3-3h2"/>
-              <path d="M15 4h2a3 3 0 0 1 3 3v2"/>
-              <path d="M9 20H7a3 3 0 0 1-3-3v-2"/>
-              <circle cx="12" cy="12" r="3.2" fill="#202124" stroke="none"/>
-              <circle cx="17.8" cy="17.8" r="1.8" fill="#202124" stroke="none"/>
-            </svg>
-          </div>
+              <!-- Crisp Vector Google Search Bar -->
+              <div class="miui-search-bar" role="search">
+                <svg aria-hidden="true" viewBox="0 0 24 24" class="miui-g-icon">
+                  <path fill="#4285f4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z"/>
+                  <path fill="#34a853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+                  <path fill="#fbbc05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
+                  <path fill="#ea4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+                </svg>
+                <span class="miui-search-spacer"></span>
+                <svg aria-hidden="true" viewBox="0 0 24 24" class="miui-bar-icon" fill="#202124">
+                  <path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.3-3c0 3-2.54 5.1-5.3 5.1S6.7 14 6.7 11H5c0 3.41 2.72 6.23 6 6.72V21h2v-3.28c3.28-.48 6-3.3 6-6.72h-1.7z"/>
+                </svg>
+                <svg aria-hidden="true" viewBox="0 0 24 24" class="miui-bar-icon" fill="none" stroke="#202124" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 9V7a3 3 0 0 1 3-3h2"/>
+                  <path d="M15 4h2a3 3 0 0 1 3 3v2"/>
+                  <path d="M9 20H7a3 3 0 0 1-3-3v-2"/>
+                  <circle cx="12" cy="12" r="3.2" fill="#202124" stroke="none"/>
+                  <circle cx="17.8" cy="17.8" r="1.8" fill="#202124" stroke="none"/>
+                </svg>
+              </div>
 
           <!-- Crisp 4-Column HyperOS App Grid -->
           <div class="miui-app-grid">
@@ -257,6 +261,112 @@
               </span>
               <span class="miui-label">Cleaner</span>
             </button>
+          </div>
+            </div>
+
+            <!-- PAGE 2: Secondary Apps + NovaX Exchange App -->
+            <div class="miui-home-page miui-home-page-2" data-home-page="1">
+              <div class="miui-app-grid">
+                <!-- Row 1: File Manager, System apps, Gemini, Messaging -->
+                <button type="button" class="miui-app" aria-label="File Manager">
+                  <span class="miui-tile filemgr">
+                    <svg aria-hidden="true" viewBox="0 0 48 48" class="miui-svg-full">
+                      <path d="M6 15a4 4 0 0 1 4-4h9.5l3.5 4H38a4 4 0 0 1 4 4v17a4 4 0 0 1-4 4H10a4 4 0 0 1-4-4V15z" fill="#ffffff" opacity="0.96"/>
+                      <path d="M6 19h36v17a4 4 0 0 1-4 4H10a4 4 0 0 1-4-4V19z" fill="#ffd86b"/>
+                    </svg>
+                  </span>
+                  <span class="miui-label">File Manager</span>
+                </button>
+
+                <button type="button" class="miui-app" aria-label="System apps">
+                  <span class="miui-tile folder-mini">
+                    <span class="mini-grid-9">
+                      <span class="mini-i" style="background:#ff9800"><svg viewBox="0 0 24 24" fill="#fff"><rect x="6" y="5" width="12" height="14" rx="2"/><rect x="8" y="7" width="8" height="3" fill="#ff9800"/></svg></span>
+                      <span class="mini-i" style="background:#3b82f6"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><circle cx="12" cy="12" r="7"/><path d="M12 8v4l2.5 2"/></svg></span>
+                      <span class="mini-i" style="background:#ef4444"><svg viewBox="0 0 24 24" fill="#fff"><polygon points="12,5 15,12 12,19 9,12"/></svg></span>
+                      <span class="mini-i" style="background:#f97316"><svg viewBox="0 0 24 24" fill="#fff"><rect x="9" y="5" width="6" height="10" rx="3"/><path d="M6 12a6 6 0 0 0 12 0" fill="none" stroke="#fff" stroke-width="2"/></svg></span>
+                      <span class="mini-i" style="background:#facc15"><svg viewBox="0 0 24 24" fill="#fff"><rect x="6" y="5" width="12" height="14" rx="2"/></svg></span>
+                      <span class="mini-i" style="background:#0ea5e9"><svg viewBox="0 0 24 24" fill="#fff"><circle cx="14" cy="9" r="3" fill="#fde047"/><path d="M7 17h10a3.5 3.5 0 0 0 .5-7 4.5 4.5 0 0 0-8.6 1A3.5 3.5 0 0 0 7 17z"/></svg></span>
+                      <span class="mini-i" style="background:#10b981"><svg viewBox="0 0 24 24" fill="#fff"><rect x="5" y="9" width="14" height="9" rx="2"/><circle cx="9.5" cy="13.5" r="2" fill="#10b981"/></svg></span>
+                      <span class="mini-i" style="background:#6366f1"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><path d="M5 9V6h3M16 6h3v3M5 15v3h3M16 18h3v-3"/><line x1="6" y1="12" x2="18" y2="12"/></svg></span>
+                      <span class="mini-i" style="background:#14b8a6"><svg viewBox="0 0 24 24" fill="#fff"><circle cx="12" cy="12" r="5"/></svg></span>
+                    </span>
+                  </span>
+                  <span class="miui-label">System apps</span>
+                </button>
+
+                <button type="button" class="miui-app" aria-label="Gemini">
+                  <span class="miui-tile white">
+                    <svg aria-hidden="true" viewBox="0 0 48 48" class="miui-svg-full">
+                      <defs>
+                        <linearGradient id="gem-star" x1="0" y1="0" x2="1" y2="1">
+                          <stop offset="0%" stop-color="#ea4335"/>
+                          <stop offset="35%" stop-color="#fbbc04"/>
+                          <stop offset="68%" stop-color="#34a853"/>
+                          <stop offset="100%" stop-color="#4285f4"/>
+                        </linearGradient>
+                      </defs>
+                      <path d="M24 6C24.8 16.5 31.5 23.2 42 24C31.5 24.8 24.8 31.5 24 42C23.2 31.5 16.5 24.8 6 24C16.5 23.2 23.2 16.5 24 6Z" fill="url(#gem-star)"/>
+                    </svg>
+                  </span>
+                  <span class="miui-label">Gemini</span>
+                </button>
+
+                <button type="button" class="miui-app" aria-label="Messaging">
+                  <span class="miui-tile phone">
+                    <svg aria-hidden="true" viewBox="0 0 48 48" class="miui-svg-full">
+                      <path d="M24 10c-9 0-16 5.6-16 12.6 0 4 2.3 7.5 5.8 9.8L12 38l6.8-2.3c1.6.4 3.4.6 5.2.6 9 0 16-5.6 16-12.7S33 10 24 10z" fill="#ffffff"/>
+                    </svg>
+                  </span>
+                  <span class="miui-label">Messaging</span>
+                </button>
+
+                <!-- Row 2: App vault, WhatsApp, NovaX -->
+                <button type="button" class="miui-app" aria-label="App vault">
+                  <span class="miui-tile appvault">
+                    <svg aria-hidden="true" viewBox="0 0 48 48" class="miui-svg-full">
+                      <polygon points="24,10 38,17.5 24,25 10,17.5" fill="#ffffff"/>
+                      <polygon points="24,18 38,25.5 24,33 10,25.5" fill="#ffffff" opacity="0.78"/>
+                      <polygon points="24,26 38,33.5 24,41 10,33.5" fill="#ffffff" opacity="0.54"/>
+                    </svg>
+                  </span>
+                  <span class="miui-label">App vault</span>
+                </button>
+
+                <button type="button" class="miui-app" aria-label="WhatsApp">
+                  <span class="miui-tile whatsapp">
+                    <svg aria-hidden="true" viewBox="0 0 48 48" class="miui-svg-full">
+                      <path d="M24 9c-8.3 0-15 6.5-15 14.5 0 2.9.9 5.6 2.4 7.9L9.5 39l8-2.1c2 .9 4.2 1.4 6.5 1.4 8.3 0 15-6.5 15-14.5S32.3 9 24 9z" fill="none" stroke="#ffffff" stroke-width="3.2" stroke-linejoin="round"/>
+                      <path d="M19.5 18.2c-.5-1-.9-1-1.5-1h-1.2c-.5 0-1.3.2-1.9.9-.6.7-2.2 2.1-2.2 5.1s2.3 5.9 2.6 6.3c.3.4 4.4 6.8 10.8 9.2 5.3 2 6.4 1.6 7.5 1.5 1.1-.1 3.7-1.5 4.2-2.9.5-1.4.5-2.7.3-2.9-.2-.3-.6-.4-1.3-.8-.7-.3-3.7-1.8-4.2-2-.6-.2-1-.3-1.4.3-.4.6-1.6 2-2 2.4-.4.4-.7.5-1.4.2-.7-.3-2.8-1-5.3-3.3-2-1.8-3.3-3.9-3.7-4.6-.4-.7 0-1 .3-1.4.3-.3.7-.8 1-1.1.3-.4.4-.6.6-1 .2-.4.1-.8 0-1.1-.2-.3-1.3-3.1-1.8-4.2z" fill="#ffffff" transform="scale(0.68) translate(11,10)"/>
+                    </svg>
+                  </span>
+                  <span class="miui-label">WhatsApp</span>
+                </button>
+
+                <button type="button" class="miui-app" id="btn-app-novax" aria-label="Open NovaX">
+                  <span class="miui-tile novax-tile">
+                    <svg aria-hidden="true" viewBox="0 0 48 48" class="miui-svg-full">
+                      <defs>
+                        <linearGradient id="nvx-grad" x1="0" y1="0" x2="1" y2="1">
+                          <stop offset="0%" stop-color="#2dd4bf"/>
+                          <stop offset="55%" stop-color="#0ea5e9"/>
+                          <stop offset="100%" stop-color="#6366f1"/>
+                        </linearGradient>
+                      </defs>
+                      <polygon points="24,6 39,14.8 39,33.2 24,42 9,33.2 9,14.8" fill="none" stroke="url(#nvx-grad)" stroke-width="3.6" stroke-linejoin="round"/>
+                      <path d="M17.5 31V17L30.5 31V17" fill="none" stroke="#ffffff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  </span>
+                  <span class="miui-label">NovaX</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Home Screen Page Indicator Dots -->
+          <div class="miui-page-dots" role="tablist" aria-label="Home screen pages">
+            <button type="button" class="miui-page-dot active" data-go-page="0" aria-label="Home page 1"></button>
+            <button type="button" class="miui-page-dot" data-go-page="1" aria-label="Home page 2"></button>
           </div>
 
           <!-- Frosted Search Pill -->
@@ -699,6 +809,306 @@
         </div>
       </div>
 
+      <!-- SCREEN C: NOVAX EXCHANGE INTERACTIVE PROTOTYPE FLOW -->
+      <div class="novax-app-view" id="android-novax-view" hidden>
+        <!-- Step 1: Splash Screen -->
+        <div class="nvx-screen nvx-splash" id="nvx-step-splash">
+          <div class="nvx-splash-brand">
+            <svg aria-hidden="true" viewBox="0 0 64 64" class="nvx-splash-logo">
+              <defs>
+                <linearGradient id="nvx-splash-g" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#14b8a6"/>
+                  <stop offset="100%" stop-color="#0284c7"/>
+                </linearGradient>
+              </defs>
+              <polygon points="32,6 54,18.8 54,45.2 32,58 10,45.2 10,18.8" fill="url(#nvx-splash-g)"/>
+              <path d="M22.5 42V22L41.5 42V22" fill="none" stroke="#ffffff" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <div class="nvx-splash-wordmark">NOVAX</div>
+          </div>
+        </div>
+
+        <!-- Step 2: Logged-Out Exchange Home -->
+        <div class="nvx-screen nvx-home" id="nvx-step-home" hidden>
+          <div class="nvx-topbar">
+            <div class="nvx-topbar-left">
+              <button type="button" class="nvx-icon-btn" aria-label="Menu">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+              </button>
+              <button type="button" class="nvx-icon-btn" aria-label="Support">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13v-1a8 8 0 0 1 16 0v1"/><rect x="3" y="13" width="3.5" height="6" rx="1.5"/><rect x="17.5" y="13" width="3.5" height="6" rx="1.5"/><path d="M18 19a3 3 0 0 1-3 3h-2"/></svg>
+              </button>
+            </div>
+            <div class="nvx-mode-pill" role="tablist">
+              <button type="button" class="nvx-mode-btn active" data-nvx-mode="exchange">Exchange</button>
+              <button type="button" class="nvx-mode-btn" data-nvx-mode="wallet">Wallet</button>
+            </div>
+            <div class="nvx-topbar-right">
+              <button type="button" class="nvx-icon-btn" aria-label="Notifications">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8.5-3 8.5h18s-3-1.5-3-8.5"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
+              </button>
+              <button type="button" class="nvx-icon-btn" aria-label="Messages">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="nvx-home-body scroller">
+            <div class="nvx-search-pill">
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#8c94a3" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg>
+              <span class="nvx-search-placeholder">Explore NovaX Rewards &amp; Markets</span>
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#8c94a3" stroke-width="1.9" stroke-linecap="round"><path d="M4 8V5h3M17 5h3v3M4 16v3h3M17 19h3v-3M7 12h10"/></svg>
+            </div>
+
+            <div class="nvx-hero-bonus">
+              <div class="nvx-voucher-art" aria-hidden="true">
+                <svg viewBox="0 0 96 72">
+                  <defs>
+                    <radialGradient id="nvx-glow" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#99f6e4" stop-opacity="0.7"/><stop offset="100%" stop-color="#ffffff" stop-opacity="0"/></radialGradient>
+                    <linearGradient id="nvx-card-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#2dd4bf"/><stop offset="100%" stop-color="#0d9488"/></linearGradient>
+                  </defs>
+                  <circle cx="48" cy="36" r="34" fill="url(#nvx-glow)"/>
+                  <path d="M18 20h60v9a5 5 0 0 0 0 10v11H18V39a5 5 0 0 0 0-10v-9z" fill="url(#nvx-card-g)"/>
+                  <path d="M48 25l2.2 5.4 5.8.5-4.4 3.8 1.3 5.7L48 37.3l-4.9 3.1 1.3-5.7-4.4-3.8 5.8-.5z" fill="#ffffff" opacity="0.92"/>
+                  <circle cx="67" cy="48" r="10.5" fill="#0f766e" stroke="#ffffff" stroke-width="2"/>
+                  <text x="67" y="52.5" text-anchor="middle" fill="#ffffff" font-family="Inter,sans-serif" font-size="13" font-weight="700">$</text>
+                </svg>
+              </div>
+              <div class="nvx-bonus-title">New User Bonus</div>
+              <div class="nvx-bonus-sub">Worth Up to</div>
+              <div class="nvx-bonus-amount">100 USD</div>
+              <button type="button" class="nvx-btn-primary nvx-cta-home" id="btn-nvx-open-welcome">Sign Up/Log In</button>
+            </div>
+
+            <div class="nvx-tickers-row">
+              <div class="nvx-ticker-card">
+                <div class="nvx-ticker-head">
+                  <span class="nvx-coin-dot nvx">N</span>
+                  <strong>NVX</strong>
+                </div>
+                <div class="nvx-ticker-price">441.5</div>
+                <div class="nvx-ticker-chg up">&#9652; 0.64%</div>
+                <svg class="nvx-spark" viewBox="0 0 120 34" preserveAspectRatio="none">
+                  <path d="M0 24 Q14 28 24 18 T48 22 T72 12 T96 19 T120 14" fill="none" stroke="#0ecb81" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <div class="nvx-ticker-card">
+                <div class="nvx-ticker-head">
+                  <span class="nvx-coin-dot sol">S</span>
+                  <strong>SOL</strong>
+                </div>
+                <div class="nvx-ticker-price">57.14</div>
+                <div class="nvx-ticker-chg down">&#9662; 0.94%</div>
+                <svg class="nvx-spark" viewBox="0 0 120 34" preserveAspectRatio="none">
+                  <path d="M0 14 Q16 10 28 19 T56 15 T84 24 T106 18 T120 26" fill="none" stroke="#f6465d" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+              </div>
+            </div>
+
+            <div class="nvx-feed-tabs">
+              <span class="active">Discover</span>
+              <span>Following</span>
+              <span>Markets</span>
+              <span>Rewards</span>
+            </div>
+          </div>
+
+          <nav class="nvx-bottom-nav" aria-label="NovaX navigation">
+            <button type="button" class="nvx-bnav-btn active">
+              <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12,3 20,7.8 20,16.2 12,21 4,16.2 4,7.8"/></svg>
+              <span>Home</span>
+            </button>
+            <button type="button" class="nvx-bnav-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 17l5-5 4 4 7-8"/></svg>
+              <span>Markets</span>
+            </button>
+            <button type="button" class="nvx-bnav-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 10l5-5 5 5M17 14l-5 5-5-5"/></svg>
+              <span>Trade</span>
+            </button>
+            <button type="button" class="nvx-bnav-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M8 10h8M8 14h5"/></svg>
+              <span>Futures</span>
+            </button>
+            <button type="button" class="nvx-bnav-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M16 12h2"/></svg>
+              <span>Assets</span>
+            </button>
+          </nav>
+        </div>
+
+        <!-- Step 3: Welcome / Register Screen -->
+        <div class="nvx-screen nvx-auth" id="nvx-step-welcome" hidden>
+          <div class="nvx-auth-bar">
+            <button type="button" class="nvx-icon-btn" id="btn-nvx-welcome-close" aria-label="Close">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+            </button>
+            <button type="button" class="nvx-icon-btn" aria-label="Support">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13v-1a8 8 0 0 1 16 0v1"/><rect x="3" y="13" width="3.5" height="6" rx="1.5"/><rect x="17.5" y="13" width="3.5" height="6" rx="1.5"/></svg>
+            </button>
+          </div>
+          <div class="nvx-auth-body">
+            <h1 class="nvx-auth-title">Welcome to NovaX</h1>
+            <label class="nvx-field-label" for="nvx-reg-input">Email/Phone number</label>
+            <div class="nvx-input-wrap">
+              <input type="text" id="nvx-reg-input" class="nvx-input" placeholder="Email/Phone (without country code)" autocomplete="off">
+            </div>
+            <label class="nvx-consent">
+              <input type="checkbox" checked>
+              <span>By creating an account, I agree to NovaX's <u>Privacy Notice</u>.</span>
+            </label>
+            <button type="button" class="nvx-btn-primary nvx-btn-full" id="btn-nvx-register">Register</button>
+            <div class="nvx-divider"><span>or</span></div>
+            <button type="button" class="nvx-btn-outline nvx-btn-full" id="btn-nvx-reg-google">
+              <svg viewBox="0 0 24 24" width="18" height="18"><path fill="#4285f4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z"/><path fill="#34a853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#fbbc05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#ea4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+              <span>Continue with Google</span>
+            </button>
+            <div class="nvx-auth-links-inline">
+              <button type="button" class="nvx-link-btn">Sign up as an entity</button>
+              <span class="nvx-muted-or">or</span>
+              <button type="button" class="nvx-link-btn" id="btn-nvx-goto-login">Log in</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 4: Log in Screen -->
+        <div class="nvx-screen nvx-auth" id="nvx-step-login" hidden>
+          <div class="nvx-auth-bar">
+            <button type="button" class="nvx-icon-btn" id="btn-nvx-login-close" aria-label="Close">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+            </button>
+          </div>
+          <div class="nvx-auth-body">
+            <h1 class="nvx-auth-title">Log in</h1>
+            <label class="nvx-field-label" for="nvx-login-email">Email/Phone number</label>
+            <div class="nvx-input-wrap">
+              <input type="text" id="nvx-login-email" class="nvx-input" placeholder="Email/Phone (without country code)" autocomplete="off">
+              <button type="button" class="nvx-input-clear" id="btn-nvx-clear-email" aria-label="Clear email" hidden>&times;</button>
+            </div>
+            <button type="button" class="nvx-btn-primary nvx-btn-full" id="btn-nvx-login-submit">
+              <span class="nvx-btn-text">Log In</span>
+              <span class="nvx-loader-bars" hidden aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+            </button>
+            <div class="nvx-divider"><span>or</span></div>
+            <button type="button" class="nvx-btn-outline nvx-btn-full" id="btn-nvx-login-passkey">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 18.5c.8-3 3.2-4.5 5.5-4.5s4.7 1.5 5.5 4.5"/><circle cx="17.5" cy="11.5" r="2.2"/><path d="M17.5 13.7V19M17.5 17h2"/></svg>
+              <span>Continue with Passkey</span>
+            </button>
+            <button type="button" class="nvx-btn-outline nvx-btn-full" id="btn-nvx-login-google">
+              <svg viewBox="0 0 24 24" width="18" height="18"><path fill="#4285f4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z"/><path fill="#34a853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#fbbc05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#ea4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+              <span>Continue with Google</span>
+            </button>
+            <div class="nvx-auth-links-col">
+              <button type="button" class="nvx-link-btn" id="btn-nvx-goto-register">Create a NovaX Account</button>
+              <button type="button" class="nvx-link-btn">Can't log in?</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 5 & 6: Verify with Passkey (+ Android Passkey Bottom Sheet & Cancelled State) -->
+        <div class="nvx-screen nvx-auth" id="nvx-step-passkey" hidden>
+          <div class="nvx-auth-bar">
+            <button type="button" class="nvx-icon-btn" id="btn-nvx-passkey-back" aria-label="Back">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+            </button>
+          </div>
+          <div class="nvx-auth-body">
+            <h1 class="nvx-auth-title">Verify with passkey</h1>
+            <div class="nvx-masked-email" id="nvx-passkey-email">a****@gmail.com</div>
+
+            <div class="nvx-passkey-center">
+              <div class="nvx-passkey-art" aria-hidden="true">
+                <svg viewBox="0 0 92 78" fill="none">
+                  <circle cx="46" cy="36" r="28" stroke="#1e2329" stroke-width="2.4"/>
+                  <circle cx="46" cy="24" r="7.5" fill="#14b8a6"/>
+                  <path d="M28 50c3.6-8 10.5-12 18-12s14.4 4 18 12" stroke="#1e2329" stroke-width="2.4" stroke-linecap="round"/>
+                  <rect x="20" y="50" width="52" height="16" rx="4" fill="#ffffff" stroke="#1e2329" stroke-width="2.2"/>
+                  <path d="M29 58h8M42 58h8M55 58h8" stroke="#1e2329" stroke-width="2.2" stroke-linecap="round"/>
+                </svg>
+              </div>
+
+              <!-- Verifying sub-state -->
+              <div class="nvx-passkey-verifying" id="nvx-passkey-verifying">
+                <span class="nvx-mini-dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+                <span>Verifying with passkey</span>
+              </div>
+
+              <!-- Cancelled sub-state -->
+              <div class="nvx-passkey-cancelled" id="nvx-passkey-cancelled" hidden>
+                <p class="nvx-cancel-msg">Verification cancelled. Please try again or switch to another verification method.(608003)</p>
+                <button type="button" class="nvx-btn-primary nvx-btn-full" id="btn-nvx-verify-again">Verify Again</button>
+                <button type="button" class="nvx-btn-secondary nvx-btn-full" id="btn-nvx-login-with-pwd">Login with Password</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Android Material 3 Passkey Bottom Sheet -->
+          <div class="nvx-sheet-backdrop" id="nvx-passkey-sheet" hidden>
+            <div class="nvx-passkey-sheet" role="dialog" aria-label="Choose which device has your passkey">
+              <button type="button" class="nvx-sheet-close" id="btn-nvx-sheet-close" aria-label="Close">&times;</button>
+              <h2 class="nvx-sheet-title">Choose which device has your passkey</h2>
+              <p class="nvx-sheet-sub">This will be used for <strong>NovaX</strong></p>
+
+              <div class="nvx-sheet-options">
+                <button type="button" class="nvx-sheet-option" id="nvx-opt-usb" hidden>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v14M12 4l-2.5 2.5M12 4l2.5 2.5M7 11v2a5 5 0 0 0 5 5M17 10v3a5 5 0 0 1-5 5"/><circle cx="12" cy="19.5" r="1.8" fill="currentColor" stroke="none"/></svg>
+                  <span>USB security key</span>
+                </button>
+                <button type="button" class="nvx-sheet-option" id="nvx-opt-other">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><path d="M14 14h2v2h-2zM18 14h2v2h-2zM14 18h6"/></svg>
+                  <span>Use another device</span>
+                </button>
+              </div>
+
+              <button type="button" class="nvx-sheet-more" id="btn-nvx-sheet-more">More options</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 7: Enter Your Password -->
+        <div class="nvx-screen nvx-auth" id="nvx-step-password" hidden>
+          <div class="nvx-auth-bar">
+            <button type="button" class="nvx-icon-btn" id="btn-nvx-pwd-back" aria-label="Back">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+            </button>
+          </div>
+          <div class="nvx-auth-body">
+            <h1 class="nvx-auth-title">Enter your password</h1>
+            <div class="nvx-masked-email" id="nvx-pwd-email">a****@gmail.com</div>
+
+            <label class="nvx-field-label" for="nvx-pwd-input">Password</label>
+            <div class="nvx-input-wrap">
+              <input type="password" id="nvx-pwd-input" class="nvx-input" placeholder="Enter password" autocomplete="off">
+              <button type="button" class="nvx-input-clear" id="btn-nvx-clear-pwd" aria-label="Clear password" hidden>&times;</button>
+              <button type="button" class="nvx-pwd-eye" id="btn-nvx-toggle-pwd" aria-label="Toggle password visibility">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.8-6.5 10-6.5S22 12 22 12s-3.8 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path id="nvx-eye-slash" d="M3 3l18 18"/></svg>
+              </button>
+            </div>
+            <button type="button" class="nvx-btn-primary nvx-btn-full" id="btn-nvx-pwd-continue">Continue</button>
+            <div class="nvx-auth-links-col">
+              <button type="button" class="nvx-link-btn">Forgot password?</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 8: Signed-In NovaX Confirmation -->
+        <div class="nvx-screen nvx-auth" id="nvx-step-signedin" hidden>
+          <div class="nvx-auth-bar">
+            <button type="button" class="nvx-icon-btn" id="btn-nvx-signedin-home" aria-label="Back to NovaX">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+            </button>
+          </div>
+          <div class="nvx-auth-body nvx-signedin-body">
+            <div class="nvx-check-circle" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg>
+            </div>
+            <h1 class="nvx-auth-title" style="text-align:center">Signed in to NovaX</h1>
+            <p class="nvx-cancel-msg" id="nvx-signedin-account" style="margin-bottom:6cqi">animeshchd135@gmail.com</p>
+            <button type="button" class="nvx-btn-primary nvx-btn-full" id="btn-nvx-signout">Sign Out</button>
+          </div>
+        </div>
+      </div>
+
       <!-- Bottom Android Gesture Nav Bar -->
       <div class="android-nav-bar">
         <button type="button" class="android-gesture-pill" id="btn-android-home-pill" aria-label="Android Home" title="Tap for Home Screen"></button>
@@ -706,6 +1116,6 @@
     </div>
   </main>
 
-  <script type="module" src="/app.js?v=20261222h"></script></script></script></script></script></script></script>
+  <script type="module" src="/app.js?v=20261222j"></script>
 </body>
 </html>

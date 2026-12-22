@@ -5348,6 +5348,63 @@ textarea.code-mode {
   font-family: "Inter", "Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 
+.miui-pages-viewport {
+  flex: 1 1 0;
+  min-height: 0;
+  display: flex;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  margin: 0 -3.6cqi;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.miui-pages-viewport::-webkit-scrollbar {
+  display: none;
+}
+
+.miui-home-page {
+  flex: 0 0 100%;
+  width: 100%;
+  min-width: 100%;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  display: flex;
+  flex-direction: column;
+  padding: 0 3.6cqi;
+}
+
+.miui-home-page-2 {
+  padding-top: 1.5cqi;
+}
+
+.miui-page-dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2cqi;
+  margin-top: 3cqi;
+  margin-bottom: 1.4cqi;
+}
+
+.miui-page-dot {
+  width: clamp(6px, 1.8cqi, 7px);
+  height: clamp(6px, 1.8cqi, 7px);
+  border: none;
+  border-radius: 999px;
+  padding: 0;
+  background: rgba(255, 255, 255, 0.38);
+  cursor: pointer;
+  transition: width 0.2s ease, background 0.2s ease;
+}
+
+.miui-page-dot.active {
+  width: clamp(14px, 4.2cqi, 18px);
+  background: rgba(255, 255, 255, 0.95);
+}
+
 /* Top Clock & Weather */
 .miui-top-widgets {
   display: flex;
@@ -5476,6 +5533,10 @@ textarea.code-mode {
 .miui-tile.cleaner { background: linear-gradient(145deg, #ff8f15, #ff5500); }
 .miui-tile.phone { background: linear-gradient(145deg, #35df52, #12b53b); }
 .miui-tile.camera { background: linear-gradient(145deg, #e7eaf0, #bcc3ce); }
+.miui-tile.filemgr { background: linear-gradient(145deg, #ffca3a, #f59e0b); }
+.miui-tile.appvault { background: linear-gradient(145deg, #34e89e, #0ea56d); }
+.miui-tile.whatsapp { background: linear-gradient(145deg, #3ee26e, #19b648); }
+.miui-tile.novax-tile { background: linear-gradient(145deg, #1b2234, #0e121e); }
 
 .miui-tile.folder-mini {
   background: rgba(218, 224, 240, 0.52);
@@ -5579,8 +5640,8 @@ textarea.code-mode {
 .miui-mini-search-wrap {
   display: flex;
   justify-content: center;
-  margin-top: 6cqi;
-  margin-bottom: 5.5cqi;
+  margin-top: 1.5cqi;
+  margin-bottom: 4.8cqi;
 }
 
 .miui-mini-search {
@@ -5697,4 +5758,738 @@ textarea.code-mode {
 
 .miui-folder-app:active .miui-folder-tile {
   transform: scale(0.94);
+}
+
+/* ================= NOVAX EXCHANGE INTERACTIVE PROTOTYPE ================= */
+.novax-app-view {
+  position: relative;
+  flex: 1 1 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+  color: #1e2329;
+  overflow: hidden;
+  font-family: "Inter", "Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.novax-app-view[hidden] {
+  display: none !important;
+}
+
+.nvx-screen {
+  position: relative;
+  flex: 1 1 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+  overflow: hidden;
+}
+
+.nvx-screen[hidden] {
+  display: none !important;
+}
+
+/* Step 1: Splash */
+.nvx-splash {
+  align-items: center;
+  justify-content: center;
+  background: #ffffff;
+}
+
+.nvx-splash-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3cqi;
+}
+
+.nvx-splash-logo {
+  width: clamp(58px, 18cqi, 72px);
+  height: clamp(58px, 18cqi, 72px);
+}
+
+.nvx-splash-wordmark {
+  font-size: clamp(22px, 6.8cqi, 28px);
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: #0d9488;
+}
+
+/* Step 2: Home */
+.nvx-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 2.2cqi 3.4cqi;
+  gap: 2cqi;
+  flex-shrink: 0;
+}
+
+.nvx-topbar-left,
+.nvx-topbar-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.8cqi;
+}
+
+.nvx-icon-btn {
+  width: clamp(30px, 8.6cqi, 36px);
+  height: clamp(30px, 8.6cqi, 36px);
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: #1e2329;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  cursor: pointer;
+}
+
+.nvx-icon-btn svg {
+  width: clamp(19px, 5.4cqi, 23px);
+  height: clamp(19px, 5.4cqi, 23px);
+}
+
+.nvx-mode-pill {
+  display: inline-flex;
+  background: #f1f3f6;
+  border-radius: 10px;
+  padding: 0.8cqi;
+  gap: 0.6cqi;
+}
+
+.nvx-mode-btn {
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: #707a8a;
+  font-family: inherit;
+  font-size: clamp(11.5px, 3.4cqi, 14px);
+  font-weight: 600;
+  padding: 1.4cqi 3.2cqi;
+  cursor: pointer;
+}
+
+.nvx-mode-btn.active {
+  background: #ffffff;
+  color: #1e2329;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+}
+
+.nvx-home-body {
+  flex: 1 1 0;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 1.6cqi 4cqi 4cqi;
+}
+
+.nvx-search-pill {
+  display: flex;
+  align-items: center;
+  gap: 2.2cqi;
+  padding: 2.4cqi 3.6cqi;
+  border-radius: 12px;
+  background: #f5f6f8;
+  color: #848e9c;
+  font-size: clamp(12px, 3.6cqi, 14.5px);
+}
+
+.nvx-search-pill svg {
+  width: clamp(16px, 4.6cqi, 19px);
+  height: clamp(16px, 4.6cqi, 19px);
+  flex-shrink: 0;
+}
+
+.nvx-search-placeholder {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.nvx-hero-bonus {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 6cqi 2cqi 7cqi;
+}
+
+.nvx-voucher-art svg {
+  width: clamp(84px, 26cqi, 108px);
+  height: auto;
+  margin-bottom: 2cqi;
+}
+
+.nvx-bonus-title {
+  font-size: clamp(20px, 6.2cqi, 25px);
+  font-weight: 700;
+  color: #1e2329;
+  line-height: 1.25;
+}
+
+.nvx-bonus-sub {
+  font-size: clamp(19px, 5.9cqi, 24px);
+  font-weight: 700;
+  color: #1e2329;
+  line-height: 1.25;
+}
+
+.nvx-bonus-amount {
+  font-size: clamp(22px, 6.8cqi, 27px);
+  font-weight: 800;
+  color: #0d9488;
+  margin-top: 0.6cqi;
+  margin-bottom: 5.5cqi;
+}
+
+.nvx-btn-primary {
+  border: none;
+  border-radius: 10px;
+  background: #0d9488;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: clamp(14px, 4.2cqi, 16.5px);
+  font-weight: 600;
+  height: clamp(44px, 12.6cqi, 50px);
+  padding: 0 7cqi;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2cqi;
+  cursor: pointer;
+}
+
+.nvx-btn-primary:active {
+  background: #0f766e;
+}
+
+.nvx-btn-secondary {
+  border: none;
+  border-radius: 10px;
+  background: #eaecef;
+  color: #1e2329;
+  font-family: inherit;
+  font-size: clamp(14px, 4.2cqi, 16.5px);
+  font-weight: 600;
+  height: clamp(44px, 12.6cqi, 50px);
+  padding: 0 5cqi;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.nvx-btn-outline {
+  border: 1px solid #dfe3e8;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #1e2329;
+  font-family: inherit;
+  font-size: clamp(13.5px, 4cqi, 16px);
+  font-weight: 600;
+  height: clamp(44px, 12.6cqi, 50px);
+  padding: 0 4cqi;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2.8cqi;
+  cursor: pointer;
+}
+
+.nvx-btn-full {
+  width: 100%;
+}
+
+.nvx-tickers-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 3cqi;
+  margin-bottom: 4.5cqi;
+}
+
+.nvx-ticker-card {
+  background: #f9fafb;
+  border: 1px solid #f0f2f5;
+  border-radius: 14px;
+  padding: 3.4cqi;
+}
+
+.nvx-ticker-head {
+  display: flex;
+  align-items: center;
+  gap: 2cqi;
+  font-size: clamp(13px, 3.8cqi, 15px);
+  margin-bottom: 2.6cqi;
+}
+
+.nvx-coin-dot {
+  width: clamp(22px, 6.4cqi, 26px);
+  height: clamp(22px, 6.4cqi, 26px);
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: clamp(11px, 3.2cqi, 13px);
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.nvx-coin-dot.nvx { background: #0d9488; }
+.nvx-coin-dot.sol { background: #1e2329; }
+
+.nvx-ticker-price {
+  font-size: clamp(16px, 4.8cqi, 19px);
+  font-weight: 700;
+  color: #1e2329;
+}
+
+.nvx-ticker-chg {
+  font-size: clamp(11.5px, 3.4cqi, 13.5px);
+  font-weight: 600;
+  margin-top: 0.6cqi;
+  margin-bottom: 2.2cqi;
+}
+
+.nvx-ticker-chg.up { color: #0ecb81; }
+.nvx-ticker-chg.down { color: #f6465d; }
+
+.nvx-spark {
+  width: 100%;
+  height: clamp(28px, 8cqi, 36px);
+  display: block;
+}
+
+.nvx-feed-tabs {
+  display: flex;
+  gap: 5cqi;
+  font-size: clamp(13px, 3.9cqi, 15.5px);
+  font-weight: 600;
+  color: #848e9c;
+  padding: 1cqi 0.5cqi;
+}
+
+.nvx-feed-tabs .active {
+  color: #1e2329;
+}
+
+.nvx-bottom-nav {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  border-top: 1px solid #f0f2f5;
+  background: #ffffff;
+  padding: 2cqi 1cqi 1.4cqi;
+  flex-shrink: 0;
+}
+
+.nvx-bnav-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.8cqi;
+  border: none;
+  background: transparent;
+  color: #848e9c;
+  font-family: inherit;
+  font-size: clamp(10px, 2.9cqi, 12px);
+  font-weight: 500;
+  padding: 0;
+  cursor: pointer;
+}
+
+.nvx-bnav-btn.active {
+  color: #1e2329;
+  font-weight: 600;
+}
+
+.nvx-bnav-btn svg {
+  width: clamp(18px, 5.2cqi, 22px);
+  height: clamp(18px, 5.2cqi, 22px);
+}
+
+/* Auth Screens (Welcome / Login / Passkey / Password) */
+.nvx-auth-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 2.4cqi 3.2cqi;
+  flex-shrink: 0;
+}
+
+.nvx-auth-body {
+  flex: 1 1 0;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 2.5cqi 5.5cqi 6cqi;
+  display: flex;
+  flex-direction: column;
+}
+
+.nvx-auth-title {
+  margin: 0 0 2.5cqi;
+  font-size: clamp(23px, 7cqi, 29px);
+  font-weight: 700;
+  color: #1e2329;
+  letter-spacing: -0.02em;
+}
+
+.nvx-masked-email {
+  font-size: clamp(13px, 3.8cqi, 15px);
+  color: #707a8a;
+  margin-bottom: 5.5cqi;
+}
+
+.nvx-field-label {
+  font-size: clamp(12.5px, 3.6cqi, 14.5px);
+  font-weight: 500;
+  color: #474d57;
+  margin-top: 3.5cqi;
+  margin-bottom: 1.8cqi;
+}
+
+.nvx-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  background: #f5f6f8;
+  border: 1.5px solid transparent;
+  border-radius: 10px;
+  padding: 0 3.2cqi;
+  height: clamp(44px, 12.8cqi, 52px);
+  margin-bottom: 4.5cqi;
+}
+
+.nvx-input-wrap:focus-within {
+  border-color: #0d9488;
+  background: #ffffff;
+}
+
+.nvx-input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  background: transparent;
+  font-family: inherit;
+  font-size: clamp(14px, 4.1cqi, 16px);
+  color: #1e2329;
+  outline: none;
+}
+
+.nvx-input::placeholder {
+  color: #9ca3af;
+}
+
+.nvx-input-clear,
+.nvx-pwd-eye {
+  border: none;
+  background: transparent;
+  color: #707a8a;
+  font-size: 18px;
+  line-height: 1;
+  padding: 1cqi 1.4cqi;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.nvx-pwd-eye svg {
+  width: clamp(18px, 5.2cqi, 21px);
+  height: clamp(18px, 5.2cqi, 21px);
+}
+
+.nvx-consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 2.2cqi;
+  font-size: clamp(12px, 3.5cqi, 14px);
+  color: #474d57;
+  line-height: 1.45;
+  margin-bottom: 4.5cqi;
+  cursor: pointer;
+}
+
+.nvx-consent input {
+  width: 16px;
+  height: 16px;
+  margin-top: 2px;
+  accent-color: #1e2329;
+  flex-shrink: 0;
+}
+
+.nvx-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3cqi;
+  margin: 4.5cqi 0;
+  color: #707a8a;
+  font-size: clamp(12px, 3.5cqi, 14px);
+}
+
+.nvx-divider::before,
+.nvx-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: #eaecef;
+}
+
+.nvx-auth-body .nvx-btn-outline + .nvx-btn-outline {
+  margin-top: 3cqi;
+}
+
+.nvx-auth-links-inline {
+  display: flex;
+  align-items: center;
+  gap: 2cqi;
+  margin-top: 5.5cqi;
+}
+
+.nvx-auth-links-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3cqi;
+  margin-top: 5.5cqi;
+}
+
+.nvx-link-btn {
+  border: none;
+  background: transparent;
+  padding: 0;
+  font-family: inherit;
+  font-size: clamp(13.5px, 4cqi, 15.5px);
+  font-weight: 600;
+  color: #0d9488;
+  cursor: pointer;
+}
+
+.nvx-muted-or {
+  font-size: clamp(13px, 3.8cqi, 15px);
+  color: #707a8a;
+}
+
+/* Animated Equalizer Loader inside Log In button */
+.nvx-loader-bars {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  height: 16px;
+}
+
+.nvx-loader-bars[hidden] {
+  display: none;
+}
+
+.nvx-loader-bars i {
+  display: block;
+  width: 3px;
+  height: 12px;
+  border-radius: 2px;
+  background: #ffffff;
+  animation: nvxBar 0.7s infinite ease-in-out alternate;
+}
+
+.nvx-loader-bars i:nth-child(2) { animation-delay: 0.15s; }
+.nvx-loader-bars i:nth-child(3) { animation-delay: 0.3s; }
+.nvx-loader-bars i:nth-child(4) { animation-delay: 0.45s; }
+
+@keyframes nvxBar {
+  from { transform: scaleY(0.35); opacity: 0.6; }
+  to { transform: scaleY(1); opacity: 1; }
+}
+
+/* Passkey Verification & Cancelled State */
+.nvx-passkey-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-top: 10cqi;
+}
+
+.nvx-passkey-art svg {
+  width: clamp(78px, 24cqi, 96px);
+  height: auto;
+  margin-bottom: 4cqi;
+}
+
+.nvx-passkey-verifying {
+  display: inline-flex;
+  align-items: center;
+  gap: 2.2cqi;
+  font-size: clamp(13px, 3.8cqi, 15px);
+  color: #474d57;
+}
+
+.nvx-passkey-verifying[hidden],
+.nvx-passkey-cancelled[hidden] {
+  display: none !important;
+}
+
+.nvx-mini-dots {
+  display: inline-flex;
+  gap: 3px;
+}
+
+.nvx-mini-dots i {
+  width: 4px;
+  height: 10px;
+  border-radius: 2px;
+  background: #14b8a6;
+  animation: nvxBar 0.65s infinite ease-in-out alternate;
+}
+
+.nvx-mini-dots i:nth-child(2) { animation-delay: 0.15s; }
+.nvx-mini-dots i:nth-child(3) { animation-delay: 0.3s; }
+.nvx-mini-dots i:nth-child(4) { animation-delay: 0.45s; }
+
+.nvx-passkey-cancelled {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 3cqi;
+}
+
+.nvx-cancel-msg {
+  margin: 0 0 2.5cqi;
+  font-size: clamp(13px, 3.8cqi, 15px);
+  line-height: 1.5;
+  color: #474d57;
+}
+
+/* Android Material 3 Passkey Bottom Sheet */
+.nvx-sheet-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  background: rgba(0, 0, 0, 0.42);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.nvx-sheet-backdrop[hidden] {
+  display: none !important;
+}
+
+.nvx-passkey-sheet {
+  position: relative;
+  background: #fefcff;
+  border-radius: clamp(22px, 6.8cqi, 28px) clamp(22px, 6.8cqi, 28px) 0 0;
+  padding: 5.5cqi 5cqi 6.5cqi;
+  box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.22);
+}
+
+.nvx-sheet-close {
+  position: absolute;
+  top: 4cqi;
+  right: 4.5cqi;
+  width: clamp(28px, 8cqi, 34px);
+  height: clamp(28px, 8cqi, 34px);
+  border: none;
+  border-radius: 50%;
+  background: #ece9f3;
+  color: #49454f;
+  font-size: 20px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.nvx-sheet-title {
+  margin: 5.5cqi 4cqi 1.8cqi;
+  text-align: center;
+  font-size: clamp(18px, 5.4cqi, 22px);
+  font-weight: 500;
+  line-height: 1.3;
+  color: #1d1b20;
+}
+
+.nvx-sheet-sub {
+  margin: 0 0 5.5cqi;
+  text-align: center;
+  font-size: clamp(13px, 3.8cqi, 15px);
+  color: #49454f;
+}
+
+.nvx-sheet-options {
+  background: #f2eff7;
+  border-radius: 16px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.nvx-sheet-option {
+  width: 100%;
+  border: none;
+  background: transparent;
+  padding: 4cqi 4.5cqi;
+  display: flex;
+  align-items: center;
+  gap: 3.5cqi;
+  font-family: inherit;
+  font-size: clamp(14px, 4.1cqi, 16px);
+  font-weight: 500;
+  color: #1d1b20;
+  text-align: left;
+  cursor: pointer;
+}
+
+.nvx-sheet-option + .nvx-sheet-option {
+  border-top: 1px solid #e4dfee;
+}
+
+.nvx-sheet-option[hidden] {
+  display: none !important;
+}
+
+.nvx-sheet-option svg {
+  width: clamp(20px, 5.6cqi, 23px);
+  height: clamp(20px, 5.6cqi, 23px);
+  color: #49454f;
+  flex-shrink: 0;
+}
+
+.nvx-sheet-more {
+  margin-top: 5cqi;
+  border: none;
+  background: transparent;
+  padding: 1cqi 0;
+  font-family: inherit;
+  font-size: clamp(13.5px, 4cqi, 15.5px);
+  font-weight: 500;
+  color: #574f82;
+  cursor: pointer;
+}
+
+.nvx-signedin-body {
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.nvx-check-circle {
+  width: clamp(54px, 16cqi, 64px);
+  height: clamp(54px, 16cqi, 64px);
+  border-radius: 50%;
+  background: #0d9488;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 4cqi;
+}
+
+.nvx-check-circle svg {
+  width: 56%;
+  height: 56%;
 }

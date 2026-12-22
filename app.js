@@ -73,7 +73,9 @@ let data = loadState();
 
 const ui = {
   studioView: 'split', // 'split' | 'phone'
-  phoneScreen: 'gmail', // 'home' | 'gmail'
+  phoneScreen: 'gmail', // 'home' | 'gmail' | 'novax'
+  novaxStep: 'splash', // 'splash' | 'home' | 'welcome' | 'login' | 'passkey' | 'password' | 'signedin'
+  novaxEmail: '',
   phoneFolder: 'inbox', // inbox, starred, snoozed, sent, drafts, all, spam, trash
   phoneCategory: 'primary', // primary, promotions, social, updates (when folder === 'inbox')
   phoneLabelId: null,
@@ -912,14 +914,17 @@ function renderAndroidPhone() {
   screenEl.dataset.wallpaper = WALLPAPERS[ui.wallpaperIdx];
 
   const isHome = ui.phoneScreen === 'home';
+  const isGmail = ui.phoneScreen === 'gmail';
+  const isNovax = ui.phoneScreen === 'novax';
   screenEl.classList.toggle('in-light-app', !isHome);
   $('#android-home-view').hidden = !isHome;
-  $('#android-gmail-view').hidden = isHome;
+  $('#android-gmail-view').hidden = !isGmail;
+  if ($('#android-novax-view')) $('#android-novax-view').hidden = !isNovax;
 
   $('#btn-phone-go-home')?.classList.toggle('active', isHome);
   $('#btn-phone-go-home')?.setAttribute('aria-selected', String(isHome));
-  $('#btn-phone-go-gmail')?.classList.toggle('active', !isHome);
-  $('#btn-phone-go-gmail')?.setAttribute('aria-selected', String(!isHome));
+  $('#btn-phone-go-gmail')?.classList.toggle('active', isGmail);
+  $('#btn-phone-go-gmail')?.setAttribute('aria-selected', String(isGmail));
 
   const inboxEmails = data.emails.filter((e) => e.folder === 'inbox');
   const unreadInbox = inboxEmails.filter((e) => e.unread);
@@ -955,7 +960,7 @@ function renderAndroidPhone() {
 
   if (ui.phoneDrawerOpen) renderMobileDrawer();
 
-  if (isHome) return;
+  if (isHome || isNovax) return;
 
   // Render Mobile Gmail App (either Detail Reader or List)
   if (ui.phoneOpenEmailId) {
@@ -2029,8 +2034,261 @@ function wireEvents() {
       ui.phoneScreen = 'home';
       ui.phoneDrawerOpen = false;
       ui.phoneAccountOpen = false;
+      const folder = $('#miui-google-folder');
+      if (folder) folder.hidden = true;
       renderAndroidPhone();
     });
+
+    // Swipeable 2-Page Android Home Screen Controls (dots + mouse drag + scroll sync)
+    const homePager = $('#miui-pages-viewport');
+    const pageDots = $$('[data-go-page]');
+    const syncPageDots = () => {
+      if (!homePager) return;
+      const w = homePager.clientWidth || 1;
+      const idx = Math.round(homePager.scrollLeft / w);
+      pageDots.forEach((dot) => {
+        dot.classList.toggle('active', Number(dot.dataset.goPage) === idx);
+      });
+    };
+    homePager?.addEventListener('scroll', syncPageDots, { passive: true });
+    pageDots.forEach((dot) => {
+      dot.addEventListener('click', () => {
+        if (!homePager) return;
+        const page = Number(dot.dataset.goPage) || 0;
+        homePager.scrollTo({ left: page * homePager.clientWidth, behavior: 'smooth' });
+      });
+    });
+
+    if (homePager) {
+      let dragDown = false;
+      let startX = 0;
+      let startScrollLeft = 0;
+      let didDragX = false;
+      homePager.addEventListener('pointerdown', (e) => {
+        if (e.pointerType === 'touch' || e.button !== 0) return;
+        dragDown = true;
+        didDragX = false;
+        startX = e.clientX;
+        startScrollLeft = homePager.scrollLeft;
+      });
+      window.addEventListener('pointermove', (e) => {
+        if (!dragDown) return;
+        const dx = e.clientX - startX;
+        if (Math.abs(dx) > 8) didDragX = true;
+        if (didDragX) {
+          homePager.style.scrollSnapType = 'none';
+          homePager.scrollLeft = startScrollLeft - dx;
+        }
+      });
+      window.addEventListener('pointerup', () => {
+        if (!dragDown) return;
+        dragDown = false;
+        if (didDragX) {
+          homePager.style.scrollSnapType = 'x mandatory';
+          const w = homePager.clientWidth || 1;
+          const targetPage = Math.round(homePager.scrollLeft / w);
+          homePager.scrollTo({ left: targetPage * w, behavior: 'smooth' });
+          homePager.dataset.justDragged = '1';
+          setTimeout(() => delete homePager.dataset.justDragged, 80);
+        }
+      });
+      homePager.addEventListener(
+        'click',
+        (e) => {
+          if (homePager.dataset.justDragged === '1') {
+            e.preventDefault();
+            e.stopPropagation();
+          }
+        },
+        true
+      );
+    }
+
+    // ================= NOVAX SCREEN-BY-SCREEN INTERACTIVE FLOW =================
+    let nvxSplashTimer = null;
+    let nvxSheetTimer = null;
+
+    const maskAccountEmail = (raw) => {
+      const val = String(raw || '').trim() || ACCOUNT_PROFILE.email;
+      const atIdx = val.indexOf('@');
+      if (atIdx > 0) {
+        return `${val[0]}****${val.slice(atIdx)}`;
+      }
+      return val.length > 2 ? `${val.slice(0, 2)}****${val.slice(-2)}` : 'a****@gmail.com';
+    };
+
+    const showNovaxStep = (step) => {
+      clearTimeout(nvxSplashTimer);
+      clearTimeout(nvxSheetTimer);
+      ui.novaxStep = step;
+      ['splash', 'home', 'welcome', 'login', 'passkey', 'password', 'signedin'].forEach((s) => {
+        const el = $(`#nvx-step-${s}`);
+        if (el) el.hidden = s !== step;
+      });
+
+      const masked = maskAccountEmail(ui.novaxEmail);
+      if ($('#nvx-passkey-email')) $('#nvx-passkey-email').textContent = masked;
+      if ($('#nvx-pwd-email')) $('#nvx-pwd-email').textContent = masked;
+
+      if (step === 'splash') {
+        nvxSplashTimer = setTimeout(() => {
+          if (ui.phoneScreen === 'novax' && ui.novaxStep === 'splash') {
+            showNovaxStep('home');
+          }
+        }, 1100);
+      } else if (step === 'passkey') {
+        if ($('#nvx-passkey-verifying')) $('#nvx-passkey-verifying').hidden = false;
+        if ($('#nvx-passkey-cancelled')) $('#nvx-passkey-cancelled').hidden = true;
+        if ($('#nvx-passkey-sheet')) $('#nvx-passkey-sheet').hidden = true;
+        if ($('#nvx-opt-usb')) $('#nvx-opt-usb').hidden = true;
+        if ($('#btn-nvx-sheet-more')) $('#btn-nvx-sheet-more').hidden = false;
+        nvxSheetTimer = setTimeout(() => {
+          if (ui.phoneScreen === 'novax' && ui.novaxStep === 'passkey') {
+            if ($('#nvx-passkey-sheet')) $('#nvx-passkey-sheet').hidden = false;
+          }
+        }, 450);
+      }
+    };
+
+    $('#btn-app-novax')?.addEventListener('click', () => {
+      ui.phoneScreen = 'novax';
+      renderAndroidPhone();
+      showNovaxStep('splash');
+    });
+
+    $$('[data-nvx-mode]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        $$('[data-nvx-mode]').forEach((b) => b.classList.toggle('active', b === btn));
+      });
+    });
+
+    $('#btn-nvx-open-welcome')?.addEventListener('click', () => showNovaxStep('welcome'));
+    $('#btn-nvx-welcome-close')?.addEventListener('click', () => showNovaxStep('home'));
+    $('#btn-nvx-login-close')?.addEventListener('click', () => showNovaxStep('home'));
+    $('#btn-nvx-goto-login')?.addEventListener('click', () => showNovaxStep('login'));
+    $('#btn-nvx-goto-register')?.addEventListener('click', () => showNovaxStep('welcome'));
+    $('#btn-nvx-register')?.addEventListener('click', () => {
+      const val = $('#nvx-reg-input')?.value.trim();
+      if (val) ui.novaxEmail = val;
+      showNovaxStep('passkey');
+    });
+    $('#btn-nvx-reg-google')?.addEventListener('click', () => {
+      ui.novaxEmail = ACCOUNT_PROFILE.email;
+      showNovaxStep('passkey');
+    });
+
+    const loginEmailInput = $('#nvx-login-email');
+    const clearEmailBtn = $('#btn-nvx-clear-email');
+    loginEmailInput?.addEventListener('input', () => {
+      if (clearEmailBtn) clearEmailBtn.hidden = !loginEmailInput.value;
+    });
+    clearEmailBtn?.addEventListener('click', () => {
+      if (loginEmailInput) {
+        loginEmailInput.value = '';
+        loginEmailInput.focus();
+      }
+      clearEmailBtn.hidden = true;
+    });
+
+    const startNovaxLogin = () => {
+      const btn = $('#btn-nvx-login-submit');
+      const txt = btn?.querySelector('.nvx-btn-text');
+      const bars = btn?.querySelector('.nvx-loader-bars');
+      ui.novaxEmail = loginEmailInput?.value.trim() || ACCOUNT_PROFILE.email;
+      if (txt) txt.hidden = true;
+      if (bars) bars.hidden = false;
+      setTimeout(() => {
+        if (txt) txt.hidden = false;
+        if (bars) bars.hidden = true;
+        if (ui.phoneScreen === 'novax') {
+          showNovaxStep('passkey');
+        }
+      }, 750);
+    };
+
+    $('#btn-nvx-login-submit')?.addEventListener('click', startNovaxLogin);
+    $('#btn-nvx-login-passkey')?.addEventListener('click', () => {
+      ui.novaxEmail = loginEmailInput?.value.trim() || ACCOUNT_PROFILE.email;
+      showNovaxStep('passkey');
+    });
+    $('#btn-nvx-login-google')?.addEventListener('click', () => {
+      ui.novaxEmail = ACCOUNT_PROFILE.email;
+      showNovaxStep('passkey');
+    });
+
+    const cancelPasskeySheet = () => {
+      if ($('#nvx-passkey-sheet')) $('#nvx-passkey-sheet').hidden = true;
+      if ($('#nvx-passkey-verifying')) $('#nvx-passkey-verifying').hidden = true;
+      if ($('#nvx-passkey-cancelled')) $('#nvx-passkey-cancelled').hidden = false;
+    };
+
+    $('#btn-nvx-passkey-back')?.addEventListener('click', () => showNovaxStep('login'));
+    $('#btn-nvx-sheet-close')?.addEventListener('click', cancelPasskeySheet);
+    $('#nvx-passkey-sheet')?.addEventListener('click', (e) => {
+      if (e.target === e.currentTarget) cancelPasskeySheet();
+    });
+    $('#btn-nvx-sheet-more')?.addEventListener('click', () => {
+      if ($('#nvx-opt-usb')) $('#nvx-opt-usb').hidden = false;
+      if ($('#btn-nvx-sheet-more')) $('#btn-nvx-sheet-more').hidden = true;
+    });
+    $('#nvx-opt-usb')?.addEventListener('click', cancelPasskeySheet);
+    $('#nvx-opt-other')?.addEventListener('click', cancelPasskeySheet);
+
+    $('#btn-nvx-verify-again')?.addEventListener('click', () => {
+      if ($('#nvx-passkey-verifying')) $('#nvx-passkey-verifying').hidden = false;
+      if ($('#nvx-passkey-cancelled')) $('#nvx-passkey-cancelled').hidden = true;
+      if ($('#nvx-opt-usb')) $('#nvx-opt-usb').hidden = true;
+      if ($('#btn-nvx-sheet-more')) $('#btn-nvx-sheet-more').hidden = false;
+      if ($('#nvx-passkey-sheet')) $('#nvx-passkey-sheet').hidden = false;
+    });
+
+    $('#btn-nvx-login-with-pwd')?.addEventListener('click', () => {
+      if ($('#nvx-pwd-input')) $('#nvx-pwd-input').value = '';
+      if ($('#btn-nvx-clear-pwd')) $('#btn-nvx-clear-pwd').hidden = true;
+      showNovaxStep('password');
+    });
+
+    $('#btn-nvx-pwd-back')?.addEventListener('click', () => {
+      showNovaxStep('passkey');
+      clearTimeout(nvxSheetTimer);
+      cancelPasskeySheet();
+    });
+
+    const pwdInput = $('#nvx-pwd-input');
+    const clearPwdBtn = $('#btn-nvx-clear-pwd');
+    pwdInput?.addEventListener('input', () => {
+      if (clearPwdBtn) clearPwdBtn.hidden = !pwdInput.value;
+    });
+    clearPwdBtn?.addEventListener('click', () => {
+      if (pwdInput) {
+        pwdInput.value = '';
+        pwdInput.focus();
+      }
+      clearPwdBtn.hidden = true;
+    });
+    $('#btn-nvx-toggle-pwd')?.addEventListener('click', () => {
+      if (!pwdInput) return;
+      const show = pwdInput.type === 'password';
+      pwdInput.type = show ? 'text' : 'password';
+      const slash = $('#nvx-eye-slash');
+      if (slash) slash.style.display = show ? 'none' : '';
+    });
+
+    $('#btn-nvx-pwd-continue')?.addEventListener('click', () => {
+      // Purely local UI transition; clear password field immediately without transmitting/storing
+      if (pwdInput) {
+        pwdInput.value = '';
+        pwdInput.type = 'password';
+      }
+      if (clearPwdBtn) clearPwdBtn.hidden = true;
+      if ($('#nvx-signedin-account')) {
+        $('#nvx-signedin-account').textContent = ui.novaxEmail || ACCOUNT_PROFILE.email;
+      }
+      showNovaxStep('signedin');
+    });
+
+    $('#btn-nvx-signout')?.addEventListener('click', () => showNovaxStep('home'));
+    $('#btn-nvx-signedin-home')?.addEventListener('click', () => showNovaxStep('home'));
 
     $$('[data-android-app]').forEach((btn) => {
       btn.addEventListener('click', () => {
