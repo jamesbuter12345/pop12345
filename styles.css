@@ -5319,69 +5319,293 @@ textarea.code-mode {
   padding: 0 !important;
   gap: 0 !important;
   overflow: hidden;
-  background: #1a104c;
+  background: #190e4a;
 }
 
 .miui-home-view[hidden] {
   display: none !important;
 }
 
-.miui-home-bg {
+.miui-hd-wallpaper {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: fill;
   display: block;
-  user-select: none;
   pointer-events: none;
+  user-select: none;
 }
 
-.miui-clock-widget {
-  position: absolute;
-  top: 2.6%;
-  left: 3.4%;
+.miui-home-layer {
+  position: relative;
   z-index: 3;
-  color: #ffffff;
-  pointer-events: none;
-  text-align: left;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 3.4cqi 3.6cqi 7.5cqi;
   font-family: "Inter", "Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 
-.miui-clock-time {
-  font-size: clamp(46px, 16.5cqi, 68px);
-  font-weight: 400;
-  line-height: 0.98;
-  letter-spacing: -0.02em;
+/* Top Clock & Weather */
+.miui-top-widgets {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 0 0.8cqi;
+}
+
+.miui-clock-widget {
   color: #ffffff;
-  text-shadow: 0 1px 6px rgba(15, 10, 40, 0.25);
+  text-align: left;
+}
+
+.miui-clock-time {
+  font-size: clamp(46px, 16.4cqi, 68px);
+  font-weight: 400;
+  line-height: 0.96;
+  letter-spacing: -0.025em;
+  color: #ffffff;
+  text-shadow: 0 1px 6px rgba(15, 10, 40, 0.22);
 }
 
 .miui-clock-date {
-  margin-top: 1.4cqi;
+  margin-top: 1.5cqi;
   font-size: clamp(12.5px, 3.8cqi, 16px);
   font-weight: 400;
   line-height: 1.25;
-  color: rgba(255, 255, 255, 0.96);
-  text-shadow: 0 1px 4px rgba(15, 10, 40, 0.35);
+  color: rgba(255, 255, 255, 0.95);
+  text-shadow: 0 1px 4px rgba(15, 10, 40, 0.3);
 }
 
-.miui-google-hotspot {
-  position: absolute;
-  left: 2.5%;
-  top: 53%;
-  width: 23.5%;
-  height: 12.2%;
-  z-index: 4;
+.miui-weather-widget {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.2cqi;
+  margin-top: 0.8cqi;
+}
+
+.miui-weather-svg {
+  width: clamp(44px, 14cqi, 58px);
+  height: auto;
+  filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.2));
+}
+
+.miui-weather-txt {
+  font-size: clamp(11.5px, 3.5cqi, 14.5px);
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.95);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+}
+
+/* Crisp Google Search Bar */
+.miui-search-bar {
+  margin-top: auto;
+  margin-bottom: 7.2cqi;
+  height: clamp(44px, 13.4cqi, 54px);
+  padding: 0 4.2cqi;
+  border-radius: 999px;
+  background: rgba(245, 246, 250, 0.95);
+  display: flex;
+  align-items: center;
+  gap: 3.4cqi;
+  box-shadow: 0 4px 14px rgba(15, 10, 42, 0.18);
+}
+
+.miui-g-icon {
+  width: clamp(22px, 6.6cqi, 27px);
+  height: clamp(22px, 6.6cqi, 27px);
+  flex-shrink: 0;
+}
+
+.miui-search-spacer {
+  flex: 1;
+}
+
+.miui-bar-icon {
+  width: clamp(20px, 6cqi, 24px);
+  height: clamp(20px, 6cqi, 24px);
+  flex-shrink: 0;
+}
+
+/* 4-Column HyperOS App Grid */
+.miui-app-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  row-gap: 4.8cqi;
+  column-gap: 1.8cqi;
+  align-items: start;
+}
+
+.miui-app,
+.miui-dock-app {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.8cqi;
   border: none;
-  border-radius: 18px;
   background: transparent;
-  cursor: pointer;
   padding: 0;
+  color: #ffffff;
+  font-family: inherit;
+  cursor: pointer;
+  min-width: 0;
 }
 
-.miui-google-hotspot:active {
-  background: rgba(255, 255, 255, 0.16);
+.miui-tile {
+  position: relative;
+  width: clamp(50px, 15.8cqi, 64px);
+  height: clamp(50px, 15.8cqi, 64px);
+  border-radius: clamp(14px, 4.4cqi, 18px);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(15, 10, 42, 0.26);
+  overflow: visible;
+}
+
+.miui-tile.white { background: #ffffff; }
+.miui-tile.indus { background: #14172f; }
+.miui-tile.music { background: linear-gradient(145deg, #ff5d38, #f4254a); }
+.miui-tile.themes { background: linear-gradient(145deg, #d72b8d, #f58a36); }
+.miui-tile.game { background: linear-gradient(145deg, #2774ff, #16a8ff); }
+.miui-tile.security { background: linear-gradient(145deg, #28d76a, #0eae49); }
+.miui-tile.settings { background: linear-gradient(145deg, #e7ebf0, #adb4bf); }
+.miui-tile.cleaner { background: linear-gradient(145deg, #ff8f15, #ff5500); }
+.miui-tile.phone { background: linear-gradient(145deg, #35df52, #12b53b); }
+.miui-tile.camera { background: linear-gradient(145deg, #e7eaf0, #bcc3ce); }
+
+.miui-tile.folder-mini {
+  background: rgba(218, 224, 240, 0.52);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  padding: 1.5cqi;
+}
+
+.miui-svg-full {
+  width: 82%;
+  height: 82%;
+}
+
+.miui-svg-play {
+  width: 78%;
+  height: 78%;
+}
+
+.miui-svg-indus {
+  width: 82%;
+  height: 82%;
+  margin-top: 1.2cqi;
+}
+
+.miui-new-ribbon {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #e52329;
+  color: #ffffff;
+  font-size: clamp(7.5px, 2.3cqi, 9.5px);
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  padding: 0.45cqi 2.2cqi;
+  border-radius: 0 0 6px 6px;
+  line-height: 1.1;
+}
+
+.miui-badge {
+  position: absolute;
+  top: -1.6cqi;
+  right: -1.6cqi;
+  min-width: clamp(19px, 5.6cqi, 23px);
+  height: clamp(19px, 5.6cqi, 23px);
+  padding: 0 1.2cqi;
+  border-radius: 999px;
+  background: #e53935;
+  color: #ffffff;
+  font-size: clamp(10.5px, 3.2cqi, 13px);
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.28);
+  z-index: 2;
+}
+
+.mini-grid-9 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  gap: 0.7cqi;
+  width: 100%;
+  height: 100%;
+}
+
+.mini-i {
+  background: #ffffff;
+  border-radius: 3px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5px;
+}
+
+.mini-i svg {
+  width: 100%;
+  height: 100%;
+}
+
+.miui-label {
+  font-size: clamp(10.2px, 2.95cqi, 12.6px);
+  font-weight: 400;
+  color: #ffffff;
+  line-height: 1.2;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
+}
+
+/* Frosted Center Search Pill */
+.miui-mini-search-wrap {
+  display: flex;
+  justify-content: center;
+  margin-top: 6cqi;
+  margin-bottom: 5.5cqi;
+}
+
+.miui-mini-search {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.4cqi;
+  padding: 1.6cqi 3.8cqi;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.28);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: #ffffff;
+  font-size: clamp(11.5px, 3.35cqi, 13.8px);
+  font-weight: 400;
+}
+
+.miui-mini-search svg {
+  width: clamp(12px, 3.6cqi, 15px);
+  height: clamp(12px, 3.6cqi, 15px);
+}
+
+/* Bottom 4-Icon Dock */
+.miui-dock {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  justify-items: center;
+  padding: 0 0.6cqi;
+}
+
+.miui-app:active .miui-tile,
+.miui-dock-app:active .miui-tile {
+  transform: scale(0.94);
 }
 
 /* Blurred MIUI Google Folder Overlay */
